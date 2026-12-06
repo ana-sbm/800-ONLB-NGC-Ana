@@ -22,6 +22,9 @@ Show that each requirement conforms to its specification using test, inspection,
 Verification answers ``Did we build the system right?''
 
 \section{Verification Register}
+Inherited check definitions are retained for traceability; all are Pending,
+not executed, with evidence not collected. Earlier template PASS labels were
+not project results. Scope review remains deferred.
 \small
 \begin{tabularx}{\linewidth}{L{1.8cm}L{2.6cm}L{2.0cm}YL{2.2cm}}
 \caption{Verification Register\label{Table:VerificationRegister}}\\
@@ -39,15 +42,15 @@ Verification answers ``Did we build the system right?''
 \endfoot
 \bottomrule
 \endlastfoot
-\VerificationID{VER-001} & \RequirementRef{REQ-F-001} & Test & Passing \TestCaseRef{TC-001} execution record showing creation of one request with a unique identifier. & \StatusPass\\
-\VerificationID{VER-002} & \RequirementRef{REQ-F-002} & Test & Passing \TestCaseRef{TC-002} execution record showing the current status and most recent update. & \StatusPass\\
-\VerificationID{VER-003} & \RequirementRef{REQ-Q-001} & Analysis and test & Timing analysis and passing \TestCaseRef{TC-003} measurements under the reference workload. & \StatusPass\\
-\VerificationID{VER-004} & \RequirementRef{REQ-F-003} & Inspection and test & Export inspection and passing \TestCaseRef{TC-004} execution record. & \StatusPending\\
-\VerificationID{VER-005} & \RequirementRef{REQ-I-001} & Inspection and test & Schema-validation report and passing \TestCaseRef{TC-005} execution record. & \StatusPending\\
-\VerificationID{VER-006} & \RequirementRef{REQ-S-001} & Analysis and test & Access-control analysis, denial records, and passing \TestCaseRef{TC-006} execution record. & \StatusPass\\
-\VerificationID{VER-007} & \RequirementRef{REQ-D-001} & Inspection and test & Stored-history inspection and passing \TestCaseRef{TC-007} execution record. & \StatusPass\\
-\VerificationID{VER-008} & \RequirementRef{REQ-C-001} & Test & Approved deployment baseline and passing \TestCaseRef{TC-008} compatibility results. & \StatusPass\\
-\VerificationID{VER-009} & \RequirementRef{REQ-B-001} & Test & Timed analyst demonstration and passing \TestCaseRef{TC-009} execution record. & \StatusPending\\
+\VerificationID{VER-001} & \RequirementRef{REQ-F-001} & Test & Planned; not collected. Passing \TestCaseRef{TC-001} execution record showing creation of one request with a unique identifier. & \StatusPending\\
+\VerificationID{VER-002} & \RequirementRef{REQ-F-002} & Test & Planned; not collected. Passing \TestCaseRef{TC-002} execution record showing the current status and most recent update. & \StatusPending\\
+\VerificationID{VER-003} & \RequirementRef{REQ-Q-001} & Analysis and test & Planned; not collected. Timing analysis and passing \TestCaseRef{TC-003} measurements under the reference workload. & \StatusPending\\
+\VerificationID{VER-004} & \RequirementRef{REQ-F-003} & Inspection and test & Planned; not collected. Export inspection and passing \TestCaseRef{TC-004} execution record. & \StatusPending\\
+\VerificationID{VER-005} & \RequirementRef{REQ-I-001} & Inspection and test & Planned; not collected. Schema-validation report and passing \TestCaseRef{TC-005} execution record. & \StatusPending\\
+\VerificationID{VER-006} & \RequirementRef{REQ-S-001} & Analysis and test & Planned; not collected. Access-control analysis, denial records, and passing \TestCaseRef{TC-006} execution record. & \StatusPending\\
+\VerificationID{VER-007} & \RequirementRef{REQ-D-001} & Inspection and test & Planned; not collected. Stored-history inspection and passing \TestCaseRef{TC-007} execution record. & \StatusPending\\
+\VerificationID{VER-008} & \RequirementRef{REQ-C-001} & Test & Planned; not collected. Approved deployment baseline and passing \TestCaseRef{TC-008} compatibility results. & \StatusPending\\
+\VerificationID{VER-009} & \RequirementRef{REQ-B-001} & Test & Planned; not collected. Timed analyst demonstration and passing \TestCaseRef{TC-009} execution record. & \StatusPending\\
 \end{tabularx}
 \normalsize
 \section{Project Verification Plan}\label{Section:ProjectVerificationPlan}

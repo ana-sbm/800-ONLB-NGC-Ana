@@ -368,10 +368,11 @@ verifiable. Apply the identifier grammar and family definitions in
 Section~\ref{Section:RequirementIdentifierConvention}. Classify its primary
 family or subtype, write binding behavior with
 \textbf{shall}, assign one \gls{must}, \gls{should}, \gls{could}, or
-\gls{would} priority, assign one lifecycle status, and map it to at least one
+\gls{would} priority, assign a review state separately from implementation status, and map it to at least one
 use case and one test case. A requirement may be marked Done only when its
 mapped tests pass, verification is complete, traceability is current, and a
-controlled implementation version is known. Evaluate every Applicable or TBD
+controlled software implementation version is known. A document build or review
+is not implementation. Apply \hyperref[Section:RequirementCompletionCheck]{the completion check}. Evaluate every Applicable or TBD
 domain profile that intersects the proposed change and follow
 Section~\ref{Section:DomainProfileRequirements} before completing the
 requirements work.
@@ -444,7 +445,7 @@ guide, and the applicable register. Do not rename existing IDs when extending
 the convention.
 \item Use \textbf{shall} for binding requirements. Use priority terms only in
 the Priority field and with the definitions in the glossary.
-\item Give every requirement a priority, status, In Version value, use-case
+\item Give every requirement a priority, review state, implementation status, software version value, use-case
 mapping, and test-case mapping.
 \item Enter \NoVersion\ when a requirement is not Done and no completed
 implementation version applies.

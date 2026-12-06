@@ -1,13 +1,15 @@
-# SP800Project Step 6 review
+# SP800Project instructor-feedback correction review
 
-November 22, 2026. Document version 0.10. Owner review pending.
+December 6, 2026. Document revision 0.11. Owner review pending.
 
-Recorded ARC-002 OMS applicability and architecture compatibility as Proposed, preserving inherited ARC-001. Added context, drivers, alternatives, trade-offs, risks, consequences and approval-evidence needs. Added 12 OMS unresolved-decision rows, six pending status mappings, and nine project unresolved-value areas. All open decisions are owned by A. Crone with decision dates TBD. Linked requirements, UC-006, traceability and evidence plans reciprocally.
+Separated requirement review state from system/software implementation status. All 27 requirement definitions now have Open implementation status and no completed software version (empty set). The 18 project candidates retain Proposed review state. Inherited examples are scope unreviewed; no scope approval or retirement was inferred. Corrected six inherited Done rows, one In Progress row, and six unsupported numeric software-version values. Preserved all 27 IDs and requirement statements, verified against the pre-edit backup.
 
-OMS Version 2.5 remains a proposed target, not an approved authoritative baseline or compliance result. REQ-I-004 (lecture REQ-OMS-01) and REQ-C-002 remain Proposed, with In Version empty set. Verification and validation remain Pending, evidence not collected. No CAL/gateway responsibility was assigned and no host-boundary change was made. Lecture numerical allocations remain teaching values pending project approval.
+Corrected six inherited verification PASS labels to Pending. All 27 verification entries are now Pending. The nine inherited evidence descriptions explicitly say Planned; not collected. The example evidence result says Not executed; evidence not collected. Existing validation plans and planned evidence slots remain unchanged. No product test was run.
 
-Built from authoritative F: sources into the separate F: DevFTDI245RReviewBuild output folder. All six portable TeX Live commands completed: pdflatex, bibtex, makeglossaries, makeindex, pdflatex, pdflatex. Final PDF: 170 pages. Final log has no fatal errors, undefined references, multiply defined labels, overfull boxes or build warnings. Existing underfull-box notices in unchanged guide prose remain.
+Clarified document revision versus software version, added a completion check before marking Done, and updated AI requirements guidance, implementation guidance, OMS requirement dispositions, history and AI prompt log. Historical records were retained. The broader template-scope review and all unrelated low-priority tasks remain deferred. No version-control actions were performed.
 
-Verified 2,007 internal GoTo targets with zero missing targets. Rendered and visually checked the new decision and unresolved-value register pages. Printed pages 8-9 contain project TBDs; pages 52-55 contain the proposed OMS decision, alternatives, OMS TBDs and mapping questions. The verified PDF and log were copied to the project root and review outputs.
+Build: authoritative F: sources, isolated F: DevFTDI245RReviewBuild output directory, portable TeX Live. All six commands passed (pdflatex, bibtex, makeglossaries, makeindex, pdflatex, pdflatex). Final PDF: 175 pages. No fatal errors, undefined references, multiply defined labels, overfull boxes or build warnings. Existing underfull-box notices in unchanged guide prose remain.
 
-All low-priority tasks remain deferred, including FTDI/CAL Tier 1 research, budget/schedule rationale, bibliography review, broad pagination review and Semantic Versioning. Version 0.10 continues the current document revision sequence. No version-control actions were performed. No product compliance or stakeholder acceptance is claimed.
+Verified 2,023 internal GoTo targets with zero missing targets. Checked source invariants for requirement IDs, wording, implementation/review states, software versions and verification states. Rendered and visually reviewed the status definitions, inherited registers, candidate requirement tables, verification corrections and evidence example. Status explanation: printed pages 21-22; inherited registers: 28-31; project candidates: 32-43; corrected inherited verification register: 76; evidence example: 141.
+
+The verified PDF and log were copied to the F: project root and outputs for review. Document build success is not evidence of product implementation, verification, validation or OMS compliance.
