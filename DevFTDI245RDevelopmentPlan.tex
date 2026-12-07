@@ -86,6 +86,129 @@ Platform support & TBD: macOS/Windows/Linux versions, drivers, SDKs and configur
 Operator interaction & TBD: interaction mechanism, age accuracy and update interval. & \RequirementRef{REQ-F-004} & A. Crone & TBD\\
 Verification and validation & TBD: procedures, execution participants, independent reviewers, unresolved acceptance criteria, evidence locations and execution dates. & \hyperref[Table:ProjectVerificationRegister]{Verification plans}; \hyperref[Table:ProjectValidationRegister]{validation plans} & A. Crone & TBD\\
 \end{tabularx}
+
+\section{Week 3 Requirements Review-Gate Workflow Record}
+\label{Section:Week3WorkflowRecord}
+Date: December 6, 2026. Owner: A. Crone. This record describes the
+integrated Week 3 document candidate and its review boundaries. The recorded
+integration snapshot is document revision 0.15; revision \DocumentVersion\ adds
+this workflow record. Neither revision is a software implementation version.
+Material AI assistance is recorded in \ChapterRef{AIPromptLog}; changes are
+linked in \ChapterRef{DocumentHistory}. The shared execution rules remain in
+\ChapterRef{AIImplementationWorkflow}.
+
+\subsection{Delegation Choice and Agent Boundaries}
+\label{Section:Week3DelegationBoundaries}
+Work was performed sequentially by one Codex agent acting as
+\texttt{aiaCoordinator} and \texttt{aiaDeveloper}. No subagents were launched.
+The work involved dependent changes to shared registers; one writer maintained
+identifier and mapping consistency. Parallel delegation would add coordination
+and integration cost to these dependent edits without a clear benefit.
+
+Codex drafted and integrated owner-authorized document changes, inspected source
+manuals, maintained traceability, rebuilt the document and reviewed affected PDF
+pages. It did not implement software, execute product tests, collect stakeholder
+validation evidence, approve requirements or OMS compliance, or perform
+version-control actions. The host application boundary remains unchanged;
+external sensor hardware, ADC, counter, FT245R, OS driver and consumer retain
+their existing external roles.
+
+A. Crone reviews proposed wording, authorizes project edits, resolves material
+scope and architecture decisions and handles version control. Formal baseline
+acceptance and course-review disposition remain human decisions. Self-review
+by the authoring agent is not independent review.
+
+\subsection{Integration and Document Checks}
+\label{Section:Week3IntegrationChecks}
+The integrated revision 0.15 candidate preserves existing IDs and all 32 rows
+of \hyperref[Table:ProjectTraceabilityRegister]{the project trace matrix}.
+Four rows link \RequirementRef{REQ-F-011} and \RequirementRef{REQ-F-012} to
+their supporting \hyperref[Table:VerifiedSourceFacts]{source facts}; the
+\hyperref[Table:SourceManualInventory]{manual inventory} retains the exact
+source titles, revisions and citation locations. Need summaries link to the
+existing stories without introducing new need IDs.
+
+Project candidate requirements retain Proposed review state, Open implementation
+status and software version \NoVersion, as explained in
+\hyperref[Section:RequirementReviewAndImplementation]{the status convention}.
+\hyperref[Table:ProjectVerificationRegister]{Verification checks} and
+\hyperref[Table:ProjectValidationRegister]{validation checks} remain Pending;
+product execution is Not executed and evidence is Not collected.
+\TestCaseRef{TC-010} defines the observable rule for \VerificationRef{VER-028};
+it is a planned procedure, not an execution result.
+
+All six document-build commands completed successfully for the revision 0.15
+snapshot: \texttt{pdflatex}, \texttt{bibtex}, \texttt{makeglossaries},
+\texttt{makeindex}, \texttt{pdflatex}, \texttt{pdflatex}. The PDF contained
+188 pages; all 2,482 internal links resolved. The traceability explanation and
+matrix were visually inspected on printed pages 77--82. These historical
+page and link counts describe revision 0.15, not the regenerated revision
+\DocumentVersion. Current build commands, results and review locations are
+recorded in the project-root \texttt{DevFTDI245RBuildReport.md} and
+\texttt{DevFTDI245RManual.log}. Document checks establish document integrity;
+they do not establish product compliance or stakeholder acceptance.
+
+\subsection{Reviewer Findings and Dispositions}
+\label{Section:Week3ReviewerFindings}
+\begin{description}[leftmargin=0.5cm,style=nextline]
+\item[Instructor feedback: implementation status and version.]
+Requirement Status and Version describe system/software implementation, not
+completion of document drafting. Addressed in the document: implementation
+statuses are Open and implementation versions are unset. Product completion
+remains unclaimed. See
+\hyperref[Section:RequirementReviewAndImplementation]{the requirement convention}.
+\item[Instructor feedback: actionable stakeholder stories.]
+Stories must express stakeholder capabilities and outcomes. Incorporated into
+\UserStoryRef{US-004}, \UserStoryRef{US-005}, \UserStoryRef{US-006} and
+\UserStoryRef{US-007} while preserving IDs. Stakeholder validation remains
+Pending; \ValidationRef{VAL-004} includes the operator question and intended
+operating context. Authoring approval does not constitute validation.
+\item[Codex self-review: trace-matrix heading overflow.]
+The expanded matrix initially had overflowing headings. Corrected, rebuilt and
+visually checked; the 32 existing row mappings were preserved. This disposition
+records document self-review only.
+\item[Independent technical review of the integrated Week 3 candidate.]
+Pending. No independent reviewer findings or acceptance decision have been
+recorded. Reviewer identity and review date are TBD, owned by A. Crone.
+Codex's checks are self-review; no independent \texttt{aiaReviewer} was launched.
+\end{description}
+
+\subsection{Owner Decisions and Pending Handoffs}
+\label{Section:Week3OwnerDecisions}
+Recorded owner direction: use \texttt{mseManualStudent-V1.44.pdf}; preserve
+existing IDs; work directly in the F: project; retain Proposed/Open candidate
+states and pending checks and evidence; leave version control to A. Crone.
+The owner authorized the document edits, including this record. Authorization
+to edit does not approve a baseline or establish OMS compliance.
+
+All decisions below remain Pending. Owner: A. Crone; decision date: TBD for
+each item. Unknown dates are not scheduled commitments.
+\begin{description}[leftmargin=0.5cm,style=nextline]
+\item[Acquisition applicability.]
+Approve the product driver and device mode before treating the conditional
+D2XX requirements \RequirementRef{REQ-F-011} and \RequirementRef{REQ-F-012}
+as applicable. The manual facts do not select the product configuration.
+\item[Implementation and execution.]
+Identify a controlled implementation and test harness before executing
+\TestCaseRef{TC-010}/\VerificationRef{VER-028}; approve timeout values and
+complete the \VerificationRef{VER-029} procedure. Execution remains Not
+executed; evidence remains Not collected.
+\item[Review and validation.]
+Identify the independent reviewer and stakeholder participants, collect their
+findings and observations, and record authorized dispositions. Independent
+review and stakeholder validation remain Pending.
+\item[Review-gate acceptance.]
+Record acceptance, requested changes or rejection after review. Acceptance is
+not inferred from authorization to edit or a successful PDF build. Course
+review authority beyond the project owner remains to be confirmed.
+\end{description}
+Detailed unresolved values remain in
+\hyperref[Table:ProjectUnresolvedValues]{the project unresolved-value register};
+OMS choices remain in
+\hyperref[Table:OMSUnresolvedDecisions]{the OMS unresolved-decision register}
+under proposed \ArchitectureRef{ARC-002}. This record does not close or
+duplicate those decisions. Low-priority tasks remain deferred.
+
 \section{Configuration and Publication}
 Editable LaTeX, TikZ, bibliography, build configuration, and AI instructions
 are maintained sources. Build results are document evidence only.
