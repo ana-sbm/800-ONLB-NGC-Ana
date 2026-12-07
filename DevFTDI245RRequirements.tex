@@ -798,6 +798,50 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Planned checks} & \VerificationRef{VER-027}; \hyperref[PlannedEvidence:VER-027]{evidence planned, not collected}. Test procedure IDs: TBD. Acceptance criteria are proposed in the \hyperref[Table:ProjectVerificationRegister]{verification register}. No checks executed.\\
 \textbf{Architecture decision} & \ArchitectureRef{ARC-002}, Proposed; applicability and interface decisions TBD in \hyperref[Table:OMSUnresolvedDecisions]{the OMS decision register}.\\
 \end{tabularx}
+\subsection{Source-Derived Functional Candidates}
+\label{Section:SourceDerivedCandidates}
+The following two candidates derive from
+\hyperref[Table:VerifiedSourceFacts]{verified source statements}.
+\hyperref[Fact:FACT-01]{FACT-01}, \hyperref[Fact:FACT-02]{FACT-02} and
+\hyperref[Fact:FACT-05]{FACT-05} constrain applicability; they do not select
+FIFO/bit-bang operation or D2XX. Timeout configuration is not a publication
+latency guarantee under \RequirementRef{REQ-Q-002}.
+
+\begin{tabularx}{\linewidth}{L{3.2cm}Y}
+\caption{REQ-F-011 Candidate\label{Table:REQ-F-011}}\\
+\toprule\textbf{Field} & \textbf{Description}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Description}\\\midrule\endhead\bottomrule\endlastfoot
+\textbf{Identifier} & \RequirementID{REQ-F-011}\\
+\textbf{Candidate statement} & When D2XX is the approved acquisition interface and \texttt{FT\_Read} returns \texttt{FT\_OK}, the host subsystem shall submit only the number of bytes reported by \texttt{lpdwBytesReturned} from that call to sample qualification.\\
+\textbf{Source facts} & \hyperref[Fact:FACT-03]{FACT-03}; applicability: \hyperref[Fact:FACT-02]{FACT-02}.\\
+\textbf{Linked stories} & \UserStoryRef{US-005}; supports \UserStoryRef{US-004}.\\
+\textbf{Mapped use cases} & \UseCaseRef{UC-004}; supports \UseCaseRef{UC-005}.\\
+\textbf{Related requirements} & \RequirementRef{REQ-F-005} and \RequirementRef{REQ-F-008}.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: A. Crone; decision date: TBD.\\
+\textbf{Planned check} & \VerificationRef{VER-028}; \hyperref[PlannedEvidence:VER-028]{evidence not collected}. Test procedure: \TestCaseRef{TC-010}; Not executed.\\
+\textbf{Open policy} & Treatment of incomplete sample records, non-FT\_OK results, retry, discard and fault reporting: TBD.\\
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{L{3.2cm}Y}
+\caption{REQ-F-012 Candidate\label{Table:REQ-F-012}}\\
+\toprule\textbf{Field} & \textbf{Description}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Description}\\\midrule\endhead\bottomrule\endlastfoot
+\textbf{Identifier} & \RequirementID{REQ-F-012}\\
+\textbf{Candidate statement} & When D2XX is the approved acquisition interface, the host subsystem shall configure the device\textquotesingle s read and write timeout parameters through \texttt{FT\_SetTimeouts}, using the approved values expressed in milliseconds, before its first acquisition read.\\
+\textbf{Source facts} & \hyperref[Fact:FACT-04]{FACT-04}; read-timeout context: \hyperref[Fact:FACT-03]{FACT-03}.\\
+\textbf{Linked stories} & \UserStoryRef{US-005}; supports \UserStoryRef{US-004}.\\
+\textbf{Mapped use cases} & \UseCaseRef{UC-004}; supports \UseCaseRef{UC-005}.\\
+\textbf{Related requirements} & Supports acquisition/fault handling; does not establish \RequirementRef{REQ-Q-002}.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: A. Crone; decision date: TBD.\\
+\textbf{Planned check} & \VerificationRef{VER-029}; \hyperref[PlannedEvidence:VER-029]{evidence not collected}. Test procedure ID: TBD; not executed.\\
+\textbf{Open policy} & Read/write timeout values, configuration-failure handling and supported D2XX configurations: TBD.\\
+\end{tabularx}
 \section{Candidate Decision Dependencies}
 Unresolved project values are consolidated in
 \hyperref[Table:ProjectUnresolvedValues]{the owned TBD register}.

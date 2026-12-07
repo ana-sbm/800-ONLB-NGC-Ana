@@ -114,8 +114,8 @@ The canonical mappings are in \hyperref[Table:TraceabilityMatrix]{the traceabili
 \textbf{Goal} & Deliver qualified sensor sample records to a downstream consumer while acquisition continues as earlier samples are processed and delivered.\\
 \textbf{Primary actor} & Downstream consumer, represented by the \hyperref[Stakeholder:MissionIntegrator]{mission-integrator}.\\
 \textbf{Linked stories} & \UserStoryRef{US-005}, \UserStoryRef{US-007}; supports \UserStoryRef{US-004}. \UserStoryRef{US-006} applies across supported platforms.\\
-\textbf{Mapped requirements} & \RequirementRef{REQ-F-005}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-F-007}, \RequirementRef{REQ-F-008}, \RequirementRef{REQ-I-002}, \RequirementRef{REQ-I-003}, \RequirementRef{REQ-Q-002}, \RequirementRef{REQ-Q-003}, \RequirementRef{REQ-Q-004}, \RequirementRef{REQ-Q-005}, \RequirementRef{REQ-F-009}, \RequirementRef{REQ-Q-008}, \RequirementRef{REQ-F-010}, \RequirementRef{REQ-I-004}. All are proposed candidates.\\
-\textbf{Mapped tests} & TBD; owner: A. Crone; decision date: TBD.\\
+\textbf{Mapped requirements} & \RequirementRef{REQ-F-005}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-F-007}, \RequirementRef{REQ-F-008}, \RequirementRef{REQ-I-002}, \RequirementRef{REQ-I-003}, \RequirementRef{REQ-Q-002}, \RequirementRef{REQ-Q-003}, \RequirementRef{REQ-Q-004}, \RequirementRef{REQ-Q-005}, \RequirementRef{REQ-F-009}, \RequirementRef{REQ-Q-008}, \RequirementRef{REQ-F-010}, \RequirementRef{REQ-I-004}. \RequirementRef{REQ-F-011} and \RequirementRef{REQ-F-012} apply conditionally on D2XX approval. All are proposed candidates.\\
+\textbf{Mapped tests} & \TestCaseRef{TC-010} for \RequirementRef{REQ-F-011} only, Not executed; other procedures TBD. Owner: A. Crone; decision date: TBD.\\
 \textbf{Precondition} & The host subsystem is running, the acquisition interface is configured, and the consumer connection is established according to the agreed interface contract.\\
 \textbf{Trigger} & The acquisition interface makes a new sensor observation available to the host subsystem.\\
 \textbf{Main flow 1} & Receive the observation through the acquisition interface.\\
@@ -142,8 +142,8 @@ The canonical mappings are in \hyperref[Table:TraceabilityMatrix]{the traceabili
 \textbf{Goal} & Enable the operator to interpret current sensor values and their availability, validity, and age when deciding whether to use a reading.\\
 \textbf{Primary actor} & \hyperref[Stakeholder:Operator]{operator}.\\
 \textbf{Linked stories} & \UserStoryRef{US-004}, \UserStoryRef{US-007}. \UserStoryRef{US-006} applies across supported platforms.\\
-\textbf{Mapped requirements} & \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-F-007}, \RequirementRef{REQ-I-003}, \RequirementRef{REQ-Q-006}, \RequirementRef{REQ-Q-007}, \RequirementRef{REQ-Q-008}, \RequirementRef{REQ-F-010}, \RequirementRef{REQ-I-004}. All are proposed candidates.\\
-\textbf{Mapped tests} & TBD; owner: A. Crone; decision date: TBD.\\
+\textbf{Mapped requirements} & \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-F-007}, \RequirementRef{REQ-I-003}, \RequirementRef{REQ-Q-006}, \RequirementRef{REQ-Q-007}, \RequirementRef{REQ-Q-008}, \RequirementRef{REQ-F-010}, \RequirementRef{REQ-I-004}. \RequirementRef{REQ-F-011} and \RequirementRef{REQ-F-012} apply conditionally on D2XX approval. All are proposed candidates.\\
+\textbf{Mapped tests} & \TestCaseRef{TC-010} for \RequirementRef{REQ-F-011} only, Not executed; other procedures TBD. Owner: A. Crone; decision date: TBD.\\
 \textbf{Precondition} & The host subsystem is running and the operator can access its published sensor information. A current sample need not exist.\\
 \textbf{Trigger} & The operator requests sensor information, or the subsystem detects a change in sample or sensor status.\\
 \textbf{Main flow 1} & Determine sensor availability using the agreed detection rules.\\
@@ -265,14 +265,15 @@ OMS applicability remains a separate pending decision; no OMS contract or numeri
 \end{tabularx}
 
 \section{Verification and Validation Planning Links}
-\UseCaseRef{UC-004}: \VerificationRef{VER-011}, \VerificationRef{VER-012}, \VerificationRef{VER-013}, \VerificationRef{VER-014}, \VerificationRef{VER-015}, \VerificationRef{VER-016}, \VerificationRef{VER-017}, \VerificationRef{VER-018}, \VerificationRef{VER-020}, \VerificationRef{VER-021}, \VerificationRef{VER-022}, \VerificationRef{VER-023}, \VerificationRef{VER-026}, \VerificationRef{VER-019}. Stakeholder validation: \ValidationRef{VAL-004}, \ValidationRef{VAL-005}, \ValidationRef{VAL-006}, \ValidationRef{VAL-007}, \ValidationRef{VAL-008}. Test procedures remain TBD; evidence is planned, not collected.
+\UseCaseRef{UC-004}: \VerificationRef{VER-011}, \VerificationRef{VER-012}, \VerificationRef{VER-013}, \VerificationRef{VER-014}, \VerificationRef{VER-015}, \VerificationRef{VER-016}, \VerificationRef{VER-017}, \VerificationRef{VER-018}, \VerificationRef{VER-020}, \VerificationRef{VER-021}, \VerificationRef{VER-022}, \VerificationRef{VER-023}, \VerificationRef{VER-026}, \VerificationRef{VER-019}. Stakeholder validation: \ValidationRef{VAL-004}, \ValidationRef{VAL-005}, \ValidationRef{VAL-006}, \ValidationRef{VAL-007}, \ValidationRef{VAL-008}. Test procedures other than \TestCaseRef{TC-010} for \RequirementRef{REQ-F-011} remain TBD; all evidence is planned, not collected.
 
-\UseCaseRef{UC-005}: \VerificationRef{VER-010}, \VerificationRef{VER-012}, \VerificationRef{VER-013}, \VerificationRef{VER-016}, \VerificationRef{VER-018}, \VerificationRef{VER-024}, \VerificationRef{VER-025}, \VerificationRef{VER-026}, \VerificationRef{VER-019}. Stakeholder validation: \ValidationRef{VAL-004}, \ValidationRef{VAL-005}, \ValidationRef{VAL-006}, \ValidationRef{VAL-007}, \ValidationRef{VAL-008}. Test procedures remain TBD; evidence is planned, not collected.
+\UseCaseRef{UC-005}: \VerificationRef{VER-010}, \VerificationRef{VER-012}, \VerificationRef{VER-013}, \VerificationRef{VER-016}, \VerificationRef{VER-018}, \VerificationRef{VER-024}, \VerificationRef{VER-025}, \VerificationRef{VER-026}, \VerificationRef{VER-019}. Stakeholder validation: \ValidationRef{VAL-004}, \ValidationRef{VAL-005}, \ValidationRef{VAL-006}, \ValidationRef{VAL-007}, \ValidationRef{VAL-008}. Test procedures other than \TestCaseRef{TC-010} for \RequirementRef{REQ-F-011} remain TBD; all evidence is planned, not collected.
 
-\UseCaseRef{UC-006}: \VerificationRef{VER-019}, \VerificationRef{VER-027}. Stakeholder validation: \ValidationRef{VAL-004}, \ValidationRef{VAL-007}, \ValidationRef{VAL-008}. Test procedures remain TBD; evidence is planned, not collected.
+\UseCaseRef{UC-006}: \VerificationRef{VER-019}, \VerificationRef{VER-027}. Stakeholder validation: \ValidationRef{VAL-004}, \ValidationRef{VAL-007}, \ValidationRef{VAL-008}. Test procedures other than \TestCaseRef{TC-010} for \RequirementRef{REQ-F-011} remain TBD; all evidence is planned, not collected.
 
 \section{OMS Assessment Decision Context}
 \UseCaseRef{UC-006} assesses the proposed direction in \ArchitectureRef{ARC-002}.
 Its applicability, baseline and assessment inputs remain TBD in
 \hyperref[Table:OMSUnresolvedDecisions]{the OMS unresolved-decision register}.
 No operational gateway or CAL allocation is selected by this use case.
+\paragraph{Source-derived check links.} \UseCaseRef{UC-004} and \UseCaseRef{UC-005} link to \VerificationRef{VER-028} and \VerificationRef{VER-029}, both Pending with evidence not collected. \TestCaseRef{TC-010} defines the \VerificationRef{VER-028} procedure, Not executed; the \VerificationRef{VER-029} procedure remains TBD.
