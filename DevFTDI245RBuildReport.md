@@ -1,13 +1,19 @@
-# SP800Project VER-028 procedure review
+# SP800Project build and PDF review
 
-December 6, 2026. Document revision 0.14. Owner review pending.
+Document revision: 0.15. Review date: December 6, 2026. Owner: A. Crone.
 
-Applied the approved VER-028 approach for REQ-F-011 as planned test procedure TC-010, continuing the existing TC-001 through TC-009 sequence. Defined a D2XX test double, an observable read-to-qualification boundary before filtering, setup and per-case resets, full/short/zero-byte inputs, exact expected buffer prefixes, execution steps, observable pass/fail rules, planned records, prerequisites and exclusions. The three example buffers contain hexadecimal test bytes, not product encoding allocations.
+## Trace matrix changes
 
-Updated VER-028, the REQ-F-011 planned-check field, relevant use-case test mappings, two canonical trace rows, and the existing evidence slot. IDs preserved. VER-028 remains Pending; execution Not executed; evidence Not collected. REQ-F-011 remains Proposed/Open with no software implementation version. No implementation, test harness, product test execution or hardware/driver result was produced or inferred. D2XX approval remains a prerequisite for closing product verification. Missing prerequisites do not constitute a product PASS or FAIL.
+Added linked stakeholder Need summaries to all 32 project trace rows, preserving all existing IDs and original story, requirement, use-case, verification, evidence, validation and test mappings. Added Source Facts links to the four rows involving REQ-F-011 and REQ-F-012. REQ-F-011 links FACT-03 and FACT-02; REQ-F-012 links FACT-04 and FACT-03. Need summaries link to existing stories without introducing need IDs. Updated the document history and AI prompt log.
 
-Built from authoritative F: sources into F: DevFTDI245RReviewBuild using portable TeX Live. All six commands passed: pdflatex, bibtex, makeglossaries, makeindex, pdflatex, pdflatex. Final PDF: 185 pages. No fatal errors, undefined references, multiply defined labels, overfull boxes or build warnings in final log; existing underfull-box notices in unchanged guide text remain.
+## Build check
 
-Checked 2,196 internal GoTo targets with zero missing targets. Confirmed reciprocal procedure/requirement/verification/evidence navigation, stable existing IDs, unique new TC-010 ID and required Proposed/Open/Pending/Not-executed/Not-collected states. Rendered and visually reviewed procedure pages, the VER-028 register row and evidence slot. Printed pages: procedure 73-74; verification 86; evidence 151.
+All six commands succeeded using the portable F: toolchain: pdflatex, bibtex, makeglossaries, makeindex, pdflatex, pdflatex. The isolated ReviewBuild directory prevents interference with editor builds. Final PDF: 188 pages. Final log has no TeX errors, warnings, undefined references, duplicate labels or overfull boxes. Pre-existing underfull spacing messages remain.
 
-Verified PDF and log copied to the F: project root and review outputs. No version-control actions performed; unrelated low-priority work remains deferred. Document build success does not establish product verification or stakeholder validation.
+## PDF and trace checks
+
+Visually inspected the explanatory page and all five matrix pages: printed pages 77-82 (PDF pages 92-97). Repeated headings and continuation notices are present; rows remain intact and headings fit. Programmatic comparison confirmed all 32 pre-existing row mappings are unchanged. All 2,482 internal GoTo links resolve to named destinations. Four rows have the intended source-fact mappings. Requirements REQ-F-011 and REQ-F-012 remain Proposed, Open and without a software implementation version. Project verification checks remain Pending; execution remains Not executed and evidence remains Not collected. Source inspection is distinct from product verification and stakeholder validation.
+
+## Delivery
+
+The reviewed PDF and final log were copied to the F: project root and workspace outputs. No version-control actions or deferred low-priority tasks were performed.
