@@ -522,7 +522,7 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Identifier} & \RequirementID{REQ-F-005}\\
 \textbf{Candidate statement} & The host subsystem shall continue acquiring new observations while previously acquired samples are processed and delivered, within the approved operating workload.\\
 \textbf{Linked stories} & \UserStoryRef{US-005}\\
-\textbf{Mapped use cases} & \UseCaseRef{UC-004}\\
+\textbf{Mapped use cases} & \UseCaseRef{UC-004} Recording design: \UseCaseRef{UC-007} (supporting coverage only).\\
 \textbf{Lecture alias} & Project-derived candidate.\\
 \textbf{Review state} & Proposed.\\
 \textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
@@ -538,7 +538,7 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Identifier} & \RequirementID{REQ-F-006}\\
 \textbf{Candidate statement} & The host subsystem shall provide the agreed acquisition, publication, and status behavior on each approved macOS, Windows, and Linux configuration.\\
 \textbf{Linked stories} & \UserStoryRef{US-006}\\
-\textbf{Mapped use cases} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}\\
+\textbf{Mapped use cases} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} Recording design: \UseCaseRef{UC-007} (supporting coverage only).\\
 \textbf{Lecture alias} & Project-derived candidate.\\
 \textbf{Review state} & Proposed.\\
 \textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
@@ -586,7 +586,7 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Identifier} & \RequirementID{REQ-F-009}\\
 \textbf{Candidate statement} & When buffering capacity is exhausted, the host subsystem shall apply the approved overload policy and expose an indication accounting for discarded samples or acquisition interruptions.\\
 \textbf{Linked stories} & \UserStoryRef{US-005}, \UserStoryRef{US-007}\\
-\textbf{Mapped use cases} & \UseCaseRef{UC-004}\\
+\textbf{Mapped use cases} & \UseCaseRef{UC-004} Recording design: \UseCaseRef{UC-007} (supporting coverage only).\\
 \textbf{Lecture alias} & Project-derived candidate.\\
 \textbf{Review state} & Proposed.\\
 \textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
@@ -620,7 +620,7 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Identifier} & \RequirementID{REQ-I-002}\\
 \textbf{Candidate statement} & For each qualified sample published to the local downstream consumer, the host subsystem shall provide a sample record containing the 8-bit code, validity state, timestamp, and monotonically increasing sequence number.\\
 \textbf{Linked stories} & \UserStoryRef{US-005}, \UserStoryRef{US-007}\\
-\textbf{Mapped use cases} & \UseCaseRef{UC-004}\\
+\textbf{Mapped use cases} & \UseCaseRef{UC-004} Recording design: \UseCaseRef{UC-007} (supporting coverage only).\\
 \textbf{Lecture alias} & REQ-IF-01\\
 \textbf{Review state} & Proposed.\\
 \textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
@@ -820,7 +820,7 @@ implementation and execution remain unresolved as stated below.
 \textbf{Candidate statement} & When D2XX is the approved acquisition interface and \texttt{FT\_Read} returns \texttt{FT\_OK}, the host subsystem shall submit only the number of bytes reported by \texttt{lpdwBytesReturned} from that call to sample qualification.\\
 \textbf{Source facts} & \hyperref[Fact:FACT-03]{FACT-03}; applicability: \hyperref[Fact:FACT-02]{FACT-02}.\\
 \textbf{Linked stories} & \UserStoryRef{US-005}; supports \UserStoryRef{US-004}.\\
-\textbf{Mapped use cases} & \UseCaseRef{UC-004}; supports \UseCaseRef{UC-005}.\\
+\textbf{Mapped use cases} & \UseCaseRef{UC-004}; supports \UseCaseRef{UC-005}. Recording design: \UseCaseRef{UC-007} (supporting coverage only).\\
 \textbf{Related requirements} & \RequirementRef{REQ-F-005} and \RequirementRef{REQ-F-008}.\\
 \textbf{Review state} & Proposed.\\
 \textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
@@ -838,7 +838,7 @@ implementation and execution remain unresolved as stated below.
 \textbf{Candidate statement} & When D2XX is the approved acquisition interface, the host subsystem shall configure the device\textquotesingle s read and write timeout parameters through \texttt{FT\_SetTimeouts}, using the approved values expressed in milliseconds, before its first acquisition read.\\
 \textbf{Source facts} & \hyperref[Fact:FACT-04]{FACT-04}; read-timeout context: \hyperref[Fact:FACT-03]{FACT-03}.\\
 \textbf{Linked stories} & \UserStoryRef{US-005}; supports \UserStoryRef{US-004}.\\
-\textbf{Mapped use cases} & \UseCaseRef{UC-004}; supports \UseCaseRef{UC-005}.\\
+\textbf{Mapped use cases} & \UseCaseRef{UC-004}; supports \UseCaseRef{UC-005}. Recording design: \UseCaseRef{UC-007} (supporting coverage only).\\
 \textbf{Related requirements} & Supports acquisition/fault handling; does not establish \RequirementRef{REQ-Q-002}.\\
 \textbf{Review state} & Proposed.\\
 \textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\

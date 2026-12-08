@@ -140,3 +140,32 @@ and \RequirementRef{REQ-I-004}. The existing project trace rows retain
 \VerificationRef{VER-019}, \VerificationRef{VER-027} and \ValidationRef{VAL-008}
 and their planned evidence links. Decision status remains Proposed; no product
 evidence or approval is introduced by this trace.
+
+\section{Recording Design Trace and Coverage Gaps}
+\label{Section:RecordingDesignTrace}
+This supplements the canonical project matrix without deleting or renumbering
+its 32 rows. The new source need is \UserStoryRef{US-009}, with supporting
+\UserStoryRef{US-004}, \UserStoryRef{US-005} and \UserStoryRef{US-006}.
+The actor scenario is \UseCaseRef{UC-007}. Each requirement retains its
+existing definition and planned verification; the new diagrams are design
+inspection artifacts, not passing execution evidence. Existing
+\hyperref[Table:ProjectValidationRegister]{validation plans} remain Pending;
+recording-specific validation allocation for \UserStoryRef{US-009} is TBD.
+\begin{tabularx}{\linewidth}{L{3.3cm}YL{3.0cm}}
+\caption{Recording Cross-View Design Trace\label{Table:RecordingDesignTrace}}\\
+\toprule\textbf{Driver} & \textbf{Design contribution / coverage limit} & \textbf{Check / evidence}\\\midrule\endfirsthead
+\toprule\textbf{Driver} & \textbf{Design contribution / coverage limit (continued)} & \textbf{Check / evidence}\\\midrule\endhead
+\bottomrule\endlastfoot
+\RequirementRef{REQ-F-005}; \UserStoryRef{US-005} & \hyperref[Class:AcquisitionWorker]{Producer}, \hyperref[Class:SampleBuffer]{buffer} and \hyperref[Class:RecordingWorker]{consumer}; \hyperref[Figure:RecordingTransferSequence]{par sequence} permits independent progress. \hyperref[Figure:RecordingSessionStates]{Lifecycle} coordinates stop. Scheduling/workload bounds TBD. & \VerificationRef{VER-011}: Pending; \hyperref[PlannedEvidence:VER-011]{Not collected}.\\
+\RequirementRef{REQ-F-006}; \UserStoryRef{US-006} & Borrowed \hyperref[Class:IFtdiSource]{source} and \hyperref[Class:IRecordingSink]{sink} contracts isolate platform mechanisms. No cross-platform behavior is demonstrated by a UML view. & \VerificationRef{VER-012}: Pending; \hyperref[PlannedEvidence:VER-012]{Not collected}.\\
+\RequirementRef{REQ-F-009}; \UserStoryRef{US-005} & \hyperref[Class:SampleBuffer]{Buffer} exposes full outcome; \hyperref[Table:UC007]{UC-007} names overload alternative. Policy/capacity TBD; no silently selected discard rule. & \VerificationRef{VER-015}: Pending; \hyperref[PlannedEvidence:VER-015]{Not collected}.\\
+\RequirementRef{REQ-I-002}; \UserStoryRef{US-007} & \hyperref[Class:SampleRecord]{Record} uses canonical local fields; \hyperref[Figure:RecordingTransferSequence]{sequence} transfers ownership. File encoding is separate and TBD. & \VerificationRef{VER-017}: Pending; \hyperref[PlannedEvidence:VER-017]{Not collected}.\\
+\RequirementRef{REQ-F-011}; \UserStoryRef{US-005} & Conditional D2XX source result to \hyperref[Class:SampleQualifier]{qualifier} uses returned prefix only. \hyperref[Figure:RecordingTransferSequence]{Read success} does not imply a full record. & \VerificationRef{VER-028}; \TestCaseRef{TC-010}: Pending / Not executed; \hyperref[PlannedEvidence:VER-028]{Not collected}.\\
+\RequirementRef{REQ-F-012}; \UserStoryRef{US-005} & Conditional source open/configuration precedes worker begin in \hyperref[Figure:RecordingStartupSequence]{startup}. Approved timeout values remain TBD. & \VerificationRef{VER-029}: Pending; \hyperref[PlannedEvidence:VER-029]{Not collected}.\\
+\UserStoryRef{US-009}; MSE 4.25 & \hyperref[RecordingGap:File]{File}, \hyperref[RecordingGap:Control]{control} and \hyperref[RecordingGap:Fault]{fault/shutdown} candidates have no formal requirement allocation yet. \hyperref[Figure:RecordingShutdownSequence]{Shutdown sequence} and \hyperref[Figure:RecordingSessionStates]{state machine} record proposed choices. & Requirement, check and validation IDs TBD. Evidence Not collected.\\
+\end{tabularx}
+\paragraph{Self-review criteria.} All sequence participants have registered
+responsibilities; source/sink methods match interfaces; lifecycle guards permit
+normal and fault shutdown paths; queue ownership agrees with producer/consumer
+handoff; stop and cleanup are distinct. Team review and independent review
+remain Pending. No document check substitutes for product verification.

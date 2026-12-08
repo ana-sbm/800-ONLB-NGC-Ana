@@ -100,3 +100,44 @@ All new product verification and validation plans remain Pending.
 Lecture numerical allocations are teaching values pending project approval,
 not product commitments. Other unresolved values are owned in
 \hyperref[Table:ProjectUnresolvedValues]{the project unresolved-value register}.
+
+\section{Initial Recording Architecture Decision}
+\label{Section:RecordingArchitectureDecision}
+\textbf{Status: Proposed. Owner: A. Crone; decision date: TBD.}
+The assignment-derived \UseCaseRef{UC-007} and candidate
+\UserStoryRef{US-009} motivate independent acquisition and recording workers
+with ordered, explicit record handoff. Supporting drivers are
+\RequirementRef{REQ-F-005}, \RequirementRef{REQ-F-009} and
+\RequirementRef{REQ-I-002}; gaps are named in
+\hyperref[Section:RecordingObligations]{the candidate obligation record}.
+The current host boundary is retained: host file recording is added as a
+proposed responsibility; external hardware and OS services are not moved inside.
+
+\textbf{Choice and rationale:} Separate logical producer and consumer workers
+with a bounded-by-policy queue decouple ordinary write delay from acquisition.
+The session coordinator owns lifecycle transitions; the producer owns source
+reads; the consumer owns sink writes; buffer ownership transfer prevents
+concurrent mutation of one record. Numeric capacity and physical execution
+mechanism remain TBD. SDK read errors stop acquisition and preserve a fault
+outcome while attempting to drain accepted data. Normal Stop drains accepted
+data before finalization; storage failure explicitly makes that guarantee
+unavailable. Completion requires acknowledgements, not elapsed-time guesses.
+
+\textbf{Alternatives:} One synchronous read/write loop is simpler but couples
+acquisition progress to write delay. An unbounded queue postpones overload
+without bounding memory. Automatic retry may aid recovery but needs an agreed
+duplicate/loss/reset policy. Immediate discard on normal Stop shortens cleanup
+but sacrifices pending records. These alternatives are not selected in this
+initial proposal; revisit after workloads and failure policies are approved.
+
+\textbf{Risks and unresolved choices:} buffer capacity/backpressure, concurrent
+access strategy, file format and overwrite rules, invalid-record policy,
+timestamp/sequence semantics, read cancellation, shutdown deadline/abort,
+partial-file identification and durability remain TBD, owner A. Crone,
+decision dates TBD. No rate, no-loss guarantee outside approved workload or
+shutdown latency is invented. The four views and supporting trace are linked
+from \hyperref[Table:RecordingDesignTrace]{the recording design trace}.
+\textbf{Team review: Pending.} Record findings, changes and remaining questions
+after actual review. When the later reference architecture is introduced,
+record two decisions to retain and two to revise with reasons; that comparison
+is planned, not completed.

@@ -8,8 +8,9 @@ Describe how actors interact with the system to achieve their goals.
 
 \section{SP800Project Status}
 \label{Section:SP800StatusUseCases}
-Project-specific draft interactions are recorded in \UseCaseRef{UC-004} and
-\UseCaseRef{UC-005}. Requirements, tests, and acceptance remain pending.
+Project-specific interactions are recorded in \UseCaseRef{UC-004},
+\UseCaseRef{UC-005}, \UseCaseRef{UC-006} and proposed recording
+\UseCaseRef{UC-007}. Requirements, tests, and acceptance remain pending.
 The inherited examples in \UseCaseRef{UC-001} through \UseCaseRef{UC-003},
 identifiers, values, mappings, and statuses below are template reference
 material only. They are not approved SP800Project obligations, implemented features,
@@ -277,3 +278,73 @@ Its applicability, baseline and assessment inputs remain TBD in
 \hyperref[Table:OMSUnresolvedDecisions]{the OMS unresolved-decision register}.
 No operational gateway or CAL allocation is selected by this use case.
 \paragraph{Source-derived check links.} \UseCaseRef{UC-004} and \UseCaseRef{UC-005} link to \VerificationRef{VER-028} and \VerificationRef{VER-029}, both Pending with evidence not collected. \TestCaseRef{TC-010} defines the \VerificationRef{VER-028} procedure, Not executed; the \VerificationRef{VER-029} procedure remains TBD.
+
+\section{Record a Sensor-Acquisition Session}
+\label{Section:RecordingUseCase}
+The initial proposal follows MSE Student Edition V1.47.37625,
+Section 4.25, printed pages 103--105~\cite{MSEStudent147}.
+Figure~\ref{Figure:RecordingUseCases} models operator goals, not internal
+operations. Start and Stop are interactions within \UseCaseRef{UC-007}; no
+include/extend relation is asserted merely to decompose its steps.
+The acquisition source represents sensor data entering through the external
+sensor/FT245R/OS-driver chain, not an operator action. The file-system service
+is an external collaborator; the file adapter belongs inside the host.
+\UseCaseRef{UC-004} remains the qualified-record delivery definition;
+\UseCaseRef{UC-005} remains the sensor-information goal. Recording consumes
+the same record contract without redefining general downstream publication.
+
+\begin{figure}[p]
+\centering
+\resizebox{0.97\linewidth}{!}{\input{TikZ/DevFTDI245RUseCases/DevFTDI245RRecordingUseCases.tex}}
+\caption{UML use case diagram: recording and sensor-status goals at the host boundary.}
+\label{Figure:RecordingUseCases}
+\end{figure}
+
+\begin{tabularx}{\linewidth}{L{3.4cm}Y}
+\caption{Record a Sensor-Acquisition Session\label{Table:UC007}}\\
+\toprule\textbf{Field} & \textbf{Description}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Description (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+Identifier & \UseCaseID{UC-007}\\
+Goal & Record qualified sensor sample records to a selected file while acquisition continues; expose session status and an explicit stop/recording outcome.\\
+Status and source & Proposed initial design, not implemented or validated. MSE Section 4.25~\cite{MSEStudent147}.\\
+Primary actor & \hyperref[Stakeholder:Operator]{Operator}.\\
+Supporting actors & External acquisition source via FTDI; host file-system service. Physical sensor, ADC, counter, FT245R and OS driver remain external.\\
+Linked stories & \UserStoryRef{US-009} is the candidate recording need. \UserStoryRef{US-005} supports continued acquisition; \UserStoryRef{US-004} supports sensor interpretation; \UserStoryRef{US-006} supports approved platforms.\\
+Mapped requirements & Supporting coverage: \RequirementRef{REQ-F-005}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-F-009}, \RequirementRef{REQ-I-002}; \RequirementRef{REQ-F-011}/\RequirementRef{REQ-F-012} conditional on D2XX approval. Recording/control/error-shutdown obligations await formal requirement allocation in \hyperref[Section:RecordingObligations]{the coverage-gap record}.\\
+Mapped checks & Existing linked verification plans remain Pending. \TestCaseRef{TC-010} covers only the returned-byte rule; Not executed. Recording integration procedure and stakeholder validation assignment: TBD, A. Crone, date TBD. No evidence collected.\\
+Preconditions & Application running; no active session; acquisition configuration and recording destination supplied. Supported configuration and file format remain TBD.\\
+Trigger & Operator requests Start for the selected recording destination.\\
+Main flow 1 & Validate configuration; open destination and acquisition interface. Enter Running only after both are ready.\\
+Main flow 2 & Receive observations, qualify them, and construct local records using the canonical sample-record contract.\\
+Main flow 3 & Continue acquiring while earlier accepted records are written in acquisition order. Expose session status and the sensor information from \UseCaseRef{UC-005}.\\
+Main flow 4 & Operator requests Stop. Report Stopping; cease new acquisition and establish producer completion.\\
+Main flow 5 & Write remaining accepted records, finalize the destination and release session resources.\\
+Main flow 6 & Report shutdown complete and the recording outcome only after completion acknowledgements establish cleanup.\\
+Initialization failure & Report cause, clean up opened resources, identify any partial file and never enter Running.\\
+SDK read error & Report fault; stop acquisition and attempt to record accepted buffered records, then clean up and report a faulted outcome. No automatic retry in this initial proposal.\\
+Invalid observation & Apply qualification/interface policy without presenting invalid data as valid. Whether invalid records are recorded: TBD.\\
+Buffer full & Apply the approved overload policy and account for loss/interruption. Capacity and policy: TBD; no unlimited acquisition guarantee.\\
+Write/finalization failure & Report storage fault, stop acquisition, identify incomplete recording and account for unwritten accepted records. Successful draining cannot be promised after storage failure.\\
+Incomplete shutdown & Keep pending/fault status visible. Timeout, cancellation and forced abort: TBD; no completion claim while tasks/resources remain active.\\
+Success postcondition & All accepted records written under the agreed sink contract; finalization successful; session resources released.\\
+Minimal postcondition & Completed versus incomplete/failed outcomes distinguishable; accepted but unwritten records and interruptions accounted for. Cleanup completion is distinct from a stop request.\\
+Open decisions & File format/schema, invalid-record recording, driver/mode, workload, buffer policy/capacity, thread/synchronization model, bounded read cancellation, timeout/abort policy, flush/durability and recording acceptance criteria: TBD. Owner A. Crone; dates TBD.\\
+\end{tabularx}
+
+\subsection{Recording Obligations Awaiting Requirement Allocation}
+\label{Section:RecordingObligations}
+The following are explicit candidate obligations derived from the assignment,
+not approved requirements or newly assigned requirement IDs:
+\begin{enumerate}
+\item \phantomsection\label{RecordingGap:File}Record accepted sample records to an operator-selected file and identify completed versus incomplete outcomes.
+\item \phantomsection\label{RecordingGap:Control}Support operator Start/Stop and observable session state; distinguish requested stop from completed shutdown.
+\item \phantomsection\label{RecordingGap:Fault}Report SDK read/storage faults, coordinate acquisition termination and pending-record handling, and account for incomplete output.
+\end{enumerate}
+Formal requirement IDs, priorities, verification procedures and acceptance
+criteria for these gaps remain TBD, owned by A. Crone, decision date TBD.
+Existing supporting requirements do not establish complete recording coverage.
+Writing means success under the selected sink contract; power-loss durability
+and its evidence are separate unresolved matters. The initial rationale is in
+\hyperref[Section:RecordingArchitectureDecision]{the recording design decision};
+cross-view coverage is in \hyperref[Table:RecordingDesignTrace]{the design trace}.

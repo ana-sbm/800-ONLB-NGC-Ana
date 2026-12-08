@@ -8,7 +8,7 @@ Define the concepts, classes, interfaces, and responsibilities of the design.
 
 \section{SP800Project Status}
 \label{Section:SP800StatusLogicalView}
-Project-specific work in this chapter is planned. The inherited examples,
+The initial recording model below is Proposed, not implemented. The inherited examples,
 identifiers, values, mappings, and statuses below are template reference
 material only. They are not approved SP800Project obligations, implemented features,
 executed tests, verification evidence, validation, or release authorization.
@@ -28,3 +28,86 @@ Table~\ref{Table:ExampleClassResponsibilities} illustrates the required register
 \phantomsection\label{Class:Request}\textit{Request} & Hold one request's identity, submitter, status, and submission time; enforce valid status transitions.\\
 \phantomsection\label{Class:RequestItem}\textit{Request Item} & Hold one item belonging to a request and its item-specific data.\\\bottomrule
 \end{tabularx}
+
+\section{Initial Recording Structure}
+\label{Section:RecordingStructure}
+The proposed model for \UseCaseRef{UC-007} is shown in
+Figure~\ref{Figure:RecordingClasses}. Logical workers permit independent
+progress; they do not prescribe OS threads, mutexes or a queue library.
+Each displayed type links to its canonical entry in
+Table~\ref{Table:RecordingResponsibilities}. All design choices remain
+Proposed, owner A. Crone; unresolved values and decision dates TBD.
+\clearpage
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\input{TikZ/DevFTDI245RLogicalView/DevFTDI245RRecordingClasses.tex}
+\caption{UML class diagram: recording-session responsibilities, navigability, multiplicity and ownership.}
+\label{Figure:RecordingClasses}
+\end{figure}
+\end{landscape}\clearpage
+
+\section{Recording Class Responsibility Register}
+\label{Section:RecordingResponsibilities}
+The register defines responsibilities; methods in the diagram are summaries.
+Sample fields remain defined by \RequirementRef{REQ-I-002}; this model does
+not allocate timestamp error, buffering limits or a selected SDK.
+\begin{tabularx}{\linewidth}{L{3.8cm}Y}
+\caption{Recording Class Responsibility Register\label{Table:RecordingResponsibilities}}\\
+\toprule\textbf{Class / Field} & \textbf{Definition}\\\midrule\endfirsthead
+\multicolumn{2}{l}{\small\itshape Recording responsibilities (continued)}\\
+\toprule\textbf{Class / Field} & \textbf{Definition (continued)}\\\midrule\endhead
+\bottomrule\endlastfoot
+\phantomsection\label{Class:AcquisitionSession}\textbf{\small AcquisitionSession} & \textbf{Purpose:} Own lifecycle decisions and completion disposition.\\*
+Responsibilities & start(), requestStop(), onReadError(), onSinkError(), completeShutdown(), acknowledgeFault(); initialize resources, coordinate workers and expose status.\\*
+Collaborators & \hyperref[Class:AcquisitionWorker]{AcquisitionWorker} and \hyperref[Class:RecordingWorker]{RecordingWorker} for execution; \hyperref[Class:SampleBuffer]{SampleBuffer} for transfer; \hyperref[Class:SessionStatus]{SessionStatus} for observations; source/sink for setup and cleanup.\\*
+Ownership / lifetime & Owns workers, buffer and \hyperref[Class:SessionStatus]{SessionStatus} for one session. Borrows source, qualifier and sink implementations supplied by application assembly; release access only after workers finish.\\
+\midrule
+\phantomsection\label{Class:AcquisitionWorker}\textbf{\small AcquisitionWorker} & \textbf{Purpose:} Produce qualified records from source observations.\\*
+Responsibilities & begin(), requestStop(); read, qualify and enqueue; report read errors and exactly one producerDone acknowledgement.\\*
+Collaborators & \hyperref[Class:IFtdiSource]{IFtdiSource}, \hyperref[Class:SampleQualifier]{SampleQualifier}, \hyperref[Class:SampleBuffer]{SampleBuffer} and \hyperref[Class:AcquisitionSession]{AcquisitionSession}.\\*
+Ownership / lifetime & Owned by \hyperref[Class:AcquisitionSession]{AcquisitionSession}; borrows collaborators. Owns a newly formed record until successful enqueue; on stop, settle the in-flight operation before producerDone.\\
+\midrule
+\phantomsection\label{Class:IFtdiSource}\textbf{\small IFtdiSource} & \textbf{Purpose:} Abstract FTDI acquisition access without selecting an SDK mode.\\*
+Responsibilities & open(), read(), requestStop(), close(); expose explicit success/returned-count/error and producer-stop outcomes.\\*
+Collaborators & \hyperref[Class:AcquisitionSession]{AcquisitionSession} for setup/cleanup and \hyperref[Class:AcquisitionWorker]{AcquisitionWorker} for reads.\\*
+Ownership / lifetime & Implementation owned by application assembly and borrowed by the session/worker. Must not be closed or released while read is active. Cancellation semantics and bounds TBD.\\
+\midrule
+\phantomsection\label{Class:SampleQualifier}\textbf{\small SampleQualifier} & \textbf{Purpose:} Interpret received data against the agreed sample rules.\\*
+Responsibilities & qualify(); assemble observations from the returned prefix only, evaluate validity and create records under the canonical contract.\\*
+Collaborators & \hyperref[Class:AcquisitionWorker]{AcquisitionWorker} and \hyperref[Class:SampleRecord]{SampleRecord}.\\*
+Ownership / lifetime & Borrowed by \hyperref[Class:AcquisitionWorker]{AcquisitionWorker}; record assembly/state lifecycle TBD. Does not select ADC capture or timestamp semantics.\\
+\midrule
+\phantomsection\label{Class:SampleRecord}\textbf{\small SampleRecord} & \textbf{Purpose:} Carry one local sensor record without redefining its schema.\\*
+Responsibilities & Hold code, validity, timestamp and sequence fields from \RequirementRef{REQ-I-002}; preserve ordering identity.\\*
+Collaborators & \hyperref[Class:SampleQualifier]{SampleQualifier} creates it; \hyperref[Class:SampleBuffer]{SampleBuffer} transfers it; \hyperref[Class:RecordingWorker]{RecordingWorker} consumes it.\\*
+Ownership / lifetime & Exclusive logical ownership transfers producer to buffer to consumer. No reuse/mutation while another owner retains access; concrete value/move/copy representation TBD.\\
+\midrule
+\phantomsection\label{Class:SampleBuffer}\textbf{\small SampleBuffer} & \textbf{Purpose:} Mediate ordered, synchronized handoff.\\*
+Responsibilities & reset(), enqueue(), dequeue(), closeProducer(), drained(); maintain producer-closed and queue-empty facts separately.\\*
+Collaborators & \hyperref[Class:AcquisitionWorker]{AcquisitionWorker} produces; \hyperref[Class:RecordingWorker]{RecordingWorker} consumes; \hyperref[Class:AcquisitionSession]{AcquisitionSession} coordinates completion.\\*
+Ownership / lifetime & Owned by \hyperref[Class:AcquisitionSession]{AcquisitionSession}; owns queued records only while enqueued. Capacity, overload rule and synchronization implementation TBD; reset allowed only with no active worker.\\
+\midrule
+\phantomsection\label{Class:RecordingWorker}\textbf{\small RecordingWorker} & \textbf{Purpose:} Write accepted records and report recording completion.\\*
+Responsibilities & begin(), finalize(), reportOutcome(); dequeue in order, write through sink, report drain/finalization or storage failure.\\*
+Collaborators & \hyperref[Class:SampleBuffer]{SampleBuffer}, \hyperref[Class:IRecordingSink]{IRecordingSink} and \hyperref[Class:AcquisitionSession]{AcquisitionSession}.\\*
+Ownership / lifetime & Owned by \hyperref[Class:AcquisitionSession]{AcquisitionSession}; borrows sink/buffer, owns dequeued records until successful write or explicit unwritten-record accounting. Cannot claim drain after a sink failure.\\
+\midrule
+\phantomsection\label{Class:IRecordingSink}\textbf{\small IRecordingSink} & \textbf{Purpose:} Abstract ordered file recording and finalization.\\*
+Responsibilities & open(), writeRecord(), finalize(), close(); expose failure and finalization outcomes.\\*
+Collaborators & \hyperref[Class:AcquisitionSession]{AcquisitionSession} initializes; \hyperref[Class:RecordingWorker]{RecordingWorker} writes/finalizes; external file-system service supplies storage.\\*
+Ownership / lifetime & Implementation owned by assembly, borrows external file-system access and owns its open file handle. Writer access must finish before close; file format/durability TBD.\\
+\midrule
+\phantomsection\label{Class:SessionStatus}\textbf{\small SessionStatus} & \textbf{Purpose:} Expose session lifecycle and outcome without conflating sensor validity.\\*
+Responsibilities & update(), snapshot(); represent state, fault cause, pending cleanup and incomplete-output accounting.\\*
+Collaborators & \hyperref[Class:AcquisitionSession]{AcquisitionSession} updates; operator observes via the session interaction mechanism.\\*
+Ownership / lifetime & Owned by \hyperref[Class:AcquisitionSession]{AcquisitionSession}; worker events are mediated by coordinator. Consistent snapshot and UI mechanism TBD; sensor information still follows \UseCaseRef{UC-005}.\\
+\midrule
+\end{tabularx}
+\paragraph{Ownership invariant.} A record has one logical owner at a time.
+Enqueue/dequeue failure leaves ownership with the caller; retry/discard policy
+is TBD and must account for loss. Producer completion is required before an
+empty queue proves drained. Neither buffer emptiness nor a stop request proves
+file finalization or resource cleanup. See
+\hyperref[Section:RecordingBehavior]{the runtime model} and
+\hyperref[Table:RecordingDesignTrace]{the design trace}.
