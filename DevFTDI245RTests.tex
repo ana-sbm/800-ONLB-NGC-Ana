@@ -8,7 +8,7 @@ Define repeatable procedures that produce objective evidence.
 
 \section{SP800Project Status}
 \label{Section:SP800StatusTests}
-Project-specific work in this chapter is planned. The inherited examples,
+The project procedure \TestCaseRef{TC-010} is defined as a plan, Not executed. No product test result is claimed. The inherited examples,
 identifiers, values, mappings, and statuses below are template reference
 material only. They are not approved SP800Project obligations, implemented features,
 executed tests, verification evidence, validation, or release authorization.
@@ -38,4 +38,35 @@ Define repeatable test cases, levels, environments, data, entry conditions, proc
 \TestCaseID{TC-008} & \RequirementRef{REQ-C-001} & Execute the critical use-case test suite on every platform and browser version in the approved deployment baseline. & Every critical use case passes on every approved platform and browser version.\\
 \TestCaseID{TC-009} & \RequirementRef{REQ-B-001} & Time an authorized analyst preparing an approved export from the reference data set without manual reconstruction. & The analyst obtains analysis-ready request-history data within five minutes.\\
 \bottomrule
+\end{tabularx}
+
+\section{Returned-Byte Qualification Procedure}
+\label{Section:ReturnedByteQualificationTest}
+This procedure refines the approved \VerificationRef{VER-028} approach for
+\RequirementRef{REQ-F-011}. It is a controlled software test, not a physical
+FT245R or driver behavior test. The source basis is
+\hyperref[Fact:FACT-03]{FACT-03}; D2XX applicability remains conditional.
+
+\begin{tabularx}{\linewidth}{L{3.2cm}Y}
+\caption{Planned Returned-Byte Qualification Test\label{Table:TC010}}\\
+\toprule\textbf{Field} & \textbf{Planned Procedure}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Planned Procedure (continued)}\\\midrule\endhead\bottomrule\endlastfoot
+\textbf{Identifier} & \TestCaseID{TC-010}\\
+\textbf{Target and check} & \RequirementRef{REQ-F-011}; \VerificationRef{VER-028}.\\
+\textbf{Mapped use cases} & \UseCaseRef{UC-004}; supports \UseCaseRef{UC-005}.\\
+\textbf{Method} & Controlled software test with a D2XX test double, plus inspection of the read-to-qualification boundary.\\
+\textbf{Owner and status} & Group 6. Verification status: \StatusPending. Execution status: \textbf{Not executed}. Evidence: \textbf{Not collected}. Execution participant/reviewer and decision date: TBD.\\
+\textbf{Preconditions} & An executable read handler and observable qualification-input boundary exist in a controlled implementation revision. These are currently prerequisites, not delivered artifacts. D2XX applicability must be approved before product verification can be closed.\\
+\textbf{Observation point} & Capture bytes submitted by the read handler to sample qualification, before qualification filters or transforms data. Attribute observations to the individual injected read call. Do not infer input bytes from the number of samples eventually published.\\
+\textbf{Controlled inputs} & Requested byte count, receive-buffer contents, \texttt{FT\_Read} return status and \texttt{lpdwBytesReturned}. Test data below are hexadecimal bytes, not sensor encodings or project allocations.\\
+\textbf{Setup} & Prepare a test double that supplies the specified status, returned count and buffer. Instrument the qualification-input boundary. Establish a controlled initial state and empty observation log before each case; retained-buffer contents are deliberately set as specified.\\
+\textbf{Case 1: full read} & Request four bytes. Inject \texttt{FT\_OK}, returned count 4 and buffer \texttt{11 22 33 44}. Expected input: exactly \texttt{11 22 33 44}.\\
+\textbf{Case 2: short read} & Request four bytes. Inject \texttt{FT\_OK}, returned count 2 and buffer \texttt{11 22 EE FF}. Expected input: exactly \texttt{11 22}; unused sentinels \texttt{EE FF} do not enter qualification.\\
+\textbf{Case 3: zero-byte read} & Request four bytes. Inject \texttt{FT\_OK}, returned count 0 and retained buffer \texttt{AA BB CC DD}. Expected input: no bytes attributable to this read. Retained contents are not resubmitted.\\
+\textbf{Execution steps} & For each case, reset the controlled state and observation log; arrange the injected result; invoke the read handler once; record status, requested count, returned count and observed qualification input; compare its count and content with the expected input. Retain the per-case comparison.\\
+\textbf{Observable PASS rule} & Every case contributes exactly the returned-count number of bytes to qualification, equal to the corresponding buffer prefix. The zero-byte case contributes no new bytes.\\
+\textbf{Observable FAIL rule} & Any case submits too many or too few bytes, submits different bytes, or resubmits retained buffer contents for a zero-byte return. These are future decision rules, not recorded outcomes.\\
+\textbf{Evidence to retain} & Procedure and harness revision, implementation revision, injected inputs, observed qualification inputs, expected/observed comparisons, per-case results, environment, execution date, reviewer and disposition. Record these in the existing \hyperref[PlannedEvidence:VER-028]{VER-028 planned-evidence slot}; none has been collected.\\
+\textbf{Exclusions} & Non-\texttt{FT\_OK} results, incomplete-record assembly, retry/recovery policy, latency and actual hardware/driver behavior are outside this check. Test-double results alone do not establish those properties.\\
+\textbf{Completion limits} & A missing prerequisite or unavailable harness leaves execution Not executed; it does not become a product PASS or FAIL. Requirement review remains Proposed, implementation Open and software version absent until controlled implementation and completion evidence justify a change.\\
 \end{tabularx}

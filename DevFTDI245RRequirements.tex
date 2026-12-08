@@ -12,9 +12,13 @@ Specify the obligations the system must satisfy in a verifiable form.
 
 \section{SP800Project Status}
 \label{Section:SP800StatusRequirements}
-The pending story-linked definitions at the end of this chapter are project
-draft placeholders. The other registers remain inherited template examples.
-Completion of project requirements is planned. The inherited examples,
+The project candidates are drafted in
+\hyperref[Section:SP800CandidateRequirements]{the project candidate register}.
+Their review state is Proposed; implementation status is Open; no software
+implementation version exists. The earlier registers are inherited examples,
+with review state \textbf{Inherited example -- scope unreviewed} for every row.
+Their implementation status is also Open and software version \NoVersion.
+Scope decisions remain deferred; these corrections do not approve the examples. The inherited examples,
 identifiers, values, mappings, and statuses below are template reference
 material only. They are not approved SP800Project obligations, implemented features,
 executed tests, verification evidence, validation, or release authorization.
@@ -23,10 +27,10 @@ Dependencies and missing facts are owned in
 
 \section{How to Use This Chapter}
 State singular, necessary, unambiguous, feasible, and verifiable obligations.
-Every requirement shall have a stable ID, one priority, the version in which it
+Every requirement shall have a stable ID, one priority, an implementation status, the controlled software version in which it
 was implemented, at least one mapped use case, and at least one mapped test case.
-Enter \NoVersion\ in \textbf{In Version} when no implementation version has
-been assigned. Preserve IDs when wording or version assignments change.
+Enter \NoVersion\ in \textbf{Implemented in Software Version} when no completed software implementation version
+exists. Preserve IDs when wording or version assignments change.
 
 Select the requirement categories that make the specification easier to review
 and govern. Keep each requirement in one primary register and use traceability
@@ -121,27 +125,48 @@ requirements. The term \emph{quality requirement} is preferred here because
 these obligations describe behavior that shall be designed, implemented, and
 verified rather than an absence of function.
 
+\section{Review State and Software Implementation}
+\label{Section:RequirementReviewAndImplementation}
+\textbf{Requirement review state} records Proposed, Reviewed or Approved.
+Reviewed means a review is recorded; Approved requires an authorized owner
+decision. Neither means implemented. The current project candidates remain
+Proposed. Inherited examples are separately identified as scope unreviewed.
+
+\textbf{Implementa\-tion status} uses Open, In Progress, Done or Retired under
+\hyperref[Table:RequirementStatusDefinitions]{the implementation status model}.
+All current requirement rows are Open: no system/software implementation has
+started. For inherited examples this records no project implementation and
+does not establish scope or approval.
+
+\textbf{Implemented in Software Version} is the first controlled software
+version containing the completed requirement. Use \NoVersion\ to mean
+\textit{no implementation version}, not a future target or an unknown document
+revision. Document revision \DocumentVersion\ identifies this architecture
+document only. Building this PDF does not implement or verify the product.
+
 \section{Requirement Status Model}
 \index{requirement!status}
 \index{status!Open}
 \index{status!In Progress}
 \index{status!Done}
 \index{status!Retired}
-Priority and status are independent. Priority records the requirement's
-importance or commitment; status records its progress through the delivery
-lifecycle. A status change shall not erase or replace the assigned priority.
+Priority, requirement review state and implementation status are independent.
+Priority records importance; review state records proposal/review/approval;
+implementation status records system/software delivery progress. Document
+drafting, review, baseline preparation and PDF compilation do not start or
+complete product implementation. A status change does not replace priority.
 
 \begin{tabularx}{\linewidth}{L{3.0cm}YL{3.3cm}}
 \caption{Requirement Status Definitions\label{Table:RequirementStatusDefinitions}}\\
 \toprule
-\textbf{Status} & \textbf{Meaning} & \textbf{In Version Rule}\\
+\textbf{Implementa\-tion Status} & \textbf{Meaning} & \textbf{Software Version Rule}\\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Status} & \textbf{Meaning} & \textbf{In Version Rule}\\
+\textbf{Implementa\-tion Status} & \textbf{Meaning} & \textbf{Software Version Rule}\\
 \midrule
 \endhead
-\ReqStatusOpen & The requirement is active, but implementation has not started. Deferred work remains Open until work begins or the requirement is retired. & Enter \NoVersion.\\
+\ReqStatusOpen & Implementation has not started. A proposed candidate or scope-unreviewed example may be Open without being approved for implementation. Deferred work remains Open until work begins or the requirement is retired. & Enter \NoVersion.\\
 \ReqStatusInProgress & Implementation or integration work has started, but the requirement does not yet satisfy the definition of Done. & Enter \NoVersion.\\
 \ReqStatusDone & The requirement is implemented; mapped tests pass; verification is complete; traceability is current; and the completed behavior is included in a controlled version. & Enter the first controlled version containing the completed requirement.\\
 \ReqStatusRetired & The requirement is no longer active because it was superseded, made obsolete, rejected, or withdrawn. Retain its stable ID, original text, and traceability; record the rationale and any replacement in document history. & Retain the original implementation version if it was previously Done; otherwise enter \NoVersion.\\
@@ -271,8 +296,8 @@ it into singular requirements and assign each one a primary category.
 
 \section{Review Rules}
 Reject a requirement row if its priority, status, use-case mapping, or test-case
-mapping is empty. The \textbf{Status} field shall contain Open, In Progress,
-Done, or Retired. The \textbf{In Version} field shall follow
+mapping is empty. The \textbf{Implementa\-tion Status} field shall contain Open, In Progress,
+Done, or Retired. The \textbf{Implemented in Software Version} field shall follow
 \hyperref[Table:RequirementStatusDefinitions]{the status definitions}. Confirm
 that reciprocal mappings appear in the user-story, use-case, test,
 traceability, and verification registers.
@@ -289,15 +314,15 @@ use the same traceability columns.
 
 \subsection{Business Requirements}
 \index{requirement!business}
-\begin{tabularx}{\linewidth}{L{2.1cm}YL{2.0cm}L{2.1cm}L{1.5cm}L{2.6cm}L{2.6cm}}
+\begin{tabularx}{\linewidth}{L{2.1cm}YL{1.8cm}L{3.2cm}L{2.4cm}L{2.6cm}L{2.6cm}}
 \caption{Business Requirements Register\label{Table:BusinessRequirements}}\\
 \toprule
-\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Status} & \textbf{In Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Implementa\-tion Status} & \textbf{Software Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
 \midrule
 \endfirsthead
 \multicolumn{7}{l}{\small\itshape Business Requirements Register (continued)}\\
 \toprule
-\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Status} & \textbf{In Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Implementa\-tion Status} & \textbf{Software Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
 \midrule
 \endhead
 \midrule
@@ -310,15 +335,15 @@ use the same traceability columns.
 
 \clearpage
 \subsection{Functional Requirements}
-\begin{tabularx}{\linewidth}{L{2.1cm}YL{2.0cm}L{2.1cm}L{1.5cm}L{2.6cm}L{2.6cm}}
+\begin{tabularx}{\linewidth}{L{2.1cm}YL{1.8cm}L{3.2cm}L{2.4cm}L{2.6cm}L{2.6cm}}
 \caption{Functional Requirements Register\label{Table:FunctionalRequirements}}\\
 \toprule
-\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Status} & \textbf{In Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Implementa\-tion Status} & \textbf{Software Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
 \midrule
 \endfirsthead
 \multicolumn{7}{l}{\small\itshape Functional Requirements Register (continued)}\\
 \toprule
-\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Status} & \textbf{In Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Implementa\-tion Status} & \textbf{Software Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
 \midrule
 \endhead
 \midrule
@@ -326,21 +351,21 @@ use the same traceability columns.
 \endfoot
 \bottomrule
 \endlastfoot
-\RequirementID{REQ-F-001} & The system shall accept a valid service request and assign it a unique identifier. & \gls{must} & \ReqStatusDone & 1.0 & \UseCaseRef{UC-001} & \TestCaseRef{TC-001}\\
-\RequirementID{REQ-F-002} & The system shall display the current status and most recent update for a submitted request. & \gls{should} & \ReqStatusDone & 1.1 & \UseCaseRef{UC-002} & \TestCaseRef{TC-002}\\
+\RequirementID{REQ-F-001} & The system shall accept a valid service request and assign it a unique identifier. & \gls{must} & \ReqStatusOpen & \NoVersion & \UseCaseRef{UC-001} & \TestCaseRef{TC-001}\\
+\RequirementID{REQ-F-002} & The system shall display the current status and most recent update for a submitted request. & \gls{should} & \ReqStatusOpen & \NoVersion & \UseCaseRef{UC-002} & \TestCaseRef{TC-002}\\
 \RequirementID{REQ-F-003} & The system shall export request history in the approved interchange format. & \gls{would} & \ReqStatusOpen & \NoVersion & \UseCaseRef{UC-003} & \TestCaseRef{TC-004}\\
 \end{tabularx}
 
 \subsection{Quality Requirements}
-\begin{tabularx}{\linewidth}{L{2.1cm}YL{2.0cm}L{2.1cm}L{1.5cm}L{2.6cm}L{2.6cm}}
+\begin{tabularx}{\linewidth}{L{2.1cm}YL{1.8cm}L{3.2cm}L{2.4cm}L{2.6cm}L{2.6cm}}
 \caption{Quality Requirements Register\label{Table:QualityRequirements}}\\
 \toprule
-\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Status} & \textbf{In Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Implementa\-tion Status} & \textbf{Software Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
 \midrule
 \endfirsthead
 \multicolumn{7}{l}{\small\itshape Quality Requirements Register (continued)}\\
 \toprule
-\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Status} & \textbf{In Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Implementa\-tion Status} & \textbf{Software Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
 \midrule
 \endhead
 \midrule
@@ -348,21 +373,21 @@ use the same traceability columns.
 \endfoot
 \bottomrule
 \endlastfoot
-\RequirementID{REQ-Q-001} & The system shall display a request status within two seconds under the reference workload. & \gls{could} & \ReqStatusDone & 1.2 & \UseCaseRef{UC-002} & \TestCaseRef{TC-003}\\
+\RequirementID{REQ-Q-001} & The system shall display a request status within two seconds under the reference workload. & \gls{could} & \ReqStatusOpen & \NoVersion & \UseCaseRef{UC-002} & \TestCaseRef{TC-003}\\
 \end{tabularx}
 
 \clearpage
 \subsection{Interface Requirements}
 \index{requirement!interface}
-\begin{tabularx}{\linewidth}{L{2.1cm}YL{2.0cm}L{2.1cm}L{1.5cm}L{2.6cm}L{2.6cm}}
+\begin{tabularx}{\linewidth}{L{2.1cm}YL{1.8cm}L{3.2cm}L{2.4cm}L{2.6cm}L{2.6cm}}
 \caption{Interface Requirements Register\label{Table:InterfaceRequirements}}\\
 \toprule
-\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Status} & \textbf{In Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Implementa\-tion Status} & \textbf{Software Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
 \midrule
 \endfirsthead
 \multicolumn{7}{l}{\small\itshape Interface Requirements Register (continued)}\\
 \toprule
-\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Status} & \textbf{In Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Implementa\-tion Status} & \textbf{Software Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
 \midrule
 \endhead
 \midrule
@@ -370,20 +395,20 @@ use the same traceability columns.
 \endfoot
 \bottomrule
 \endlastfoot
-\RequirementID{REQ-I-001} & The system shall exchange request-history exports using the approved, versioned interface schema. & \gls{should} & \ReqStatusInProgress & \NoVersion & \UseCaseRef{UC-003} & \TestCaseRef{TC-005}\\
+\RequirementID{REQ-I-001} & The system shall exchange request-history exports using the approved, versioned interface schema. & \gls{should} & \ReqStatusOpen & \NoVersion & \UseCaseRef{UC-003} & \TestCaseRef{TC-005}\\
 \end{tabularx}
 
 \subsection{Security Requirements}
 \index{requirement!security}
-\begin{tabularx}{\linewidth}{L{2.1cm}YL{2.0cm}L{2.1cm}L{1.5cm}L{2.6cm}L{2.6cm}}
+\begin{tabularx}{\linewidth}{L{2.1cm}YL{1.8cm}L{3.2cm}L{2.4cm}L{2.6cm}L{2.6cm}}
 \caption{Security Requirements Register\label{Table:SecurityRequirements}}\\
 \toprule
-\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Status} & \textbf{In Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Implementa\-tion Status} & \textbf{Software Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
 \midrule
 \endfirsthead
 \multicolumn{7}{l}{\small\itshape Security Requirements Register (continued)}\\
 \toprule
-\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Status} & \textbf{In Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Implementa\-tion Status} & \textbf{Software Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
 \midrule
 \endhead
 \midrule
@@ -391,21 +416,21 @@ use the same traceability columns.
 \endfoot
 \bottomrule
 \endlastfoot
-\RequirementID{REQ-S-001} & The system shall permit request-history exports only to authenticated actors assigned the approved export role. & \gls{must} & \ReqStatusDone & 1.0 & \UseCaseRef{UC-003} & \TestCaseRef{TC-006}\\
+\RequirementID{REQ-S-001} & The system shall permit request-history exports only to authenticated actors assigned the approved export role. & \gls{must} & \ReqStatusOpen & \NoVersion & \UseCaseRef{UC-003} & \TestCaseRef{TC-006}\\
 \end{tabularx}
 
 \clearpage
 \subsection{Data Requirements}
 \index{requirement!data}
-\begin{tabularx}{\linewidth}{L{2.1cm}YL{2.0cm}L{2.1cm}L{1.5cm}L{2.6cm}L{2.6cm}}
+\begin{tabularx}{\linewidth}{L{2.1cm}YL{1.8cm}L{3.2cm}L{2.4cm}L{2.6cm}L{2.6cm}}
 \caption{Data Requirements Register\label{Table:DataRequirements}}\\
 \toprule
-\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Status} & \textbf{In Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Implementa\-tion Status} & \textbf{Software Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
 \midrule
 \endfirsthead
 \multicolumn{7}{l}{\small\itshape Data Requirements Register (continued)}\\
 \toprule
-\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Status} & \textbf{In Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Implementa\-tion Status} & \textbf{Software Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
 \midrule
 \endhead
 \midrule
@@ -413,20 +438,20 @@ use the same traceability columns.
 \endfoot
 \bottomrule
 \endlastfoot
-\RequirementID{REQ-D-001} & The system shall retain each request status transition with its timestamp, actor identifier, previous status, and new status. & \gls{must} & \ReqStatusDone & 1.1 & \UseCaseRef{UC-002}, \UseCaseRef{UC-003} & \TestCaseRef{TC-007}\\
+\RequirementID{REQ-D-001} & The system shall retain each request status transition with its timestamp, actor identifier, previous status, and new status. & \gls{must} & \ReqStatusOpen & \NoVersion & \UseCaseRef{UC-002}, \UseCaseRef{UC-003} & \TestCaseRef{TC-007}\\
 \end{tabularx}
 
 \subsection{Constraint Requirements}
 \index{requirement!constraint}
-\begin{tabularx}{\linewidth}{L{2.1cm}YL{2.0cm}L{2.1cm}L{1.5cm}L{2.6cm}L{2.6cm}}
+\begin{tabularx}{\linewidth}{L{2.1cm}YL{1.8cm}L{3.2cm}L{2.4cm}L{2.6cm}L{2.6cm}}
 \caption{Constraint Requirements Register\label{Table:ConstraintRequirements}}\\
 \toprule
-\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Status} & \textbf{In Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Implementa\-tion Status} & \textbf{Software Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
 \midrule
 \endfirsthead
 \multicolumn{7}{l}{\small\itshape Constraint Requirements Register (continued)}\\
 \toprule
-\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Status} & \textbf{In Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} & \textbf{Implementa\-tion Status} & \textbf{Software Version} & \textbf{Use Case(s)} & \textbf{Test Case(s)}\\
 \midrule
 \endhead
 \midrule
@@ -434,20 +459,21 @@ use the same traceability columns.
 \endfoot
 \bottomrule
 \endlastfoot
-\RequirementID{REQ-C-001} & The system shall support the deployment platform and browser versions identified in the approved deployment baseline. & \gls{must} & \ReqStatusDone & 1.0 & \UseCaseRef{UC-001}, \UseCaseRef{UC-002}, \UseCaseRef{UC-003} & \TestCaseRef{TC-008}\\
+\RequirementID{REQ-C-001} & The system shall support the deployment platform and browser versions identified in the approved deployment baseline. & \gls{must} & \ReqStatusOpen & \NoVersion & \UseCaseRef{UC-001}, \UseCaseRef{UC-002}, \UseCaseRef{UC-003} & \TestCaseRef{TC-008}\\
 \end{tabularx}
 \end{landscape}
 
 \section{Project Candidate Requirements}
 \label{Section:PendingStoryRequirements}\label{Section:SP800CandidateRequirements}
 These candidates elaborate the reserved IDs and approved drafting intent;
-they are not approved product commitments. All entries below have status
-\textbf{Proposed}, priority TBD, In Version \NoVersion, owner A. Crone,
+they are not approved product commitments. All entries below have review state
+\textbf{Proposed}, implementation status \ReqStatusOpen, priority TBD,
+Implemented in Software Version \NoVersion, owner Group 6,
 and decision date TBD. Verification, validation and planned evidence links are recorded in the
 \hyperref[Table:ProjectTraceabilityRegister]{project traceability register}.
 Mapped test procedure IDs remain TBD. No passing result is claimed.
 Each TBD or reference to an agreed or approved parameter remains an unresolved
-decision owned by A. Crone, with decision date TBD.
+decision owned by Group 6, with decision date TBD.
 Lecture IDs are source aliases, not additional project requirement definitions.
 Numerical lecture allocations are teaching values pending project approval.
 Canonical mappings are in \hyperref[Table:TraceabilityMatrix]{the trace register}.
@@ -460,7 +486,7 @@ status meanings, compatibility checks; timestamp event, clock, units,
 resolution, synchronization, error and latency bounds; sequence width,
 initialization, reset, and rollover; sustained and burst rates and durations,
 buffer size, supported delivery interruption, overload and loss reporting;
-stale/disconnect/recovery intervals and rules. Owner: A. Crone; decision date: TBD.
+stale/disconnect/recovery intervals and rules. Owner: Group 6; decision date: TBD.
 Conversion-ready observability through the FT245R and host driver is an
 unresolved feasibility dependency, not an established capability. A host-receipt
 timestamp is not assumed to satisfy conversion-event timestamp accuracy.
@@ -482,7 +508,10 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Linked stories} & \UserStoryRef{US-004}\\
 \textbf{Mapped use cases} & \UseCaseRef{UC-005}\\
 \textbf{Lecture alias} & Project-derived candidate.\\
-\textbf{Control fields} & Status: Proposed; priority: TBD; In Version: \NoVersion. Owner: A. Crone; decision date: TBD.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Planned checks} & \VerificationRef{VER-010}; \hyperref[PlannedEvidence:VER-010]{evidence planned, not collected}. Test procedure IDs: TBD. Acceptance criteria are proposed in the \hyperref[Table:ProjectVerificationRegister]{verification register}. No checks executed.\\
 \end{tabularx}
 
@@ -493,9 +522,12 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Identifier} & \RequirementID{REQ-F-005}\\
 \textbf{Candidate statement} & The host subsystem shall continue acquiring new observations while previously acquired samples are processed and delivered, within the approved operating workload.\\
 \textbf{Linked stories} & \UserStoryRef{US-005}\\
-\textbf{Mapped use cases} & \UseCaseRef{UC-004}\\
+\textbf{Mapped use cases} & \UseCaseRef{UC-004} Recording design: \UseCaseRef{UC-007} (supporting coverage only).\\
 \textbf{Lecture alias} & Project-derived candidate.\\
-\textbf{Control fields} & Status: Proposed; priority: TBD; In Version: \NoVersion. Owner: A. Crone; decision date: TBD.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Planned checks} & \VerificationRef{VER-011}; \hyperref[PlannedEvidence:VER-011]{evidence planned, not collected}. Test procedure IDs: TBD. Acceptance criteria are proposed in the \hyperref[Table:ProjectVerificationRegister]{verification register}. No checks executed.\\
 \end{tabularx}
 
@@ -506,9 +538,12 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Identifier} & \RequirementID{REQ-F-006}\\
 \textbf{Candidate statement} & The host subsystem shall provide the agreed acquisition, publication, and status behavior on each approved macOS, Windows, and Linux configuration.\\
 \textbf{Linked stories} & \UserStoryRef{US-006}\\
-\textbf{Mapped use cases} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}\\
+\textbf{Mapped use cases} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} Recording design: \UseCaseRef{UC-007} (supporting coverage only).\\
 \textbf{Lecture alias} & Project-derived candidate.\\
-\textbf{Control fields} & Status: Proposed; priority: TBD; In Version: \NoVersion. Owner: A. Crone; decision date: TBD.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Planned checks} & \VerificationRef{VER-012}; \hyperref[PlannedEvidence:VER-012]{evidence planned, not collected}. Test procedure IDs: TBD. Acceptance criteria are proposed in the \hyperref[Table:ProjectVerificationRegister]{verification register}. No checks executed.\\
 \end{tabularx}
 
@@ -521,7 +556,10 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Linked stories} & \UserStoryRef{US-007}\\
 \textbf{Mapped use cases} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}\\
 \textbf{Lecture alias} & Project-derived candidate.\\
-\textbf{Control fields} & Status: Proposed; priority: TBD; In Version: \NoVersion. Owner: A. Crone; decision date: TBD.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Planned checks} & \VerificationRef{VER-013}; \hyperref[PlannedEvidence:VER-013]{evidence planned, not collected}. Test procedure IDs: TBD. Acceptance criteria are proposed in the \hyperref[Table:ProjectVerificationRegister]{verification register}. No checks executed.\\
 \end{tabularx}
 
@@ -534,7 +572,10 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Linked stories} & \UserStoryRef{US-004}, \UserStoryRef{US-005}\\
 \textbf{Mapped use cases} & \UseCaseRef{UC-004}\\
 \textbf{Lecture alias} & REQ-SMP-01\\
-\textbf{Control fields} & Status: Proposed; priority: TBD; In Version: \NoVersion. Owner: A. Crone; decision date: TBD.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Planned checks} & \VerificationRef{VER-014}; \hyperref[PlannedEvidence:VER-014]{evidence planned, not collected}. Test procedure IDs: TBD. Acceptance criteria are proposed in the \hyperref[Table:ProjectVerificationRegister]{verification register}. No checks executed.\\
 \end{tabularx}
 
@@ -545,9 +586,12 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Identifier} & \RequirementID{REQ-F-009}\\
 \textbf{Candidate statement} & When buffering capacity is exhausted, the host subsystem shall apply the approved overload policy and expose an indication accounting for discarded samples or acquisition interruptions.\\
 \textbf{Linked stories} & \UserStoryRef{US-005}, \UserStoryRef{US-007}\\
-\textbf{Mapped use cases} & \UseCaseRef{UC-004}\\
+\textbf{Mapped use cases} & \UseCaseRef{UC-004} Recording design: \UseCaseRef{UC-007} (supporting coverage only).\\
 \textbf{Lecture alias} & Project-derived candidate.\\
-\textbf{Control fields} & Status: Proposed; priority: TBD; In Version: \NoVersion. Owner: A. Crone; decision date: TBD.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Planned checks} & \VerificationRef{VER-015}; \hyperref[PlannedEvidence:VER-015]{evidence planned, not collected}. Test procedure IDs: TBD. Acceptance criteria are proposed in the \hyperref[Table:ProjectVerificationRegister]{verification register}. No checks executed.\\
 \end{tabularx}
 
@@ -560,7 +604,10 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Linked stories} & \UserStoryRef{US-004}, \UserStoryRef{US-007}\\
 \textbf{Mapped use cases} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}\\
 \textbf{Lecture alias} & Project-derived candidate.\\
-\textbf{Control fields} & Status: Proposed; priority: TBD; In Version: \NoVersion. Owner: A. Crone; decision date: TBD.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Planned checks} & \VerificationRef{VER-016}; \hyperref[PlannedEvidence:VER-016]{evidence planned, not collected}. Test procedure IDs: TBD. Acceptance criteria are proposed in the \hyperref[Table:ProjectVerificationRegister]{verification register}. No checks executed.\\
 \end{tabularx}
 
@@ -573,9 +620,12 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Identifier} & \RequirementID{REQ-I-002}\\
 \textbf{Candidate statement} & For each qualified sample published to the local downstream consumer, the host subsystem shall provide a sample record containing the 8-bit code, validity state, timestamp, and monotonically increasing sequence number.\\
 \textbf{Linked stories} & \UserStoryRef{US-005}, \UserStoryRef{US-007}\\
-\textbf{Mapped use cases} & \UseCaseRef{UC-004}\\
+\textbf{Mapped use cases} & \UseCaseRef{UC-004} Recording design: \UseCaseRef{UC-007} (supporting coverage only).\\
 \textbf{Lecture alias} & REQ-IF-01\\
-\textbf{Control fields} & Status: Proposed; priority: TBD; In Version: \NoVersion. Owner: A. Crone; decision date: TBD.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Planned checks} & \VerificationRef{VER-017}; \hyperref[PlannedEvidence:VER-017]{evidence planned, not collected}. Test procedure IDs: TBD. Acceptance criteria are proposed in the \hyperref[Table:ProjectVerificationRegister]{verification register}. No checks executed.\\
 \end{tabularx}
 
@@ -588,7 +638,10 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Linked stories} & \UserStoryRef{US-007}\\
 \textbf{Mapped use cases} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}\\
 \textbf{Lecture alias} & Project-derived candidate.\\
-\textbf{Control fields} & Status: Proposed; priority: TBD; In Version: \NoVersion. Owner: A. Crone; decision date: TBD.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Planned checks} & \VerificationRef{VER-018}; \hyperref[PlannedEvidence:VER-018]{evidence planned, not collected}. Test procedure IDs: TBD. Acceptance criteria are proposed in the \hyperref[Table:ProjectVerificationRegister]{verification register}. No checks executed.\\
 \end{tabularx}
 
@@ -603,7 +656,10 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Linked stories} & \UserStoryRef{US-004}, \UserStoryRef{US-005}\\
 \textbf{Mapped use cases} & \UseCaseRef{UC-004}\\
 \textbf{Lecture alias} & REQ-TIM-01\\
-\textbf{Control fields} & Status: Proposed; priority: TBD; In Version: \NoVersion. Owner: A. Crone; decision date: TBD.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Planned checks} & \VerificationRef{VER-020}; \hyperref[PlannedEvidence:VER-020]{evidence planned, not collected}. Test procedure IDs: TBD. Acceptance criteria are proposed in the \hyperref[Table:ProjectVerificationRegister]{verification register}. No checks executed.\\
 \end{tabularx}
 
@@ -616,7 +672,10 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Linked stories} & \UserStoryRef{US-004}, \UserStoryRef{US-007}\\
 \textbf{Mapped use cases} & \UseCaseRef{UC-004}\\
 \textbf{Lecture alias} & REQ-TIM-02\\
-\textbf{Control fields} & Status: Proposed; priority: TBD; In Version: \NoVersion. Owner: A. Crone; decision date: TBD.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Planned checks} & \VerificationRef{VER-021}; \hyperref[PlannedEvidence:VER-021]{evidence planned, not collected}. Test procedure IDs: TBD. Acceptance criteria are proposed in the \hyperref[Table:ProjectVerificationRegister]{verification register}. No checks executed.\\
 \end{tabularx}
 
@@ -631,7 +690,10 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Linked stories} & \UserStoryRef{US-005}\\
 \textbf{Mapped use cases} & \UseCaseRef{UC-004}\\
 \textbf{Lecture alias} & Project-derived candidate.\\
-\textbf{Control fields} & Status: Proposed; priority: TBD; In Version: \NoVersion. Owner: A. Crone; decision date: TBD.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Planned checks} & \VerificationRef{VER-022}; \hyperref[PlannedEvidence:VER-022]{evidence planned, not collected}. Test procedure IDs: TBD. Acceptance criteria are proposed in the \hyperref[Table:ProjectVerificationRegister]{verification register}. No checks executed.\\
 \end{tabularx}
 
@@ -644,7 +706,10 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Linked stories} & \UserStoryRef{US-005}\\
 \textbf{Mapped use cases} & \UseCaseRef{UC-004}\\
 \textbf{Lecture alias} & Project-derived candidate.\\
-\textbf{Control fields} & Status: Proposed; priority: TBD; In Version: \NoVersion. Owner: A. Crone; decision date: TBD.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Planned checks} & \VerificationRef{VER-023}; \hyperref[PlannedEvidence:VER-023]{evidence planned, not collected}. Test procedure IDs: TBD. Acceptance criteria are proposed in the \hyperref[Table:ProjectVerificationRegister]{verification register}. No checks executed.\\
 \end{tabularx}
 
@@ -659,7 +724,10 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Linked stories} & \UserStoryRef{US-004}\\
 \textbf{Mapped use cases} & \UseCaseRef{UC-005}\\
 \textbf{Lecture alias} & REQ-SMP-02\\
-\textbf{Control fields} & Status: Proposed; priority: TBD; In Version: \NoVersion. Owner: A. Crone; decision date: TBD.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Planned checks} & \VerificationRef{VER-024}; \hyperref[PlannedEvidence:VER-024]{evidence planned, not collected}. Test procedure IDs: TBD. Acceptance criteria are proposed in the \hyperref[Table:ProjectVerificationRegister]{verification register}. No checks executed.\\
 \end{tabularx}
 
@@ -672,7 +740,10 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Linked stories} & \UserStoryRef{US-004}, \UserStoryRef{US-007}\\
 \textbf{Mapped use cases} & \UseCaseRef{UC-005}\\
 \textbf{Lecture alias} & Project-derived candidate.\\
-\textbf{Control fields} & Status: Proposed; priority: TBD; In Version: \NoVersion. Owner: A. Crone; decision date: TBD.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Planned checks} & \VerificationRef{VER-025}; \hyperref[PlannedEvidence:VER-025]{evidence planned, not collected}. Test procedure IDs: TBD. Acceptance criteria are proposed in the \hyperref[Table:ProjectVerificationRegister]{verification register}. No checks executed.\\
 \end{tabularx}
 
@@ -685,7 +756,10 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Linked stories} & \UserStoryRef{US-004}, \UserStoryRef{US-005}\\
 \textbf{Mapped use cases} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}\\
 \textbf{Lecture alias} & Project-derived candidate.\\
-\textbf{Control fields} & Status: Proposed; priority: TBD; In Version: \NoVersion. Owner: A. Crone; decision date: TBD.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Planned checks} & \VerificationRef{VER-026}; \hyperref[PlannedEvidence:VER-026]{evidence planned, not collected}. Test procedure IDs: TBD. Acceptance criteria are proposed in the \hyperref[Table:ProjectVerificationRegister]{verification register}. No checks executed.\\
 \end{tabularx}
 
@@ -700,7 +774,10 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Linked stories} & \UserStoryRef{US-007}, \UserStoryRef{US-008}, \UserStoryRef{US-004}\\
 \textbf{Mapped use cases} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006}\\
 \textbf{Lecture alias} & REQ-OMS-01\\
-\textbf{Control fields} & Status: Proposed; priority: TBD; In Version: \NoVersion. Owner: A. Crone; decision date: TBD.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Planned checks} & \VerificationRef{VER-019}; \hyperref[PlannedEvidence:VER-019]{evidence planned, not collected}. Test procedure IDs: TBD. Acceptance criteria are proposed in the \hyperref[Table:ProjectVerificationRegister]{verification register}. No checks executed.\\
 \textbf{Architecture decision} & \ArchitectureRef{ARC-002}, Proposed; applicability and interface decisions TBD in \hyperref[Table:OMSUnresolvedDecisions]{the OMS decision register}.\\
 \end{tabularx}
@@ -714,9 +791,61 @@ No OMS compliance or operational gateway implementation is claimed.
 \textbf{Linked stories} & \UserStoryRef{US-008}\\
 \textbf{Mapped use cases} & \UseCaseRef{UC-006}\\
 \textbf{Lecture alias} & Project-derived candidate.\\
-\textbf{Control fields} & Status: Proposed; priority: TBD; In Version: \NoVersion. Owner: A. Crone; decision date: TBD.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Planned checks} & \VerificationRef{VER-027}; \hyperref[PlannedEvidence:VER-027]{evidence planned, not collected}. Test procedure IDs: TBD. Acceptance criteria are proposed in the \hyperref[Table:ProjectVerificationRegister]{verification register}. No checks executed.\\
 \textbf{Architecture decision} & \ArchitectureRef{ARC-002}, Proposed; applicability and interface decisions TBD in \hyperref[Table:OMSUnresolvedDecisions]{the OMS decision register}.\\
+\end{tabularx}
+\subsection{Source-Derived Functional Candidates}
+\label{Section:SourceDerivedCandidates}
+The following two candidates derive from
+\hyperref[Table:VerifiedSourceFacts]{verified source statements}.
+\hyperref[Fact:FACT-01]{FACT-01}, \hyperref[Fact:FACT-02]{FACT-02} and
+\hyperref[Fact:FACT-05]{FACT-05} constrain applicability; they do not select
+FIFO/bit-bang operation or D2XX. Timeout configuration is not a publication
+latency guarantee under \RequirementRef{REQ-Q-002}.
+
+The owner's December 7, 2026
+\hyperref[Section:Week3SubmissionConfirmations]{submission disposition}
+retains both candidates as conditional and Proposed. Applicability selection,
+implementation and execution remain unresolved as stated below.
+
+\begin{tabularx}{\linewidth}{L{3.2cm}Y}
+\caption{REQ-F-011 Candidate\label{Table:REQ-F-011}}\\
+\toprule\textbf{Field} & \textbf{Description}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Description}\\\midrule\endhead\bottomrule\endlastfoot
+\textbf{Identifier} & \RequirementID{REQ-F-011}\\
+\textbf{Candidate statement} & When D2XX is the approved acquisition interface and \texttt{FT\_Read} returns \texttt{FT\_OK}, the host subsystem shall submit only the number of bytes reported by \texttt{lpdwBytesReturned} from that call to sample qualification.\\
+\textbf{Source facts} & \hyperref[Fact:FACT-03]{FACT-03}; applicability: \hyperref[Fact:FACT-02]{FACT-02}.\\
+\textbf{Linked stories} & \UserStoryRef{US-005}; supports \UserStoryRef{US-004}.\\
+\textbf{Mapped use cases} & \UseCaseRef{UC-004}; supports \UseCaseRef{UC-005}. Recording design: \UseCaseRef{UC-007} (supporting coverage only).\\
+\textbf{Related requirements} & \RequirementRef{REQ-F-005} and \RequirementRef{REQ-F-008}.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
+\textbf{Planned check} & \VerificationRef{VER-028}; \hyperref[PlannedEvidence:VER-028]{evidence not collected}. Test procedure: \TestCaseRef{TC-010}; Not executed.\\
+\textbf{Open policy} & Treatment of incomplete sample records, non-FT\_OK results, retry, discard and fault reporting: TBD.\\
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{L{3.2cm}Y}
+\caption{REQ-F-012 Candidate\label{Table:REQ-F-012}}\\
+\toprule\textbf{Field} & \textbf{Description}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Description}\\\midrule\endhead\bottomrule\endlastfoot
+\textbf{Identifier} & \RequirementID{REQ-F-012}\\
+\textbf{Candidate statement} & When D2XX is the approved acquisition interface, the host subsystem shall configure the device\textquotesingle s read and write timeout parameters through \texttt{FT\_SetTimeouts}, using the approved values expressed in milliseconds, before its first acquisition read.\\
+\textbf{Source facts} & \hyperref[Fact:FACT-04]{FACT-04}; read-timeout context: \hyperref[Fact:FACT-03]{FACT-03}.\\
+\textbf{Linked stories} & \UserStoryRef{US-005}; supports \UserStoryRef{US-004}.\\
+\textbf{Mapped use cases} & \UseCaseRef{UC-004}; supports \UseCaseRef{UC-005}. Recording design: \UseCaseRef{UC-007} (supporting coverage only).\\
+\textbf{Related requirements} & Supports acquisition/fault handling; does not establish \RequirementRef{REQ-Q-002}.\\
+\textbf{Review state} & Proposed.\\
+\textbf{Implementa\-tion status} & \ReqStatusOpen\ -- not implemented.\\
+\textbf{Implemented in software version} & \NoVersion\ -- no implementation version.\\
+\textbf{Control fields} & Priority: TBD. Owner: Group 6; decision date: TBD.\\
+\textbf{Planned check} & \VerificationRef{VER-029}; \hyperref[PlannedEvidence:VER-029]{evidence not collected}. Test procedure ID: TBD; not executed.\\
+\textbf{Open policy} & Read/write timeout values, configuration-failure handling and supported D2XX configurations: TBD.\\
 \end{tabularx}
 \section{Candidate Decision Dependencies}
 Unresolved project values are consolidated in
@@ -724,3 +853,13 @@ Unresolved project values are consolidated in
 The proposed OMS target and applicability choices are recorded in
 \ArchitectureRef{ARC-002}. No candidate status, acceptance bound or evidence
 disposition is changed by recording these open decisions.
+
+\section{Completion Check Before Marking Done}
+\label{Section:RequirementCompletionCheck}
+Before changing implementation status to Done, identify the implemented
+behavior and its controlled software version, link implementation artifacts,
+retain passing mapped test and verification records, and confirm reciprocal
+traceability is current. No current row satisfies that completion claim.
+Requirement approval, document revision and a successful document build do
+not substitute for these records. See
+\hyperref[Table:RequirementStatusDefinitions]{the status definitions}.
