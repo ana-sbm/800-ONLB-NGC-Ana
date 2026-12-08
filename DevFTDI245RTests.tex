@@ -55,7 +55,7 @@ FT245R or driver behavior test. The source basis is
 \textbf{Target and check} & \RequirementRef{REQ-F-011}; \VerificationRef{VER-028}.\\
 \textbf{Mapped use cases} & \UseCaseRef{UC-004}; supports \UseCaseRef{UC-005}.\\
 \textbf{Method} & Controlled software test with a D2XX test double, plus inspection of the read-to-qualification boundary.\\
-\textbf{Owner and status} & A. Crone. Verification status: \StatusPending. Execution status: \textbf{Not executed}. Evidence: \textbf{Not collected}. Execution participant/reviewer and decision date: TBD.\\
+\textbf{Owner and status} & Group 6. Verification status: \StatusPending. Execution status: \textbf{Not executed}. Evidence: \textbf{Not collected}. Execution participant/reviewer and decision date: TBD.\\
 \textbf{Preconditions} & An executable read handler and observable qualification-input boundary exist in a controlled implementation revision. These are currently prerequisites, not delivered artifacts. D2XX applicability must be approved before product verification can be closed.\\
 \textbf{Observation point} & Capture bytes submitted by the read handler to sample qualification, before qualification filters or transforms data. Attribute observations to the individual injected read call. Do not infer input bytes from the number of samples eventually published.\\
 \textbf{Controlled inputs} & Requested byte count, receive-buffer contents, \texttt{FT\_Read} return status and \texttt{lpdwBytesReturned}. Test data below are hexadecimal bytes, not sensor encodings or project allocations.\\

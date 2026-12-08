@@ -90,7 +90,7 @@ The course's UC-01 and UC-02 are recorded as \UseCaseRef{UC-004} and
 \UseCaseRef{UC-005}, respectively, following the existing three-digit
 identifier convention and preserving inherited IDs. These drafts express
 stakeholder intent, not approved requirements or demonstrated behavior.
-All unresolved values below are TBD, owned by A. Crone, with decision dates
+All unresolved values below are TBD, owned by Group 6, with decision dates
 TBD. Detailed requirements are drafted in the linked
 \hyperref[Table:PendingStoryRequirements]{candidate requirements}; unresolved decisions remain pending.
 Mapped tests: TBD; no project test IDs or passing results are claimed.
@@ -116,7 +116,7 @@ The canonical mappings are in \hyperref[Table:TraceabilityMatrix]{the traceabili
 \textbf{Primary actor} & Downstream consumer, represented by the \hyperref[Stakeholder:MissionIntegrator]{mission-integrator}.\\
 \textbf{Linked stories} & \UserStoryRef{US-005}, \UserStoryRef{US-007}; supports \UserStoryRef{US-004}. \UserStoryRef{US-006} applies across supported platforms.\\
 \textbf{Mapped requirements} & \RequirementRef{REQ-F-005}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-F-007}, \RequirementRef{REQ-F-008}, \RequirementRef{REQ-I-002}, \RequirementRef{REQ-I-003}, \RequirementRef{REQ-Q-002}, \RequirementRef{REQ-Q-003}, \RequirementRef{REQ-Q-004}, \RequirementRef{REQ-Q-005}, \RequirementRef{REQ-F-009}, \RequirementRef{REQ-Q-008}, \RequirementRef{REQ-F-010}, \RequirementRef{REQ-I-004}. \RequirementRef{REQ-F-011} and \RequirementRef{REQ-F-012} apply conditionally on D2XX approval. All are proposed candidates.\\
-\textbf{Mapped tests} & \TestCaseRef{TC-010} for \RequirementRef{REQ-F-011} only, Not executed; other procedures TBD. Owner: A. Crone; decision date: TBD.\\
+\textbf{Mapped tests} & \TestCaseRef{TC-010} for \RequirementRef{REQ-F-011} only, Not executed; other procedures TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Precondition} & The host subsystem is running, the acquisition interface is configured, and the consumer connection is established according to the agreed interface contract.\\
 \textbf{Trigger} & The acquisition interface makes a new sensor observation available to the host subsystem.\\
 \textbf{Main flow 1} & Receive the observation through the acquisition interface.\\
@@ -129,7 +129,7 @@ The canonical mappings are in \hyperref[Table:TraceabilityMatrix]{the traceabili
 \textbf{Alternate: disconnect} & Report source unavailability through \UseCaseRef{UC-005}.\\
 \textbf{Alternate: delivery failure} & Apply the agreed delivery-failure and recovery policy.\\
 \textbf{Postcondition} & The consumer receives a qualified sample record, or the subsystem exposes the applicable invalid, unavailable, or delivery-failure condition. Any loss or interruption is accounted for under the agreed policy.\\
-\textbf{Open decisions} & TBD: timestamp reference event and clock, qualification rules, sequence-number lifecycle, buffering capacity, overload policy, and delivery/recovery behavior. Owner: A. Crone; decision date: TBD.\\
+\textbf{Open decisions} & TBD: timestamp reference event and clock, qualification rules, sequence-number lifecycle, buffering capacity, overload policy, and delivery/recovery behavior. Owner: Group 6; decision date: TBD.\\
 \end{tabularx}
 \section{Monitor Sensor Status}
 
@@ -144,7 +144,7 @@ The canonical mappings are in \hyperref[Table:TraceabilityMatrix]{the traceabili
 \textbf{Primary actor} & \hyperref[Stakeholder:Operator]{operator}.\\
 \textbf{Linked stories} & \UserStoryRef{US-004}, \UserStoryRef{US-007}. \UserStoryRef{US-006} applies across supported platforms.\\
 \textbf{Mapped requirements} & \RequirementRef{REQ-F-004}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-F-007}, \RequirementRef{REQ-I-003}, \RequirementRef{REQ-Q-006}, \RequirementRef{REQ-Q-007}, \RequirementRef{REQ-Q-008}, \RequirementRef{REQ-F-010}, \RequirementRef{REQ-I-004}. \RequirementRef{REQ-F-011} and \RequirementRef{REQ-F-012} apply conditionally on D2XX approval. All are proposed candidates.\\
-\textbf{Mapped tests} & \TestCaseRef{TC-010} for \RequirementRef{REQ-F-011} only, Not executed; other procedures TBD. Owner: A. Crone; decision date: TBD.\\
+\textbf{Mapped tests} & \TestCaseRef{TC-010} for \RequirementRef{REQ-F-011} only, Not executed; other procedures TBD. Owner: Group 6; decision date: TBD.\\
 \textbf{Precondition} & The host subsystem is running and the operator can access its published sensor information. A current sample need not exist.\\
 \textbf{Trigger} & The operator requests sensor information, or the subsystem detects a change in sample or sensor status.\\
 \textbf{Main flow 1} & Determine sensor availability using the agreed detection rules.\\
@@ -158,11 +158,11 @@ The canonical mappings are in \hyperref[Table:TraceabilityMatrix]{the traceabili
 \textbf{Alternate: disconnect} & Indicate unavailability and distinguish any retained reading from newly acquired data.\\
 \textbf{Alternate: recovery} & Update availability and sample information after the agreed recovery conditions are met.\\
 \textbf{Postcondition} & The operator can distinguish an available, valid, current reading from an invalid, aging, stale, unavailable, or absent reading. The operator retains responsibility for the use decision.\\
-\textbf{Open decisions} & TBD: operator interaction mechanism, availability detection rules, stale-data threshold, age calculation, and recovery criteria. Owner: A. Crone; decision date: TBD.\\
+\textbf{Open decisions} & TBD: operator interaction mechanism, availability detection rules, stale-data threshold, age calculation, and recovery criteria. Owner: Group 6; decision date: TBD.\\
 \end{tabularx}
 \section{Project Quality Scenarios}\label{Section:SP800QualityScenarios}
 \subsection{Continued Acquisition During Processing}
-Applies to \UseCaseRef{UC-004}. Owner: A. Crone; decision date: TBD.
+Applies to \UseCaseRef{UC-004}. Owner: Group 6; decision date: TBD.
 
 \begin{tabularx}{\linewidth}{L{3.5cm}Y}
 \caption{Continued Acquisition During Processing\label{Table:SP800Quality1}}\\
@@ -178,7 +178,7 @@ Applies to \UseCaseRef{UC-004}. Owner: A. Crone; decision date: TBD.
 \textbf{Response measure} & Acquisition continuity, publication latency, buffer occupancy, ordering, and loss accounting satisfy agreed bounds. Workload and bounds: TBD.\\
 \end{tabularx}
 \subsection{Consumer Replacement}
-Applies to \UseCaseRef{UC-004}. Owner: A. Crone; decision date: TBD.
+Applies to \UseCaseRef{UC-004}. Owner: Group 6; decision date: TBD.
 
 \begin{tabularx}{\linewidth}{L{3.5cm}Y}
 \caption{Consumer Replacement\label{Table:SP800Quality2}}\\
@@ -194,7 +194,7 @@ Applies to \UseCaseRef{UC-004}. Owner: A. Crone; decision date: TBD.
 \textbf{Response measure} & All agreed interface examples and compatibility checks pass. Examples and checks: TBD.\\
 \end{tabularx}
 \subsection{Sensor Stops Supplying Observations}
-Applies to \UseCaseRef{UC-005}. Owner: A. Crone; decision date: TBD.
+Applies to \UseCaseRef{UC-005}. Owner: Group 6; decision date: TBD.
 
 \begin{tabularx}{\linewidth}{L{3.5cm}Y}
 \caption{Sensor Stops Supplying Observations\label{Table:SP800Quality3}}\\
@@ -210,7 +210,7 @@ Applies to \UseCaseRef{UC-005}. Owner: A. Crone; decision date: TBD.
 \textbf{Response measure} & Status detection and publication occur within agreed bounds; age calculation meets the agreed accuracy bound; representative operators correctly interpret the condition. Bounds and acceptance criterion: TBD.\\
 \end{tabularx}
 \subsection{Sensor Resumes Supplying Observations}
-Applies to \UseCaseRef{UC-005}. Owner: A. Crone; decision date: TBD.
+Applies to \UseCaseRef{UC-005}. Owner: Group 6; decision date: TBD.
 
 \begin{tabularx}{\linewidth}{L{3.5cm}Y}
 \caption{Sensor Resumes Supplying Observations\label{Table:SP800Quality4}}\\
@@ -226,7 +226,7 @@ Applies to \UseCaseRef{UC-005}. Owner: A. Crone; decision date: TBD.
 \textbf{Response measure} & Recovery completes within the agreed bound; status does not indicate a usable current reading before the agreed conditions are satisfied. Bound and conditions: TBD.\\
 \end{tabularx}
 \subsection{Supported Platform Operation}
-Applies to \UseCaseRef{UC-004} and \UseCaseRef{UC-005}. Owner: A. Crone; decision date: TBD.
+Applies to \UseCaseRef{UC-004} and \UseCaseRef{UC-005}. Owner: Group 6; decision date: TBD.
 
 \begin{tabularx}{\linewidth}{L{3.5cm}Y}
 \caption{Supported Platform Operation\label{Table:SP800Quality5}}\\
@@ -262,7 +262,7 @@ OMS applicability remains a separate pending decision; no OMS contract or numeri
 \textbf{Main flow 4} & Record conformance findings and unresolved gaps.\\
 \textbf{Alternate flow} & If a provision, interface decision, or required evidence is unresolved, record the gap with an owner and decision date.\\
 \textbf{Postcondition} & A reviewable compatibility assessment exists, with a disposition for each applicable provision.\\
-\textbf{Pending decisions} & Authoritative OMS Version 2.5 revision, applicability, assessment criteria and evidence: TBD. Owner: A. Crone; decision date: TBD. Mapped tests: TBD. No compliance claim is made.\\
+\textbf{Pending decisions} & Authoritative OMS Version 2.5 revision, applicability, assessment criteria and evidence: TBD. Owner: Group 6; decision date: TBD. Mapped tests: TBD. No compliance claim is made.\\
 \end{tabularx}
 
 \section{Verification and Validation Planning Links}
@@ -281,6 +281,10 @@ No operational gateway or CAL allocation is selected by this use case.
 
 \section{Record a Sensor-Acquisition Session}
 \label{Section:RecordingUseCase}
+The \hyperref[Section:RecordingApplicationAssumption]{capstone project application
+assumption} governs this initial design: application-derived constraints are
+not yet established; the affected policies and limits remain TBD.
+
 The initial proposal follows MSE Student Edition V1.47.37625,
 Section 4.25, printed pages 103--105~\cite{MSEStudent147}.
 Figure~\ref{Figure:RecordingUseCases} models operator goals, not internal
@@ -312,7 +316,7 @@ Primary actor & \hyperref[Stakeholder:Operator]{Operator}.\\
 Supporting actors & External acquisition source via FTDI; host file-system service. Physical sensor, ADC, counter, FT245R and OS driver remain external.\\
 Linked stories & \UserStoryRef{US-009} is the candidate recording need. \UserStoryRef{US-005} supports continued acquisition; \UserStoryRef{US-004} supports sensor interpretation; \UserStoryRef{US-006} supports approved platforms.\\
 Mapped requirements & Supporting coverage: \RequirementRef{REQ-F-005}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-F-009}, \RequirementRef{REQ-I-002}; \RequirementRef{REQ-F-011}/\RequirementRef{REQ-F-012} conditional on D2XX approval. Recording/control/error-shutdown obligations await formal requirement allocation in \hyperref[Section:RecordingObligations]{the coverage-gap record}.\\
-Mapped checks & Existing linked verification plans remain Pending. \TestCaseRef{TC-010} covers only the returned-byte rule; Not executed. Recording integration procedure and stakeholder validation assignment: TBD, A. Crone, date TBD. No evidence collected.\\
+Mapped checks & Existing linked verification plans remain Pending. \TestCaseRef{TC-010} covers only the returned-byte rule; Not executed. Recording integration procedure and stakeholder validation assignment: TBD, Group 6, date TBD. No evidence collected.\\
 Preconditions & Application running; no active session; acquisition configuration and recording destination supplied. Supported configuration and file format remain TBD.\\
 Trigger & Operator requests Start for the selected recording destination.\\
 Main flow 1 & Validate configuration; open destination and acquisition interface. Enter Running only after both are ready.\\
@@ -329,7 +333,7 @@ Write/finalization failure & Report storage fault, stop acquisition, identify in
 Incomplete shutdown & Keep pending/fault status visible. Timeout, cancellation and forced abort: TBD; no completion claim while tasks/resources remain active.\\
 Success postcondition & All accepted records written under the agreed sink contract; finalization successful; session resources released.\\
 Minimal postcondition & Completed versus incomplete/failed outcomes distinguishable; accepted but unwritten records and interruptions accounted for. Cleanup completion is distinct from a stop request.\\
-Open decisions & File format/schema, invalid-record recording, driver/mode, workload, buffer policy/capacity, thread/synchronization model, bounded read cancellation, timeout/abort policy, flush/durability and recording acceptance criteria: TBD. Owner A. Crone; dates TBD.\\
+Open decisions & File format/schema, invalid-record recording, driver/mode, workload, buffer policy/capacity, thread/synchronization model, bounded read cancellation, timeout/abort policy, flush/durability and recording acceptance criteria: TBD. Owner Group 6; dates TBD.\\
 \end{tabularx}
 
 \subsection{Recording Obligations Awaiting Requirement Allocation}
@@ -342,7 +346,7 @@ not approved requirements or newly assigned requirement IDs:
 \item \phantomsection\label{RecordingGap:Fault}Report SDK read/storage faults, coordinate acquisition termination and pending-record handling, and account for incomplete output.
 \end{enumerate}
 Formal requirement IDs, priorities, verification procedures and acceptance
-criteria for these gaps remain TBD, owned by A. Crone, decision date TBD.
+criteria for these gaps remain TBD, owned by Group 6, decision date TBD.
 Existing supporting requirements do not establish complete recording coverage.
 Writing means success under the selected sink contract; power-loss durability
 and its evidence are separate unresolved matters. The initial rationale is in

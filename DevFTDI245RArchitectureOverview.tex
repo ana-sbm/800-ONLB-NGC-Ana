@@ -30,7 +30,7 @@ Explain the forces that shape the design, the major decisions, alternatives cons
 \toprule\textbf{Field} & \textbf{Proposed Record}\\\midrule\endhead\bottomrule\endlastfoot
 Identifier & \ArchitectureID{ARC-002}\\
 Status & Proposed -- pending applicability, interface and evidence decisions.\\
-Owner and date & A. Crone, acting as product owner. Decision date: TBD.\\
+Owner and date & Group 6, acting as product owner. Decision date: TBD.\\
 Context & SP800Project publishes local sensor samples and status. The product owner needs architecture support for future mission-system integration. Whether a derived sensor-status product crosses an OMS mission boundary remains TBD.\\
 Proposed direction & Use OMS Version 2.5 as the proposed architecture-compatibility target. Assess applicable provisions through \UseCaseRef{UC-006} and maintain a provision-to-architecture evidence matrix. Keep operational OMS publication conditional until applicability and interface responsibilities are approved.\\
 Boundary & Preserve the current host-application scope. CAL implementation and mission-gateway responsibility remain TBD; no component is assigned those responsibilities by this proposal.\\
@@ -52,7 +52,7 @@ Assess architecture compatibility now; retain conditional operational publicatio
 \end{tabularx}
 \subsection{OMS Unresolved Decisions}
 \label{Section:OMSUnresolvedDecisions}
-Every row is Open, owned by A. Crone, with decision date TBD. Supporting
+Every row is Open, owned by Group 6, with decision date TBD. Supporting
 technical reviewers are TBD. OMS Version 2.5 is a proposed target; it is not
 a selected authoritative baseline or a compliance claim.
 
@@ -60,21 +60,21 @@ a selected authoritative baseline or a compliance claim.
 \caption{OMS Unresolved Decision Register\label{Table:OMSUnresolvedDecisions}}\\
 \toprule\textbf{Decision Item} & \textbf{Recorded Value} & \textbf{Resolution Needed} & \textbf{Owner} & \textbf{Decision Date}\\\midrule\endfirsthead
 \toprule\textbf{Decision Item} & \textbf{Recorded Value} & \textbf{Resolution Needed} & \textbf{Owner} & \textbf{Decision Date}\\\midrule\endhead\bottomrule\endlastfoot
-Architecture assessment applicability & Proposed for \UserStoryRef{US-008}; applicable provisions TBD. & Determine provisions governing the documentation and intended integration context. & A. Crone & TBD\\
-Operational OMS applicability & TBD. & Decide whether the derived status product crosses an OMS mission boundary in this project. & A. Crone & TBD\\
-Standard baseline & OMS Version 2.5 proposed; authoritative document identifier, revision and amendments TBD. & Identify controlled source and approve exact baseline. & A. Crone & TBD\\
-CAL profile & TBD. & Select applicable profile and identify its obligations. & A. Crone & TBD\\
-UCI message and version & TBD. & Select message definition and required fields. & A. Crone & TBD\\
-Derived data product & TBD. & Define contents, source, meaning and relation to local samples/status. & A. Crone & TBD\\
-Status mapping & TBD; see \hyperref[Table:OMSStatusMapping]{mapping questions}. & Define local availability, validity, age/staleness and fault mappings. & A. Crone & TBD\\
-Responsible gateway & TBD. & Identify responsible component and accountable implementation owner. & A. Crone & TBD\\
-Gateway placement & TBD. & Decide inside/outside host boundary; review any scope change. & A. Crone & TBD\\
-Service contract & TBD. & Define triggers, transport, delivery, failure handling, compatibility and applicable timing obligations. & A. Crone & TBD\\
-Compliance assessment criteria & TBD. & Define evidence and acceptable dispositions for each applicable provision. & A. Crone & TBD\\
-Acceptance authority & A. Crone is project decision owner; additional technical/course reviewers TBD. & Identify required reviewers and acceptance authority. & A. Crone & TBD\\
+Architecture assessment applicability & Proposed for \UserStoryRef{US-008}; applicable provisions TBD. & Determine provisions governing the documentation and intended integration context. & Group 6 & TBD\\
+Operational OMS applicability & TBD. & Decide whether the derived status product crosses an OMS mission boundary in this project. & Group 6 & TBD\\
+Standard baseline & OMS Version 2.5 proposed; authoritative document identifier, revision and amendments TBD. & Identify controlled source and approve exact baseline. & Group 6 & TBD\\
+CAL profile & TBD. & Select applicable profile and identify its obligations. & Group 6 & TBD\\
+UCI message and version & TBD. & Select message definition and required fields. & Group 6 & TBD\\
+Derived data product & TBD. & Define contents, source, meaning and relation to local samples/status. & Group 6 & TBD\\
+Status mapping & TBD; see \hyperref[Table:OMSStatusMapping]{mapping questions}. & Define local availability, validity, age/staleness and fault mappings. & Group 6 & TBD\\
+Responsible gateway & TBD. & Identify responsible component and accountable implementation owner. & Group 6 & TBD\\
+Gateway placement & TBD. & Decide inside/outside host boundary; review any scope change. & Group 6 & TBD\\
+Service contract & TBD. & Define triggers, transport, delivery, failure handling, compatibility and applicable timing obligations. & Group 6 & TBD\\
+Compliance assessment criteria & TBD. & Define evidence and acceptable dispositions for each applicable provision. & Group 6 & TBD\\
+Acceptance authority & Group 6 is project decision owner; additional technical/course reviewers TBD. & Identify required reviewers and acceptance authority. & Group 6 & TBD\\
 \end{tabularx}
 \subsection{Status-Mapping Questions}
-All mappings are TBD; owner A. Crone; decision date TBD. Local concepts remain distinct.
+All mappings are TBD; owner Group 6; decision date TBD. Local concepts remain distinct.
 
 \begin{tabularx}{\linewidth}{L{5.3cm}Y}
 \caption{Pending OMS Status Mapping\label{Table:OMSStatusMapping}}\\
@@ -103,7 +103,7 @@ not product commitments. Other unresolved values are owned in
 
 \section{Initial Recording Architecture Decision}
 \label{Section:RecordingArchitectureDecision}
-\textbf{Status: Proposed. Owner: A. Crone; decision date: TBD.}
+\textbf{Status: Proposed. Owner: Group 6; decision date: TBD.}
 The assignment-derived \UseCaseRef{UC-007} and candidate
 \UserStoryRef{US-009} motivate independent acquisition and recording workers
 with ordered, explicit record handoff. Supporting drivers are
@@ -112,6 +112,33 @@ with ordered, explicit record handoff. Supporting drivers are
 \hyperref[Section:RecordingObligations]{the candidate obligation record}.
 The current host boundary is retained: host file recording is added as a
 proposed responsibility; external hardware and OS services are not moved inside.
+
+\subsection{Capstone Project Application Assumption}
+\label{Section:RecordingApplicationAssumption}
+\textbf{Owner-supplied working assumption, recorded December 7, 2026.}
+The group has not yet established the capstone project application.
+Consequently, no application-derived constraints have been established for
+buffering or backpressure, concurrent access, pending-data handling at Stop,
+or timing limits. Values and policies in these areas remain TBD; the initial
+recording model does not claim application-approved allocations or guarantees.
+Outstanding TBDs in this initial design are assumed to be resolved once the
+capstone project application is agreed on by the group. This is a working
+assumption; the TBDs remain open until their resolutions are recorded.
+
+The producer/consumer structure, ownership handoff and proposed drain-at-stop
+behavior are initial design choices for the assignment, not constraints derived
+from an agreed capstone project application. They remain subject to review and revision
+once the capstone project application and its operating scenarios are established. Existing
+candidate requirements retain their Proposed/Open status; this assumption does
+not erase their conditional obligations or the model's internal consistency
+rules. In particular, it does not authorize unsafe concurrent access,
+unaccounted data loss or a false shutdown-complete indication.
+
+\textbf{Owner: Group 6. Review trigger:} group agreement on the capstone project application
+and operating scenarios. \textbf{Review/decision date: TBD.} At that point,
+derive and review the affected workload, buffering/backpressure, concurrency,
+pending-data and timing requirements; revisit the design choices and trace
+links before claiming application suitability or verification.
 
 \textbf{Choice and rationale:} Separate logical producer and consumer workers
 with a bounded-by-policy queue decouple ordinary write delay from acquisition.
@@ -133,7 +160,7 @@ initial proposal; revisit after workloads and failure policies are approved.
 \textbf{Risks and unresolved choices:} buffer capacity/backpressure, concurrent
 access strategy, file format and overwrite rules, invalid-record policy,
 timestamp/sequence semantics, read cancellation, shutdown deadline/abort,
-partial-file identification and durability remain TBD, owner A. Crone,
+partial-file identification and durability remain TBD, owner Group 6,
 decision dates TBD. No rate, no-loss guarantee outside approved workload or
 shutdown latency is invented. The four views and supporting trace are linked
 from \hyperref[Table:RecordingDesignTrace]{the recording design trace}.
@@ -141,3 +168,168 @@ from \hyperref[Table:RecordingDesignTrace]{the recording design trace}.
 after actual review. When the later reference architecture is introduced,
 record two decisions to retain and two to revise with reasons; that comparison
 is planned, not completed.
+
+\section{Design Review}
+\label{Section:RecordingDesignReview}
+\textbf{Date: December 7, 2026. Reviewed candidate: document revision 0.3.12.}
+\textbf{Reviewer: Codex, authoring-agent self-review.}
+Group 6 requested that the seven questions and answers from the review be
+recorded here. The questions follow MSE Section 4.25.5~\cite{MSEStudent147}.
+This section records the findings; it does not implement their suggested
+corrections. Independent review, team review, stakeholder validation and
+formal acceptance remain Pending. All findings below are Open, disposition
+Pending, owner Group 6, decision date TBD.
+
+The reviewed sources are \UseCaseRef{UC-007}, the
+\hyperref[Figure:RecordingClasses]{class diagram},
+\hyperref[Table:RecordingResponsibilities]{responsibility register},
+\hyperref[Figure:RecordingStartupSequence]{startup},
+\hyperref[Figure:RecordingTransferSequence]{transfer} and
+\hyperref[Figure:RecordingShutdownSequence]{shutdown sequence panels},
+\hyperref[Figure:RecordingSessionStates]{state machine},
+\hyperref[Table:RecordingDesignTrace]{design trace} and
+\hyperref[Section:RecordingApplicationAssumption]{capstone project application assumption}.
+
+\subsection{Question 1: Participants and Operations}
+\label{Review:RecordingQ1}
+\textbf{Question:} Do the sequence diagram's participants correspond to classes
+or roles with matching responsibilities and operations?
+
+\textbf{Answer: Mostly yes.} All seven software participants have
+\hyperref[Table:RecordingResponsibilities]{responsibility-register definitions}:
+\hyperref[Class:AcquisitionSession]{AcquisitionSession},
+\hyperref[Class:AcquisitionWorker]{AcquisitionWorker},
+\hyperref[Class:IFtdiSource]{IFtdiSource},
+\hyperref[Class:SampleQualifier]{SampleQualifier},
+\hyperref[Class:SampleBuffer]{SampleBuffer},
+\hyperref[Class:RecordingWorker]{RecordingWorker} and
+\hyperref[Class:IRecordingSink]{IRecordingSink}. Operator is an external role.
+Calls such as read(), qualify(), enqueue(), dequeue() and writeRecord()
+match the receiver's responsibilities.
+
+\textbf{Open finding and suggested correction:} The startup panel says worker
+begin() calls appear in the next panel, but that panel starts with acquisition
+already underway. Draw the begin() calls or correct that explanation.
+Identify completion notifications consistently as events or operation calls.
+
+\subsection{Question 2: State and Sequence Agreement}
+\label{Review:RecordingQ2}
+\textbf{Question:} Does the state machine permit the behavior shown in the
+sequence, including error and shutdown paths?
+
+\textbf{Answer: Yes at the intended level, with incomplete detail.}
+Startup, normal Stop, read/storage faults, cleanup and fault acknowledgement
+have corresponding \hyperref[Figure:RecordingSessionStates]{state paths}.
+A Stop request leads to Stopping, rather than immediately reporting completion.
+
+\textbf{Open finding and suggested correction:} The Starting transition
+combines openFailed and stopRequested without explicitly assigning their
+different fault/normal causes. Errors during Stopping are described in
+\hyperref[Section:RecordingLifecycle]{the lifecycle prose} but absent from
+the diagram. Make both cause assignment and in-Stopping fault handling explicit.
+
+\subsection{Question 3: Data Ownership and Reuse}
+\label{Review:RecordingQ3}
+\textbf{Question:} Who owns acquired data, who may access it concurrently,
+and when can its storage be reused?
+
+\textbf{Answer: Qualified-record ownership is defined.}
+Logical ownership transfers from
+\hyperref[Class:AcquisitionWorker]{AcquisitionWorker} to
+\hyperref[Class:SampleBuffer]{SampleBuffer} to
+\hyperref[Class:RecordingWorker]{RecordingWorker}. Producer and consumer can
+work concurrently on different records; the buffer mediates handoff. A failed
+enqueue/dequeue leaves ownership with the caller. A record cannot be reused
+or mutated while another owner retains access. The concrete value/move/copy
+representation and synchronization remain TBD.
+
+\textbf{Open finding and suggested correction:} The lifetime of the raw SDK
+read buffer, including bytes retained for incomplete-record assembly, is not
+equally explicit. Clarify whether bytes are copied or borrowed, how long
+they remain valid and when that storage may be reused; do not assume that
+SampleRecord ownership alone establishes raw-buffer lifetime.
+
+\subsection{Question 4: Pending Data and Shutdown Completion}
+\label{Review:RecordingQ4}
+\textbf{Question:} What happens to pending data when acquisition stops,
+and what event establishes that shutdown is complete?
+
+\textbf{Answer: Defined as a proposed policy.} Normal Stop ends production,
+drains accepted records, finalizes the file and releases resources. A read
+error follows that path while retaining a fault outcome. Storage failure
+requires unwritten-record accounting; successful draining cannot be promised.
+The \hyperref[Section:RecordingLifecycle]{cleanupComplete event/guard}
+requires producer and consumer settled, finalization outcome known and
+resources released. Queue emptiness alone is insufficient.
+
+\textbf{Open finding and suggested correction:} Read cancellation and
+notification/wait behavior remain unspecified. Establish that shutdown cannot
+deadlock while waiting for a blocked read or worker callback. No bounded
+shutdown guarantee currently exists; cancellation mechanism and deadlines
+remain TBD under the capstone project application assumption.
+
+\subsection{Question 5: Requirements, Decisions and Assumptions}
+\label{Review:RecordingQ5}
+\textbf{Question:} Which choices follow from requirements, which are design
+decisions, and which remain assumptions?
+
+\textbf{Answer: The distinction is documented.}
+Candidate requirement drivers cover continued acquisition
+(\RequirementRef{REQ-F-005}), overload accounting (\RequirementRef{REQ-F-009}),
+local record fields (\RequirementRef{REQ-I-002}), approved platform support
+(\RequirementRef{REQ-F-006}) and conditional D2XX returned-byte/timeout behavior
+(\RequirementRef{REQ-F-011}, \RequirementRef{REQ-F-012}). These remain
+Proposed requirements, not approved product commitments.
+
+Separate workers, ordered queue handoff, centralized lifecycle control,
+drain on normal Stop and stopping acquisition on read error are
+\hyperref[Section:RecordingArchitectureDecision]{proposed design decisions}.
+The \hyperref[Section:RecordingApplicationAssumption]{capstone project application}
+has not been established. Application-derived buffering/backpressure,
+concurrency, pending-data and timing constraints remain unresolved. Their
+resolution after group application agreement is an assumption, not an
+accomplished decision. No new correction is asserted by this classification.
+
+\subsection{Question 6: Class Definitions and Structural Agreement}
+\label{Review:RecordingQ6}
+\textbf{Question:} Does every proposed class have a responsibility-register
+definition, and do its collaborators and ownership agree with the diagram?
+
+\textbf{Answer: All nine have definitions; diagram coverage is incomplete.}
+The seven participants listed in \hyperref[Review:RecordingQ1]{Question 1},
+\hyperref[Class:SampleRecord]{SampleRecord} and
+\hyperref[Class:SessionStatus]{SessionStatus} are defined in the register.
+Session ownership of workers, buffer and status agrees with the diagram.
+Worker borrowing relationships and the record handoff are consistent.
+
+\textbf{Open findings and suggested corrections:} The sequence and register
+show \hyperref[Class:AcquisitionSession]{AcquisitionSession} opening/closing
+the source and sink, but the class diagram omits those direct dependencies.
+\hyperref[Class:SampleQualifier]{SampleQualifier} is described as borrowed
+without clearly naming who creates, owns and releases its implementation.
+Add the missing dependencies and complete that lifetime description.
+
+\subsection{Question 7: Navigable Traceability}
+\label{Review:RecordingQ7}
+\textbf{Question:} Can the team follow links from a scenario or design element
+to the relevant requirement or user-story definition?
+
+\textbf{Answer: Yes for supporting coverage.} \UseCaseRef{UC-007} links to
+stories and supporting requirements; diagrams link to class definitions;
+\hyperref[Table:RecordingDesignTrace]{the design trace} connects requirements,
+views, checks and planned evidence. The reviewed revision 0.3.12 PDF had
+2,802 internal GoTo links, all resolving. Link resolution does not establish
+that every obligation has complete requirement or evidence coverage.
+
+\textbf{Remaining trace gap:} File recording, operator start/stop and
+recording fault and shutdown obligations lack formal requirement allocation.
+\hyperref[Section:RecordingObligations]{The document names these gaps},
+but their trace chains are incomplete. Requirement, check and validation allocation
+and evidence remain TBD; no passing product result is implied.
+
+\paragraph{Review disposition.} Prioritize explicit startup/completion events,
+state-machine fault detail, raw-buffer lifetime and missing session
+dependencies. Formal recording requirement allocation remains a separate open
+task. This record preserves findings for owner/team disposition; it does not
+close them or replace independent review. Product checks remain Pending/Not
+executed; evidence remains Not collected.
