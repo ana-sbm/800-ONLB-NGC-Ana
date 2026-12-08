@@ -91,8 +91,8 @@ Verification and validation & TBD: procedures, execution participants, independe
 \label{Section:Week3WorkflowRecord}
 Date: December 6, 2026. Owner: A. Crone. This record describes the
 integrated Week 3 document candidate and its review boundaries. The recorded
-integration snapshot is document revision 0.15; revision \DocumentVersion\ adds
-this workflow record. Neither revision is a software implementation version.
+integration snapshot is document revision 0.15; historical revision 0.16 added
+this workflow record. Neither historical revision is a software implementation version.
 Material AI assistance is recorded in \ChapterRef{AIPromptLog}; changes are
 linked in \ChapterRef{DocumentHistory}. The shared execution rules remain in
 \ChapterRef{AIImplementationWorkflow}.
@@ -173,14 +173,49 @@ recorded. Reviewer identity and review date are TBD, owned by A. Crone.
 Codex's checks are self-review; no independent \texttt{aiaReviewer} was launched.
 \end{description}
 
+The owner's subsequent disposition of the story and Status/Version feedback
+is recorded in \hyperref[Section:Week3SubmissionConfirmations]{the submission
+confirmations}. Independent review remains Pending.
+
 \subsection{Owner Decisions and Pending Handoffs}
 \label{Section:Week3OwnerDecisions}
-Recorded owner direction: use \texttt{mseManualStudent-V1.44.pdf}; preserve
+Current owner direction: use \texttt{mseManualStudent-V1.47.pdf}; preserve
 existing IDs; work directly in the F: project; retain Proposed/Open candidate
 states and pending checks and evidence; leave version control to A. Crone.
 The owner authorized the document edits, including this record. Authorization
 to edit does not approve a baseline or establish OMS compliance.
 
+\subsubsection{Owner Submission Confirmations}
+\label{Section:Week3SubmissionConfirmations}
+On December 7, 2026, A. Crone confirmed the following for submission:
+\begin{enumerate}
+\item \RequirementRef{REQ-F-011} and \RequirementRef{REQ-F-012} are submitted
+as conditional, Proposed requirements. Their D2XX applicability condition
+remains in each authoritative statement; this submission disposition does not
+select D2XX or approve the product driver/device mode. Implementation status
+remains Open and implemented software version remains \NoVersion.
+\item The revised stakeholder stories and corrected implementation
+Status/Version treatment address the instructor feedback sufficiently for
+submission. This is the owner's submission disposition; it does not establish
+stakeholder validation, independent reviewer acceptance or formal gate acceptance.
+\end{enumerate}
+Independent review, stakeholder validation, unresolved technical choices and
+formal review-gate acceptance remain Pending. Product checks remain Pending
+and Not executed; evidence remains Not collected. Version control remains
+with A. Crone.
+
+\subsubsection{Document Revision Numbering}
+\label{Section:DocumentRevisionNumbering}
+On December 7, 2026, A. Crone directed a three-number document revision,
+using the current module as the middle number, starting at 0.3.6.
+The current document revision is \textbf{\DocumentVersion}, reflecting
+Module 3; the next document revision is \textbf{0.3.8}. This is a module-based document numbering convention, not a
+software implementation version or a declaration of Semantic Versioning.
+Historical revision labels remain unchanged in the history and prompt log.
+The root \texttt{DocumentVersion} macro is authoritative for the current
+revision. Future changes to the numbering policy require an owner decision.
+
+\subsubsection{Pending Owner Decisions}
 All decisions below remain Pending. Owner: A. Crone; decision date: TBD for
 each item. Unknown dates are not scheduled commitments.
 \begin{description}[leftmargin=0.5cm,style=nextline]
