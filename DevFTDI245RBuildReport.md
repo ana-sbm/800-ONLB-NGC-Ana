@@ -1,13 +1,9 @@
-# SP800Project Step 6 review
+# SP800Project Design Review record
 
-November 22, 2026. Document version 0.10. Owner review pending.
+Revision 0.3.13; December 7, 2026; next revision 0.3.14.
 
-Recorded ARC-002 OMS applicability and architecture compatibility as Proposed, preserving inherited ARC-001. Added context, drivers, alternatives, trade-offs, risks, consequences and approval-evidence needs. Added 12 OMS unresolved-decision rows, six pending status mappings, and nine project unresolved-value areas. All open decisions are owned by A. Crone with decision dates TBD. Linked requirements, UC-006, traceability and evidence plans reciprocally.
+Added Section 7.7 Design Review, printed pages 70-73, with all seven MSE Section 4.25.5 questions, answers, source links, open findings and proposed corrections. The reviewed candidate is explicitly historical document revision 0.3.12. Reviewer is Codex authoring-agent self-review; independent/team review and formal acceptance remain Pending. Findings are Open, owner Group 6, disposition Pending, decision date TBD. No suggested corrections were implemented by recording them. Added Process View link, document history and prompt log; updated revision and numbering note. No diagrams, requirements, IDs, trace mappings or product evidence changed.
 
-OMS Version 2.5 remains a proposed target, not an approved authoritative baseline or compliance result. REQ-I-004 (lecture REQ-OMS-01) and REQ-C-002 remain Proposed, with In Version empty set. Verification and validation remain Pending, evidence not collected. No CAL/gateway responsibility was assigned and no host-boundary change was made. Lecture numerical allocations remain teaching values pending project approval.
+All six commands passed: pdflatex, bibtex, makeglossaries, makeindex, pdflatex, pdflatex. Final PDF 217 pages. All 2,861 internal GoTo links resolve. Final log has no TeX errors, warnings, undefined references, duplicate labels or overfull boxes; existing underfull spacing messages remain. A minor text wrapping overflow was corrected before final build. Confirmed seven unique question anchors. Visually inspected PDF pages 87-90,105,193,198: full review section, incoming Process View link, prompt entry and history row. No clipping or overlap observed.
 
-Built from authoritative F: sources into the separate F: DevFTDI245RReviewBuild output folder. All six portable TeX Live commands completed: pdflatex, bibtex, makeglossaries, makeindex, pdflatex, pdflatex. Final PDF: 170 pages. Final log has no fatal errors, undefined references, multiply defined labels, overfull boxes or build warnings. Existing underfull-box notices in unchanged guide prose remain.
-
-Verified 2,007 internal GoTo targets with zero missing targets. Rendered and visually checked the new decision and unresolved-value register pages. Printed pages 8-9 contain project TBDs; pages 52-55 contain the proposed OMS decision, alternatives, OMS TBDs and mapping questions. The verified PDF and log were copied to the project root and review outputs.
-
-All low-priority tasks remain deferred, including FTDI/CAL Tier 1 research, budget/schedule rationale, bibliography review, broad pagination review and Semantic Versioning. Version 0.10 continues the current document revision sequence. No version-control actions were performed. No product compliance or stakeholder acceptance is claimed.
+Product checks remain Pending/Not executed and evidence Not collected. Version control untouched. Reviewed PDF/log copied to F: project root and workspace outputs. Pre-edit backup: outputs/DevFTDI245RBeforeDesignReview.zip.

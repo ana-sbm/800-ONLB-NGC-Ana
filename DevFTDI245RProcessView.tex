@@ -8,7 +8,7 @@ Explain how the system behaves while it is running.
 
 \section{SP800Project Status}
 \label{Section:SP800StatusProcessView}
-Project-specific work in this chapter is planned. The inherited examples,
+The initial recording behavior below is Proposed, not implemented. The inherited examples,
 identifiers, values, mappings, and statuses below are template reference
 material only. They are not approved SP800Project obligations, implemented features,
 executed tests, verification evidence, validation, or release authorization.
@@ -19,3 +19,100 @@ Dependencies and missing facts are owned in
 Describe runtime behavior, concurrency, state transitions, workflows, error handling, and significant sequences. Use activity, sequence, or state diagrams when prose is insufficient.
 \section{Example State Model}
 Request states are Draft, Submitted, Under Review, Approved, Rejected, and Cancelled. Submission moves Draft to Submitted only when required data is valid. Approval and rejection are terminal except for an authorized correction workflow.
+
+\section{Recording Runtime Coordination}
+\label{Section:RecordingBehavior}
+The \hyperref[Section:RecordingApplicationAssumption]{capstone project application
+assumption} governs this initial design: application-derived constraints are
+not yet established; the affected policies and limits remain TBD.
+
+\UseCaseRef{UC-007} uses the responsibilities defined in
+\hyperref[Table:RecordingResponsibilities]{the class register}. The three
+sequence panels share one scenario and object vocabulary; a panel boundary
+is not a thread join. Figures~\ref{Figure:RecordingStartupSequence},
+\ref{Figure:RecordingTransferSequence} and \ref{Figure:RecordingShutdownSequence}
+show initialization, independent producer/consumer work and shutdown.
+Messages name register operations; return/event labels are abstract outcomes,
+not selected SDK calls or guaranteed scheduling behavior.
+
+\hyperref[Class:AcquisitionSession]{AcquisitionSession} opens both endpoints,
+resets an inactive buffer and invokes begin() on each worker. It enters Running
+only after initialization succeeds. The producer calls the source and qualifier;
+the consumer writes previously enqueued records independently. A full buffer
+is handled under \RequirementRef{REQ-F-009}; numerical capacity and policy
+remain TBD. Short successful reads use only the returned prefix under
+conditional \RequirementRef{REQ-F-011}; incomplete records need an explicit
+assembly policy, not padding from retained bytes. Read timeout setup follows
+conditional \RequirementRef{REQ-F-012}; timeout is not publication latency.
+\clearpage
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\input{TikZ/DevFTDI245RProcessView/DevFTDI245RRecordingStartupSequence.tex}
+\caption{UML sequence diagram, panel 1: recording initialization and startup outcome.}
+\label{Figure:RecordingStartupSequence}
+\end{figure}
+\end{landscape}\clearpage
+\clearpage
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\resizebox{0.97\linewidth}{!}{\input{TikZ/DevFTDI245RProcessView/DevFTDI245RRecordingTransferSequence.tex}}
+\caption{UML sequence diagram, panel 2: concurrent acquisition and recording with ownership handoff.}
+\label{Figure:RecordingTransferSequence}
+\end{figure}
+\end{landscape}\clearpage
+\clearpage
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\resizebox{0.97\linewidth}{!}{\input{TikZ/DevFTDI245RProcessView/DevFTDI245RRecordingShutdownSequence.tex}}
+\caption{UML sequence diagram, panel 3: requested stop, read/storage faults and completed cleanup.}
+\label{Figure:RecordingShutdownSequence}
+\end{figure}
+\end{landscape}\clearpage
+
+\section{Recording Session Lifecycle}
+\label{Section:RecordingLifecycle}
+Figure~\ref{Figure:RecordingSessionStates} is the lifecycle of
+\hyperref[Class:AcquisitionSession]{AcquisitionSession}. Worker events are
+serialized logically by that coordinator; concrete synchronization is TBD.
+Starting cancellation is treated as a non-running cancelled session; clean
+cancellation can return Idle, while open failure retains fault cause.
+Running stop ceases production before closing the producer side of the queue.
+An SDK read fault follows the same cleanup path with a retained fault cause;
+accepted queued data is drained only while the sink remains usable. A storage
+fault records unwritten data and terminates producer work; it cannot satisfy
+the success postcondition.
+
+cleanupComplete requires the producer settled, the consumer settled, output
+finalization disposition known, and source/file access released. Normal stop
+with successful recording returns Idle; fault cleanup reaches Faulted and
+requires acknowledgement before another session. Neither a fault notification
+nor an empty queue alone establishes cleanupComplete. Further faults during
+Stopping update the retained cause/outcome and do not report completion.
+Start requests while Starting/Running/Stopping do not create another session;
+repeated Stop while Stopping is idempotent. Stop in Idle is a no-op.
+Stop during Starting cancels initialization and cleans partially opened
+resources; cancellation/interrupt mechanics and bounds remain TBD.
+\clearpage
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\resizebox{0.97\linewidth}{!}{\input{TikZ/DevFTDI245RProcessView/DevFTDI245RRecordingSessionStates.tex}}
+\caption{UML state machine: recording-session lifecycle and completion guards.}
+\label{Figure:RecordingSessionStates}
+\end{figure}
+\end{landscape}\clearpage
+
+\paragraph{Execution status.} The views are proposed design evidence, not
+software execution. Product checks remain Pending/Not executed and evidence
+Not collected. Recording-specific procedures and stakeholder sessions are TBD.
+Team review findings are Pending; the questions in MSE Section 4.25.5 must
+be reviewed with the team. Self-review checks cross-view names, operations,
+transitions, ownership and trace coverage; it does not establish team acceptance.
+
+\paragraph{Recorded design review.} The seven questions, answers and open
+findings are recorded in \hyperref[Section:RecordingDesignReview]{the Design
+Review section}. This is authoring-agent self-review; team and independent
+review remain Pending.

@@ -12,7 +12,7 @@ Maintain the canonical links from stakeholder need to release evidence.
 \label{Section:SP800StatusTraceability}
 The inherited register retains template examples. Project candidate mappings
 are in \hyperref[Table:ProjectTraceabilityRegister]{the project traceability register};
-planned evidence is not collected, and test procedures remain TBD. The inherited examples,
+planned evidence is not collected; \TestCaseRef{TC-010} is defined for \RequirementRef{REQ-F-011}, while other project test procedures remain TBD. The inherited examples,
 identifiers, values, mappings, and statuses below are template reference
 material only. They are not approved SP800Project obligations, implemented features,
 executed tests, verification evidence, validation, or release authorization.
@@ -59,45 +59,78 @@ use case is incomplete.
 \end{tabularx}
 \end{landscape}
 \section{Project Traceability Plan}\label{Section:ProjectTraceabilityPlan}
-All new entries are plans, not results. Owner: A. Crone. Execution participants
+All new entries are plans, not results. Owner: Group 6. Execution participants
 and independent reviewers: TBD. Every unresolved bound and decision date is
-TBD, owned by A. Crone. Status: \StatusPending; not executed. Referenced
+TBD, owned by Group 6. Status: \StatusPending; not executed. Referenced
 approved rules, configurations and workloads require decisions before execution.
 Document-build success is not product verification or stakeholder validation.
-\begin{landscape}\small
+The Need column is a short summary linked to the existing story that owns
+the stakeholder need; it does not introduce a new need ID or independent
+definition. Links show contributions, not proof that one requirement alone
+satisfies a broad need. The operator links for
+\RequirementRef{REQ-F-011} and \RequirementRef{REQ-F-012} are supporting links.
 
-\begin{tabularx}{\linewidth}{L{1.7cm}L{2.3cm}L{2.5cm}L{1.8cm}YL{1.8cm}YL{1.4cm}}
+The Source Facts column makes the focused Week 3 derivation explicit.
+\RequirementRef{REQ-F-011} links \hyperref[Fact:FACT-03]{FACT-03}, with
+\hyperref[Fact:FACT-02]{FACT-02} defining D2XX availability;
+\RequirementRef{REQ-F-012} links \hyperref[Fact:FACT-04]{FACT-04}, with
+\hyperref[Fact:FACT-03]{FACT-03} providing read-timeout context.
+A dash means no fact from this focused five-fact exercise is assigned in that
+cell, not that the requirement has no originating need or source.
+The full source inventory and exact citations remain in
+\hyperref[Table:SourceManualInventory]{the manual inventory} and
+\hyperref[Table:VerifiedSourceFacts]{the verified source facts}.
+
+The source facts were checked against manuals; product execution evidence
+has not been collected. All project requirements retain review state Proposed,
+implementation status Open and software version \NoVersion. Verification and
+validation checks are Pending; execution is Not executed. \TestCaseRef{TC-010}
+defines the \VerificationRef{VER-028} procedure; the detailed
+\VerificationRef{VER-029} procedure and approved timeout values remain TBD.
+Repeated evidence cells link to the same existing planned slot, not duplicate
+records. Each story-to-validation link retains planned stakeholder evidence
+with collection status Not collected. Owner: Group 6; open decision dates TBD.
+
+\begin{landscape}\footnotesize
+
+\begin{tabularx}{\linewidth}{L{4cm}L{1.6cm}L{2.1cm}L{1.7cm}L{2.1cm}L{1.7cm}YL{1.7cm}YL{1.4cm}}
 \caption{Project Traceability Register\label{Table:ProjectTraceabilityRegister}}\\
-\toprule\textbf{Story} & \textbf{Require\-ment} & \textbf{Use Cases} & \textbf{Verifi\-cation} & \textbf{Verification Evidence} & \textbf{Vali\-dation} & \textbf{Stakeholder Evidence} & \textbf{Tests}\\\midrule\endfirsthead
-\toprule\textbf{Story} & \textbf{Require\-ment} & \textbf{Use Cases} & \textbf{Verifi\-cation} & \textbf{Verification Evidence} & \textbf{Vali\-dation} & \textbf{Stakeholder Evidence} & \textbf{Tests}\\\midrule\endhead\bottomrule\endlastfoot
-\UserStoryRef{US-004} & \RequirementRef{REQ-F-004} & \UseCaseRef{UC-005} & \VerificationRef{VER-010} & \hyperref[PlannedEvidence:VER-010]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
-\UserStoryRef{US-005} & \RequirementRef{REQ-F-005} & \UseCaseRef{UC-004} & \VerificationRef{VER-011} & \hyperref[PlannedEvidence:VER-011]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & TBD\\
-\UserStoryRef{US-006} & \RequirementRef{REQ-F-006} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-012} & \hyperref[PlannedEvidence:VER-012]{Planned; not collected} & \ValidationRef{VAL-006} & \hyperref[PlannedEvidence:VAL-006]{Planned; not collected} & TBD\\
-\UserStoryRef{US-007} & \RequirementRef{REQ-F-007} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-013} & \hyperref[PlannedEvidence:VER-013]{Planned; not collected} & \ValidationRef{VAL-007} & \hyperref[PlannedEvidence:VAL-007]{Planned; not collected} & TBD\\
-\UserStoryRef{US-004} & \RequirementRef{REQ-F-008} & \UseCaseRef{UC-004} & \VerificationRef{VER-014} & \hyperref[PlannedEvidence:VER-014]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
-\UserStoryRef{US-005} & \RequirementRef{REQ-F-008} & \UseCaseRef{UC-004} & \VerificationRef{VER-014} & \hyperref[PlannedEvidence:VER-014]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & TBD\\
-\UserStoryRef{US-005} & \RequirementRef{REQ-F-009} & \UseCaseRef{UC-004} & \VerificationRef{VER-015} & \hyperref[PlannedEvidence:VER-015]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & TBD\\
-\UserStoryRef{US-007} & \RequirementRef{REQ-F-009} & \UseCaseRef{UC-004} & \VerificationRef{VER-015} & \hyperref[PlannedEvidence:VER-015]{Planned; not collected} & \ValidationRef{VAL-007} & \hyperref[PlannedEvidence:VAL-007]{Planned; not collected} & TBD\\
-\UserStoryRef{US-004} & \RequirementRef{REQ-F-010} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-016} & \hyperref[PlannedEvidence:VER-016]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
-\UserStoryRef{US-007} & \RequirementRef{REQ-F-010} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-016} & \hyperref[PlannedEvidence:VER-016]{Planned; not collected} & \ValidationRef{VAL-007} & \hyperref[PlannedEvidence:VAL-007]{Planned; not collected} & TBD\\
-\UserStoryRef{US-005} & \RequirementRef{REQ-I-002} & \UseCaseRef{UC-004} & \VerificationRef{VER-017} & \hyperref[PlannedEvidence:VER-017]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & TBD\\
-\UserStoryRef{US-007} & \RequirementRef{REQ-I-002} & \UseCaseRef{UC-004} & \VerificationRef{VER-017} & \hyperref[PlannedEvidence:VER-017]{Planned; not collected} & \ValidationRef{VAL-007} & \hyperref[PlannedEvidence:VAL-007]{Planned; not collected} & TBD\\
-\UserStoryRef{US-007} & \RequirementRef{REQ-I-003} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-018} & \hyperref[PlannedEvidence:VER-018]{Planned; not collected} & \ValidationRef{VAL-007} & \hyperref[PlannedEvidence:VAL-007]{Planned; not collected} & TBD\\
-\UserStoryRef{US-007} & \RequirementRef{REQ-I-004} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006} & \VerificationRef{VER-019} & \hyperref[PlannedEvidence:VER-019]{Planned; not collected} & \ValidationRef{VAL-007} & \hyperref[PlannedEvidence:VAL-007]{Planned; not collected} & TBD\\
-\UserStoryRef{US-008} & \RequirementRef{REQ-I-004} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006} & \VerificationRef{VER-019} & \hyperref[PlannedEvidence:VER-019]{Planned; not collected} & \ValidationRef{VAL-008} & \hyperref[PlannedEvidence:VAL-008]{Planned; not collected} & TBD\\
-\UserStoryRef{US-004} & \RequirementRef{REQ-I-004} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006} & \VerificationRef{VER-019} & \hyperref[PlannedEvidence:VER-019]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
-\UserStoryRef{US-004} & \RequirementRef{REQ-Q-002} & \UseCaseRef{UC-004} & \VerificationRef{VER-020} & \hyperref[PlannedEvidence:VER-020]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
-\UserStoryRef{US-005} & \RequirementRef{REQ-Q-002} & \UseCaseRef{UC-004} & \VerificationRef{VER-020} & \hyperref[PlannedEvidence:VER-020]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & TBD\\
-\UserStoryRef{US-004} & \RequirementRef{REQ-Q-003} & \UseCaseRef{UC-004} & \VerificationRef{VER-021} & \hyperref[PlannedEvidence:VER-021]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
-\UserStoryRef{US-007} & \RequirementRef{REQ-Q-003} & \UseCaseRef{UC-004} & \VerificationRef{VER-021} & \hyperref[PlannedEvidence:VER-021]{Planned; not collected} & \ValidationRef{VAL-007} & \hyperref[PlannedEvidence:VAL-007]{Planned; not collected} & TBD\\
-\UserStoryRef{US-005} & \RequirementRef{REQ-Q-004} & \UseCaseRef{UC-004} & \VerificationRef{VER-022} & \hyperref[PlannedEvidence:VER-022]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & TBD\\
-\UserStoryRef{US-005} & \RequirementRef{REQ-Q-005} & \UseCaseRef{UC-004} & \VerificationRef{VER-023} & \hyperref[PlannedEvidence:VER-023]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & TBD\\
-\UserStoryRef{US-004} & \RequirementRef{REQ-Q-006} & \UseCaseRef{UC-005} & \VerificationRef{VER-024} & \hyperref[PlannedEvidence:VER-024]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
-\UserStoryRef{US-004} & \RequirementRef{REQ-Q-007} & \UseCaseRef{UC-005} & \VerificationRef{VER-025} & \hyperref[PlannedEvidence:VER-025]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
-\UserStoryRef{US-007} & \RequirementRef{REQ-Q-007} & \UseCaseRef{UC-005} & \VerificationRef{VER-025} & \hyperref[PlannedEvidence:VER-025]{Planned; not collected} & \ValidationRef{VAL-007} & \hyperref[PlannedEvidence:VAL-007]{Planned; not collected} & TBD\\
-\UserStoryRef{US-004} & \RequirementRef{REQ-Q-008} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-026} & \hyperref[PlannedEvidence:VER-026]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
-\UserStoryRef{US-005} & \RequirementRef{REQ-Q-008} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-026} & \hyperref[PlannedEvidence:VER-026]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & TBD\\
-\UserStoryRef{US-008} & \RequirementRef{REQ-C-002} & \UseCaseRef{UC-006} & \VerificationRef{VER-027} & \hyperref[PlannedEvidence:VER-027]{Planned; not collected} & \ValidationRef{VAL-008} & \hyperref[PlannedEvidence:VAL-008]{Planned; not collected} & TBD\\
+\toprule\textbf{Stakeholder Need} & \textbf{Story} & \textbf{Require\-ment} & \textbf{Source Facts} & \textbf{Use Cases} & \textbf{Verifi\-cation} & \textbf{Verifi\-cation Evidence} & \textbf{Vali\-dation} & \textbf{Stake\-holder Evidence} & \textbf{Tests}\\\midrule\endfirsthead
+\multicolumn{10}{l}{\small\itshape Project Traceability Register (continued)}\\
+\toprule\textbf{Stakeholder Need} & \textbf{Story} & \textbf{Require\-ment} & \textbf{Source Facts} & \textbf{Use Cases} & \textbf{Verifi\-cation} & \textbf{Verifi\-cation Evidence} & \textbf{Vali\-dation} & \textbf{Stake\-holder Evidence} & \textbf{Tests}\\\midrule\endhead
+\midrule\multicolumn{10}{r}{\small\itshape Continued on next page}\\\endfoot\bottomrule\endlastfoot
+\hyperref[UserStory:US-004]{Assess reading usability from value, availability, validity and age.} & \UserStoryRef{US-004} & \RequirementRef{REQ-F-004} & -- & \UseCaseRef{UC-005} & \VerificationRef{VER-010} & \hyperref[PlannedEvidence:VER-010]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-005]{Continue acquiring observations while earlier samples are processed and delivered.} & \UserStoryRef{US-005} & \RequirementRef{REQ-F-005} & -- & \UseCaseRef{UC-004} & \VerificationRef{VER-011} & \hyperref[PlannedEvidence:VER-011]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-006]{Deploy and support the host subsystem on macOS, Windows and Linux.} & \UserStoryRef{US-006} & \RequirementRef{REQ-F-006} & -- & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-012} & \hyperref[PlannedEvidence:VER-012]{Planned; not collected} & \ValidationRef{VAL-006} & \hyperref[PlannedEvidence:VAL-006]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-007]{Replace a conforming sensor-side implementation or consumer without connection redesign.} & \UserStoryRef{US-007} & \RequirementRef{REQ-F-007} & -- & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-013} & \hyperref[PlannedEvidence:VER-013]{Planned; not collected} & \ValidationRef{VAL-007} & \hyperref[PlannedEvidence:VAL-007]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-004]{Assess reading usability from value, availability, validity and age.} & \UserStoryRef{US-004} & \RequirementRef{REQ-F-008} & -- & \UseCaseRef{UC-004} & \VerificationRef{VER-014} & \hyperref[PlannedEvidence:VER-014]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-005]{Continue acquiring observations while earlier samples are processed and delivered.} & \UserStoryRef{US-005} & \RequirementRef{REQ-F-008} & -- & \UseCaseRef{UC-004} & \VerificationRef{VER-014} & \hyperref[PlannedEvidence:VER-014]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-005]{Continue acquiring observations while earlier samples are processed and delivered.} & \UserStoryRef{US-005} & \RequirementRef{REQ-F-009} & -- & \UseCaseRef{UC-004} & \VerificationRef{VER-015} & \hyperref[PlannedEvidence:VER-015]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-007]{Replace a conforming sensor-side implementation or consumer without connection redesign.} & \UserStoryRef{US-007} & \RequirementRef{REQ-F-009} & -- & \UseCaseRef{UC-004} & \VerificationRef{VER-015} & \hyperref[PlannedEvidence:VER-015]{Planned; not collected} & \ValidationRef{VAL-007} & \hyperref[PlannedEvidence:VAL-007]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-004]{Assess reading usability from value, availability, validity and age.} & \UserStoryRef{US-004} & \RequirementRef{REQ-F-010} & -- & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-016} & \hyperref[PlannedEvidence:VER-016]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-007]{Replace a conforming sensor-side implementation or consumer without connection redesign.} & \UserStoryRef{US-007} & \RequirementRef{REQ-F-010} & -- & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-016} & \hyperref[PlannedEvidence:VER-016]{Planned; not collected} & \ValidationRef{VAL-007} & \hyperref[PlannedEvidence:VAL-007]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-005]{Continue acquiring observations while earlier samples are processed and delivered.} & \UserStoryRef{US-005} & \RequirementRef{REQ-I-002} & -- & \UseCaseRef{UC-004} & \VerificationRef{VER-017} & \hyperref[PlannedEvidence:VER-017]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-007]{Replace a conforming sensor-side implementation or consumer without connection redesign.} & \UserStoryRef{US-007} & \RequirementRef{REQ-I-002} & -- & \UseCaseRef{UC-004} & \VerificationRef{VER-017} & \hyperref[PlannedEvidence:VER-017]{Planned; not collected} & \ValidationRef{VAL-007} & \hyperref[PlannedEvidence:VAL-007]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-007]{Replace a conforming sensor-side implementation or consumer without connection redesign.} & \UserStoryRef{US-007} & \RequirementRef{REQ-I-003} & -- & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-018} & \hyperref[PlannedEvidence:VER-018]{Planned; not collected} & \ValidationRef{VAL-007} & \hyperref[PlannedEvidence:VAL-007]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-007]{Replace a conforming sensor-side implementation or consumer without connection redesign.} & \UserStoryRef{US-007} & \RequirementRef{REQ-I-004} & -- & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006} & \VerificationRef{VER-019} & \hyperref[PlannedEvidence:VER-019]{Planned; not collected} & \ValidationRef{VAL-007} & \hyperref[PlannedEvidence:VAL-007]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-008]{Prepare the architecture for integration into future mission systems through OMS compatibility.} & \UserStoryRef{US-008} & \RequirementRef{REQ-I-004} & -- & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006} & \VerificationRef{VER-019} & \hyperref[PlannedEvidence:VER-019]{Planned; not collected} & \ValidationRef{VAL-008} & \hyperref[PlannedEvidence:VAL-008]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-004]{Assess reading usability from value, availability, validity and age.} & \UserStoryRef{US-004} & \RequirementRef{REQ-I-004} & -- & \UseCaseRef{UC-004}, \UseCaseRef{UC-005}, \UseCaseRef{UC-006} & \VerificationRef{VER-019} & \hyperref[PlannedEvidence:VER-019]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-004]{Assess reading usability from value, availability, validity and age.} & \UserStoryRef{US-004} & \RequirementRef{REQ-Q-002} & -- & \UseCaseRef{UC-004} & \VerificationRef{VER-020} & \hyperref[PlannedEvidence:VER-020]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-005]{Continue acquiring observations while earlier samples are processed and delivered.} & \UserStoryRef{US-005} & \RequirementRef{REQ-Q-002} & -- & \UseCaseRef{UC-004} & \VerificationRef{VER-020} & \hyperref[PlannedEvidence:VER-020]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-004]{Assess reading usability from value, availability, validity and age.} & \UserStoryRef{US-004} & \RequirementRef{REQ-Q-003} & -- & \UseCaseRef{UC-004} & \VerificationRef{VER-021} & \hyperref[PlannedEvidence:VER-021]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-007]{Replace a conforming sensor-side implementation or consumer without connection redesign.} & \UserStoryRef{US-007} & \RequirementRef{REQ-Q-003} & -- & \UseCaseRef{UC-004} & \VerificationRef{VER-021} & \hyperref[PlannedEvidence:VER-021]{Planned; not collected} & \ValidationRef{VAL-007} & \hyperref[PlannedEvidence:VAL-007]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-005]{Continue acquiring observations while earlier samples are processed and delivered.} & \UserStoryRef{US-005} & \RequirementRef{REQ-Q-004} & -- & \UseCaseRef{UC-004} & \VerificationRef{VER-022} & \hyperref[PlannedEvidence:VER-022]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-005]{Continue acquiring observations while earlier samples are processed and delivered.} & \UserStoryRef{US-005} & \RequirementRef{REQ-Q-005} & -- & \UseCaseRef{UC-004} & \VerificationRef{VER-023} & \hyperref[PlannedEvidence:VER-023]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-004]{Assess reading usability from value, availability, validity and age.} & \UserStoryRef{US-004} & \RequirementRef{REQ-Q-006} & -- & \UseCaseRef{UC-005} & \VerificationRef{VER-024} & \hyperref[PlannedEvidence:VER-024]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-004]{Assess reading usability from value, availability, validity and age.} & \UserStoryRef{US-004} & \RequirementRef{REQ-Q-007} & -- & \UseCaseRef{UC-005} & \VerificationRef{VER-025} & \hyperref[PlannedEvidence:VER-025]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-007]{Replace a conforming sensor-side implementation or consumer without connection redesign.} & \UserStoryRef{US-007} & \RequirementRef{REQ-Q-007} & -- & \UseCaseRef{UC-005} & \VerificationRef{VER-025} & \hyperref[PlannedEvidence:VER-025]{Planned; not collected} & \ValidationRef{VAL-007} & \hyperref[PlannedEvidence:VAL-007]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-004]{Assess reading usability from value, availability, validity and age.} & \UserStoryRef{US-004} & \RequirementRef{REQ-Q-008} & -- & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-026} & \hyperref[PlannedEvidence:VER-026]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-005]{Continue acquiring observations while earlier samples are processed and delivered.} & \UserStoryRef{US-005} & \RequirementRef{REQ-Q-008} & -- & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-026} & \hyperref[PlannedEvidence:VER-026]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-008]{Prepare the architecture for integration into future mission systems through OMS compatibility.} & \UserStoryRef{US-008} & \RequirementRef{REQ-C-002} & -- & \UseCaseRef{UC-006} & \VerificationRef{VER-027} & \hyperref[PlannedEvidence:VER-027]{Planned; not collected} & \ValidationRef{VAL-008} & \hyperref[PlannedEvidence:VAL-008]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-004]{Assess reading usability from value, availability, validity and age.} \textit{Supporting link.} & \UserStoryRef{US-004} & \RequirementRef{REQ-F-011} & \hyperref[Fact:FACT-03]{FACT-03}, \hyperref[Fact:FACT-02]{FACT-02} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-028} & \hyperref[PlannedEvidence:VER-028]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & \TestCaseRef{TC-010}\\
+\hyperref[UserStory:US-005]{Continue acquiring observations while earlier samples are processed and delivered.} & \UserStoryRef{US-005} & \RequirementRef{REQ-F-011} & \hyperref[Fact:FACT-03]{FACT-03}, \hyperref[Fact:FACT-02]{FACT-02} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-028} & \hyperref[PlannedEvidence:VER-028]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & \TestCaseRef{TC-010}\\
+\hyperref[UserStory:US-004]{Assess reading usability from value, availability, validity and age.} \textit{Supporting link.} & \UserStoryRef{US-004} & \RequirementRef{REQ-F-012} & \hyperref[Fact:FACT-04]{FACT-04}, \hyperref[Fact:FACT-03]{FACT-03} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-029} & \hyperref[PlannedEvidence:VER-029]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-005]{Continue acquiring observations while earlier samples are processed and delivered.} & \UserStoryRef{US-005} & \RequirementRef{REQ-F-012} & \hyperref[Fact:FACT-04]{FACT-04}, \hyperref[Fact:FACT-03]{FACT-03} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-029} & \hyperref[PlannedEvidence:VER-029]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & TBD\\
 \end{tabularx}
 \normalsize\end{landscape}
 \section{OMS Decision Trace}
@@ -107,3 +140,36 @@ and \RequirementRef{REQ-I-004}. The existing project trace rows retain
 \VerificationRef{VER-019}, \VerificationRef{VER-027} and \ValidationRef{VAL-008}
 and their planned evidence links. Decision status remains Proposed; no product
 evidence or approval is introduced by this trace.
+
+\section{Recording Design Trace and Coverage Gaps}
+\label{Section:RecordingDesignTrace}
+The \hyperref[Section:RecordingApplicationAssumption]{capstone project application
+assumption} governs this initial design: application-derived constraints are
+not yet established; the affected policies and limits remain TBD.
+
+This supplements the canonical project matrix without deleting or renumbering
+its 32 rows. The new source need is \UserStoryRef{US-009}, with supporting
+\UserStoryRef{US-004}, \UserStoryRef{US-005} and \UserStoryRef{US-006}.
+The actor scenario is \UseCaseRef{UC-007}. Each requirement retains its
+existing definition and planned verification; the new diagrams are design
+inspection artifacts, not passing execution evidence. Existing
+\hyperref[Table:ProjectValidationRegister]{validation plans} remain Pending;
+recording-specific validation allocation for \UserStoryRef{US-009} is TBD.
+\begin{tabularx}{\linewidth}{L{3.3cm}YL{3.0cm}}
+\caption{Recording Cross-View Design Trace\label{Table:RecordingDesignTrace}}\\
+\toprule\textbf{Driver} & \textbf{Design contribution / coverage limit} & \textbf{Check / evidence}\\\midrule\endfirsthead
+\toprule\textbf{Driver} & \textbf{Design contribution / coverage limit (continued)} & \textbf{Check / evidence}\\\midrule\endhead
+\bottomrule\endlastfoot
+\RequirementRef{REQ-F-005}; \UserStoryRef{US-005} & \hyperref[Class:AcquisitionWorker]{Producer}, \hyperref[Class:SampleBuffer]{buffer} and \hyperref[Class:RecordingWorker]{consumer}; \hyperref[Figure:RecordingTransferSequence]{par sequence} permits independent progress. \hyperref[Figure:RecordingSessionStates]{Lifecycle} coordinates stop. Scheduling/workload bounds TBD. & \VerificationRef{VER-011}: Pending; \hyperref[PlannedEvidence:VER-011]{Not collected}.\\
+\RequirementRef{REQ-F-006}; \UserStoryRef{US-006} & Borrowed \hyperref[Class:IFtdiSource]{source} and \hyperref[Class:IRecordingSink]{sink} contracts isolate platform mechanisms. No cross-platform behavior is demonstrated by a UML view. & \VerificationRef{VER-012}: Pending; \hyperref[PlannedEvidence:VER-012]{Not collected}.\\
+\RequirementRef{REQ-F-009}; \UserStoryRef{US-005} & \hyperref[Class:SampleBuffer]{Buffer} exposes full outcome; \hyperref[Table:UC007]{UC-007} names overload alternative. Policy/capacity TBD; no silently selected discard rule. & \VerificationRef{VER-015}: Pending; \hyperref[PlannedEvidence:VER-015]{Not collected}.\\
+\RequirementRef{REQ-I-002}; \UserStoryRef{US-007} & \hyperref[Class:SampleRecord]{Record} uses canonical local fields; \hyperref[Figure:RecordingTransferSequence]{sequence} transfers ownership. File encoding is separate and TBD. & \VerificationRef{VER-017}: Pending; \hyperref[PlannedEvidence:VER-017]{Not collected}.\\
+\RequirementRef{REQ-F-011}; \UserStoryRef{US-005} & Conditional D2XX source result to \hyperref[Class:SampleQualifier]{qualifier} uses returned prefix only. \hyperref[Figure:RecordingTransferSequence]{Read success} does not imply a full record. & \VerificationRef{VER-028}; \TestCaseRef{TC-010}: Pending / Not executed; \hyperref[PlannedEvidence:VER-028]{Not collected}.\\
+\RequirementRef{REQ-F-012}; \UserStoryRef{US-005} & Conditional source open/configuration precedes worker begin in \hyperref[Figure:RecordingStartupSequence]{startup}. Approved timeout values remain TBD. & \VerificationRef{VER-029}: Pending; \hyperref[PlannedEvidence:VER-029]{Not collected}.\\
+\UserStoryRef{US-009}; MSE 4.25 & \hyperref[RecordingGap:File]{File}, \hyperref[RecordingGap:Control]{control} and \hyperref[RecordingGap:Fault]{fault/shutdown} candidates have no formal requirement allocation yet. \hyperref[Figure:RecordingShutdownSequence]{Shutdown sequence} and \hyperref[Figure:RecordingSessionStates]{state machine} record proposed choices. & Requirement, check and validation IDs TBD. Evidence Not collected.\\
+\end{tabularx}
+\paragraph{Self-review criteria.} All sequence participants have registered
+responsibilities; source/sink methods match interfaces; lifecycle guards permit
+normal and fault shutdown paths; queue ownership agrees with producer/consumer
+handoff; stop and cleanup are distinct. Team review and independent review
+remain Pending. No document check substitutes for product verification.

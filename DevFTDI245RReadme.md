@@ -1,13 +1,13 @@
 # SP800Project architecture review draft
 
-Owner: A. Crone. Filename prefix: DevFTDI245R. Draft version: 0.3.
+Owner: Group 6. Filename prefix: DevFTDI245R. Draft version: 0.3.
 Template package: dsnArchitectureDesignTemplate-2.33, architecture version 2.33.
 Reusable template is retained separately from ArchitectureProject-2.33.
 
 Main source: DevFTDI245RManual.tex. Output: DevFTDI245RManual.pdf.
 Scope: host application qualifies and publishes sensor data; hardware, driver,
 and consumer are external. Embedded Systems profile: Applicable, confirmed by
-A. Crone on November 14, 2026. Owner review of the resulting draft is pending.
+Group 6 on November 14, 2026. Owner review of the resulting draft is pending.
 
 ## Build
 
