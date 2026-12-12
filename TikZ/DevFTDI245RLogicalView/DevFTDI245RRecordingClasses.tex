@@ -5,7 +5,7 @@
 \node[c] (SampleBuffer) at (8,-4) {\hyperref[Class:SampleBuffer]{SampleBuffer}\\\rule{4.7cm}{0.3pt}\\{\footnotesize enqueue(); dequeue();\\closeProducer(); drained()}};
 \node[c] (RecordingWorker) at (16,-4) {\hyperref[Class:RecordingWorker]{RecordingWorker}\\\rule{4.7cm}{0.3pt}\\{\footnotesize begin(); finalize();\\reportOutcome()}};
 \node[c] (IFtdiSource) at (0,-8) {\textit{\guillemotleft interface\guillemotright}\\\hyperref[Class:IFtdiSource]{IFtdiSource}\\\rule{4.7cm}{0.3pt}\\{\footnotesize open(); read(storage);\\requestStop(); close()}};
-\node[c] (SampleQualifier) at (8,-8) {\hyperref[Class:SampleQualifier]{SampleQualifier}\\\rule{4.7cm}{0.3pt}\\{\footnotesize qualify(prefix)}};
+\node[c] (SampleQualifier) at (8,-8) {\hyperref[Class:SampleQualifier]{SampleQualifier}\\\rule{4.7cm}{0.3pt}\\{\footnotesize qualify(prefix)\\Application assembly creates/owns\\one qualifier per session.}};
 \node[c] (IRecordingSink) at (16,-8) {\textit{\guillemotleft interface\guillemotright}\\\hyperref[Class:IRecordingSink]{IRecordingSink}\\\rule{4.7cm}{0.3pt}\\{\footnotesize open(); writeRecord();\\finalize(); close()}};
 \node[c] (SampleRecord) at (8,-12) {\hyperref[Class:SampleRecord]{SampleRecord}\\\rule{4.7cm}{0.3pt}\\{\footnotesize code; validity;\\timestamp; sequence}};
 
@@ -13,6 +13,11 @@
 \draw[{Diamond[fill=black]}-] (AcquisitionSession.south) -- node[lab,pos=.08,left]{1} node[lab,pos=.92,left]{1} node[lab,right]{owns} (SampleBuffer.north);
 \draw[{Diamond[fill=black]}-] (AcquisitionSession.west) node[lab,above left]{1} -- ++(-0.5,0) |- (AcquisitionWorker.north) node[lab,above left]{1};
 \draw[{Diamond[fill=black]}-] (AcquisitionSession.north) node[lab,above left]{1} -- ++(0,1) -| (19.2,-2) -| (RecordingWorker.north) node[lab,above left]{1};
+% Direct session dependencies shown by the startup and shutdown sequences.
+\draw[dashed,-{Stealth}] (AcquisitionSession.south west) -- (4,-1.05) -- (4,-2.4) -- (-4,-2.4) -- (-4,-8) -- (IFtdiSource.west);
+\node[lab,above] at (0,-2.4) {uses source: open()/close()};
+\draw[dashed,-{Stealth}] (AcquisitionSession.south east) -- (11.7,-1.05) -- (11.7,-2.2) -- (20.6,-2.2) -- (20.6,-8) -- (IRecordingSink.east);
+\node[lab,below] at (17,-2.2) {uses sink: open()/close()};
 \draw[->] (AcquisitionWorker.east) -- node[lab,pos=.08,below]{1} node[lab,pos=.92,below]{1} node[lab,above]{enqueues} (SampleBuffer.west);
 \draw[->] (RecordingWorker.west) -- node[lab,pos=.08,below]{1} node[lab,pos=.92,below]{1} node[lab,above]{dequeues} (SampleBuffer.east);
 \draw[->] (AcquisitionWorker.south) -- node[lab,pos=.08,right]{1} node[lab,pos=.92,right]{1} node[lab,left]{borrows} (IFtdiSource.north);
@@ -20,6 +25,6 @@
 \draw[->] (RecordingWorker.south) -- node[lab,pos=.08,left]{1} node[lab,pos=.92,left]{1} node[lab,right]{borrows} (IRecordingSink.north);
 \draw[->,dashed] (SampleQualifier.south) -- node[lab,left]{creates} (SampleRecord.north);
 \draw[->] (SampleBuffer.south east) node[lab,below left]{1} -- ++(1,0) |- (SampleRecord.east) node[lab,above right]{0..*} node[lab,pos=.45,right]{queued};
-\node[font=\scriptsize,align=left,text width=5.1cm] at (0,-12) {Filled diamond: session ownership.\\Arrow: navigability, not data flow.\\Borrowed interface implementations are supplied by application assembly.};
+\node[font=\scriptsize,align=left,text width=5.1cm] at (0,-11.8) {Filled diamond: session ownership.\\Solid arrow: navigability, not data flow.\\Dashed arrow: use/create dependency, not ownership.\\\textbf{Qualifier lifetime:} application assembly creates and owns one per session. The session and acquisition worker borrow it. Assembly releases it only after workers settle and all borrowers release access; see \hyperref[Class:SampleQualifier]{the responsibility register}. Source/sink implementations are also supplied by assembly.};
 \node[font=\scriptsize,align=left,text width=5.1cm] at (16,-12) {0..* is structural multiplicity; queue capacity remains TBD.\\Record ownership transfers on enqueue/dequeue; storage is not shared for mutation.};
 \end{tikzpicture}

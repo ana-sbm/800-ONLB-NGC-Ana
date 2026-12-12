@@ -36,7 +36,9 @@ assumption} governs this initial design: application-derived constraints are
 not yet established; the affected policies and limits remain TBD.
 
 The proposed model for \UseCaseRef{UC-007} is shown in
-Figure~\ref{Figure:RecordingClasses}. Logical workers permit independent
+Figure~\ref{Figure:RecordingClasses}. The figure includes the session's direct
+source/sink setup and cleanup dependencies and the assembly-owned qualifier's
+creation, borrowing and release lifetime. Logical workers permit independent
 progress; they do not prescribe OS threads, mutexes or a queue library.
 Each displayed type links to its canonical entry in
 Table~\ref{Table:RecordingResponsibilities}. All design choices remain
@@ -45,7 +47,7 @@ Proposed, owner Group 6; unresolved values and decision dates TBD.
 \begin{landscape}
 \begin{figure}[p]
 \centering
-\input{TikZ/DevFTDI245RLogicalView/DevFTDI245RRecordingClasses.tex}
+\resizebox{\linewidth}{!}{\input{TikZ/DevFTDI245RLogicalView/DevFTDI245RRecordingClasses.tex}}
 \caption{UML class diagram: recording-session responsibilities, navigability, multiplicity and ownership.}
 \label{Figure:RecordingClasses}
 \end{figure}
@@ -162,11 +164,13 @@ and forced abort remain TBD, owner Group 6, date TBD; no runtime deadlock-free
 or bounded-shutdown claim is made.
 
 \section{Session Setup Dependencies}
-Figure~\ref{Figure:RecordingSetupDependencies} completes the session's
-setup/cleanup dependencies. The same nine canonical types are retained.
+Figure~\ref{Figure:RecordingSetupDependencies} provides a focused detail of
+the session's setup/cleanup dependencies already shown in
+Figure~\ref{Figure:RecordingClasses}. The same nine canonical types are retained.
 \begin{figure}[htbp]
 \centering
 \input{TikZ/DevFTDI245RLogicalView/DevFTDI245RRecordingSetupDependencies.tex}
 \caption{UML class dependency detail: session setup, cleanup and borrowed qualifier lifetime.}
 \label{Figure:RecordingSetupDependencies}
 \end{figure}
+
