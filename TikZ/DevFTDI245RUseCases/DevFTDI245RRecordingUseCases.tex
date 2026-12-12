@@ -1,0 +1,20 @@
+
+\begin{tikzpicture}[font=\small,goal/.style={draw,ellipse,align=center,text width=4.4cm,minimum height=1.4cm},actor/.style={draw,rounded corners,align=center,text width=3.3cm,minimum height=1cm}]
+\node[goal] (record) at (5,0) {\UseCaseRef{UC-007}\\Record a sensor-\\acquisition session};
+\node[goal] (status) at (5,-3) {\UseCaseRef{UC-005}\\Monitor sensor status};
+\node[draw,fit=(record)(status),inner sep=7mm,label=below:{\ProjectName\ host application}] (boundary) {};
+% Actor-symbol geometry; associations below retain orthogonal routing.
+\draw (-2,.82) circle (.28);
+\draw (-2,.54) -- (-2,-.55);
+\draw (-2.65,0) -- (-1.35,0);
+\draw (-2,-.55) -- (-2.6,-1.2);
+\draw (-2,-.55) -- (-1.4,-1.2);
+\coordinate (op) at (-1.35,0);
+\node[align=center] at (-2,-1.65) {\hyperref[Stakeholder:Operator]{Operator}};
+\node[actor] (src) at (12.5,0) {\textit{\guillemotleft actor\guillemotright}\\Acquisition source\\via external FTDI stack};
+\node[actor] (fs) at (12.5,-3) {\textit{\guillemotleft actor\guillemotright}\\Host file-system\\service};
+\draw (op.east) -- (record.west);
+\draw (-2.65,0) -- (-3.2,0) |- (status.west);
+\draw (src.west) -- (record.east);
+\draw (fs.west) -- (9.2,-3) -- (9.2,-1.6) -- (5,-1.6) -- (record.south);
+\end{tikzpicture}

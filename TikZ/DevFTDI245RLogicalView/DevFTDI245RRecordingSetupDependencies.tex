@@ -1,0 +1,12 @@
+
+\begin{tikzpicture}[font=\small,c/.style={draw,align=center,text width=4cm,minimum height=1cm},lab/.style={fill=white,font=\scriptsize,inner sep=1pt}]
+\node[c] (session) at (0,0) {\hyperref[Class:AcquisitionSession]{AcquisitionSession}};
+\node[c] (src) at (-5,-3) {\textit{\guillemotleft interface\guillemotright}\\\hyperref[Class:IFtdiSource]{IFtdiSource}};
+\node[c] (q) at (0,-5) {\hyperref[Class:SampleQualifier]{SampleQualifier}};
+\node[c] (sink) at (5,-3) {\textit{\guillemotleft interface\guillemotright}\\\hyperref[Class:IRecordingSink]{IRecordingSink}};
+\draw[dashed,-{Stealth}] (session.west) -| (src.north) node[lab,pos=.6,above]{open/close};
+\draw[dashed,-{Stealth}] (session.east) -| (sink.north) node[lab,pos=.6,above]{open/close};
+\draw[dashed,-{Stealth}] (session.south) -- (q.north);
+\node[lab,align=center] at (0,-2) {borrow; supply\\to worker};
+\node[align=left,text width=12cm,font=\small] at (0,-7) {Application assembly owns source/sink implementations and a per-session qualifier. It releases borrowed implementations only after their users settle and release access. Arrows show use dependencies, not ownership.};
+\end{tikzpicture}

@@ -1,0 +1,32 @@
+\begin{tikzpicture}[font=\scriptsize,h/.style={draw,align=center,text width=2.65cm,minimum height=.9cm},msg/.style={-{Stealth},thick},ret/.style={-{Stealth},dashed},ev/.style={-{Straight Barb},thick},txt/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\node[h] (h0) at (0.0,0) {Operator};
+\draw[dashed] (0.0,-.45) -- (0.0,-13.2);
+\node[h] (h1) at (3.55,0) {\hyperref[Class:AcquisitionSession]{AcquisitionSession}};
+\draw[dashed] (3.55,-.45) -- (3.55,-13.2);
+\node[h] (h2) at (7.1,0) {\hyperref[Class:AcquisitionWorker]{AcquisitionWorker}};
+\draw[dashed] (7.1,-.45) -- (7.1,-13.2);
+\node[h] (h3) at (10.649999999999999,0) {\hyperref[Class:IFtdiSource]{IFtdiSource}};
+\draw[dashed] (10.649999999999999,-.45) -- (10.649999999999999,-13.2);
+\node[h] (h4) at (14.2,0) {\hyperref[Class:SampleBuffer]{SampleBuffer}};
+\draw[dashed] (14.2,-.45) -- (14.2,-13.2);
+\node[h] (h5) at (17.75,0) {\hyperref[Class:RecordingWorker]{RecordingWorker}};
+\draw[dashed] (17.75,-.45) -- (17.75,-13.2);
+\node[h] (h6) at (21.299999999999997,0) {\hyperref[Class:IRecordingSink]{IRecordingSink}};
+\draw[dashed] (21.299999999999997,-.45) -- (21.299999999999997,-13.2);
+\node[draw,align=left,text width=22cm,fill=white] at (10.65,-1.1) {\textbf{Trigger}: operator Stop selects normal cause; ReadError/SinkError selects fault. Worker notifications are asynchronous; no worker waits for coordinator cleanup. requestStop posts a request, not a cancellation-complete acknowledgement.};
+\draw[ev] (3.55,-2) -- node[txt,above]{requestStop() [nonblocking]} (7.1,-2);
+\draw[ev] (7.1,-2.7) -- node[txt,above]{requestStop() [post request only]} (10.649999999999999,-2.7);
+\draw[msg] (7.1,-3.4) -- node[txt,above]{closeProducer() [read/qualify settled]} (14.2,-3.4);
+\draw[ev] (7.1,-4.1) -- node[txt,above]{ProducerDone [no later enqueue]} (3.55,-4.1);
+\draw[msg] (17.75,-4.8) -- node[txt,above]{dequeue until closed and empty} (14.2,-4.8);
+\draw[ret] (14.2,-5.5) -- node[txt,above]{drained [producer closed and empty]} (17.75,-5.5);
+\draw[msg] (17.75,-6.2) -- node[txt,above]{finalize() [writes successful]} (21.299999999999997,-6.2);
+\draw[ret] (21.299999999999997,-6.9) -- node[txt,above]{finalization outcome} (17.75,-6.9);
+\draw[ev] (17.75,-7.6) -- node[txt,above]{RecordingDone(outcome) [writer settled]} (3.55,-7.6);
+\draw[msg] (3.55,-8.3) -- node[txt,above]{close() [producer settled]} (10.649999999999999,-8.3);
+\draw[ret] (10.649999999999999,-9) -- node[txt,above]{release outcome} (3.55,-9);
+\draw[msg] (3.55,-9.7) -- node[txt,above]{close() [writer settled]} (21.299999999999997,-9.7);
+\draw[ret] (21.299999999999997,-10.4) -- node[txt,above]{release outcome} (3.55,-10.4);
+\draw[ev] (3.55,-11.1) -- node[txt,above]{shutdownComplete(outcome) [cleanupComplete]} (0.0,-11.1);
+\node[draw,align=left,text width=22cm,fill=white] at (10.65,-12.4) {\textbf{Storage failure}: account for accepted records not confirmed written; no successful-drain claim. cleanupComplete requires settled workers, known pending/finalization disposition and released resources. Missing acknowledgement or blocked read keeps Stopping visible; cancellation/deadline/abort remain TBD.};
+\end{tikzpicture}

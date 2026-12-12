@@ -1,0 +1,24 @@
+
+\begin{tikzpicture}[font=\small,st/.style={draw,rounded corners,align=center,text width=3.8cm,minimum height=1.5cm},lab/.style={fill=white,inner sep=2pt,font=\scriptsize,align=center},tr/.style={-{Stealth},thick}]
+\node[circle,fill,minimum size=2mm,inner sep=0] (initial) at (-3,1.6) {};
+\node[st] (idle) at (0,0) {Idle\\No active session};
+\node[st] (start) at (6,0) {Starting\\Open resources};
+\node[st] (run) at (12,0) {Running\\Workers progress};
+\node[st,text width=5.2cm,minimum height=3.2cm] (stop) at (12,-6) {Stopping\\\rule{4.8cm}{.3pt}\\{\scriptsize entry: post Stop request\\ReadError, SinkError / latch fault\\ProducerDone, RecordingDone /\\update settlement facts\\stopRequested / no restart}};
+\node[st] (fault) at (0,-6) {Faulted\\Cleanup complete;\\fault outcome retained};
+\draw[tr] (initial) -| (idle.north);
+\draw[tr] (idle) -- node[lab,above]{start / initialize} (start);
+\draw[tr] (start) -- node[lab,above]{ready [both open]\\/ begin workers} (run);
+\draw[tr] (start.north) -- (6,2) -- (18,2) |- (stop.south east);
+\node[lab,text width=5cm] at (12,2) {openFailed / beginStop(fault)};
+\draw[tr] (start.south) -- (6,-3) -| (stop.north west);
+\node[lab,text width=4.2cm] at (6,-2.2) {stopRequested / beginStop(cancelled)};
+\draw[tr] (run.south) -- node[lab,left,text width=3.8cm]{stopRequested\\/ beginStop(normal)} (stop.north);
+\draw[tr] (run.east) -- (16,0) |- (stop.east);
+\node[lab,text width=2.9cm] at (16,-3) {ReadError, SinkError\\/ beginStop(fault)};
+\draw[tr] (stop.west) -- node[lab,above,text width=6.1cm]{cleanupComplete [fault retained or failed output]\\/ publish incomplete/fault outcome} (fault.east);
+\draw[tr] (stop.south) -- (12,-9.4) -- (-3,-9.4) -- (-3,0) -- (idle.west);
+\node[lab,text width=8cm] at (5,-9.4) {cleanupComplete [successful normal recording or clean cancellation] / publish outcome};
+\draw[tr] (fault.north) -- node[lab,right,text width=3cm]{acknowledgeFault\\{}[resources released]\\/ reset disposition} (idle.south);
+\node[draw,align=left,text width=17cm,font=\scriptsize] at (7,-11) {Internal Stopping events do not leave/re-enter Stopping. Fault is latched; success cannot downgrade it. cleanupComplete is established by the coordinator only after settled work, known pending/finalization disposition and resource release. No read-cancellation or timing guarantee is claimed.};
+\end{tikzpicture}
