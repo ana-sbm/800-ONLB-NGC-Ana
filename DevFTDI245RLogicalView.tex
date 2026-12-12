@@ -63,24 +63,24 @@ not allocate timestamp error, buffering limits or a selected SDK.
 \toprule\textbf{Class / Field} & \textbf{Definition (continued)}\\\midrule\endhead
 \bottomrule\endlastfoot
 \phantomsection\label{Class:AcquisitionSession}\textbf{\small AcquisitionSession} & \textbf{Purpose:} Own lifecycle decisions and completion disposition.\\*
-Responsibilities & start(), requestStop(), onReadError(), onSinkError(), completeShutdown(), acknowledgeFault(); initialize resources, coordinate workers and expose status.\\*
+Responsibilities & start(), requestStop(), handle(event), completeShutdown(), acknowledgeFault(); initialize resources, coordinate workers and expose status.\\*
 Collaborators & \hyperref[Class:AcquisitionWorker]{AcquisitionWorker} and \hyperref[Class:RecordingWorker]{RecordingWorker} for execution; \hyperref[Class:SampleBuffer]{SampleBuffer} for transfer; \hyperref[Class:SessionStatus]{SessionStatus} for observations; source/sink for setup and cleanup.\\*
 Ownership / lifetime & Owns workers, buffer and \hyperref[Class:SessionStatus]{SessionStatus} for one session. Borrows source, qualifier and sink implementations supplied by application assembly; release access only after workers finish.\\
 \midrule
 \phantomsection\label{Class:AcquisitionWorker}\textbf{\small AcquisitionWorker} & \textbf{Purpose:} Produce qualified records from source observations.\\*
-Responsibilities & begin(), requestStop(); read, qualify and enqueue; report read errors and exactly one producerDone acknowledgement.\\*
+Responsibilities & begin(), requestStop(); own raw read storage, read/qualify/enqueue; emit ReadError and exactly one ProducerDone when settled. Stop requests are nonblocking.\\*
 Collaborators & \hyperref[Class:IFtdiSource]{IFtdiSource}, \hyperref[Class:SampleQualifier]{SampleQualifier}, \hyperref[Class:SampleBuffer]{SampleBuffer} and \hyperref[Class:AcquisitionSession]{AcquisitionSession}.\\*
 Ownership / lifetime & Owned by \hyperref[Class:AcquisitionSession]{AcquisitionSession}; borrows collaborators. Owns a newly formed record until successful enqueue; on stop, settle the in-flight operation before producerDone.\\
 \midrule
 \phantomsection\label{Class:IFtdiSource}\textbf{\small IFtdiSource} & \textbf{Purpose:} Abstract FTDI acquisition access without selecting an SDK mode.\\*
-Responsibilities & open(), read(), requestStop(), close(); expose explicit success/returned-count/error and producer-stop outcomes.\\*
+Responsibilities & open(), read(storage), requestStop(), close(); borrow worker storage for the active read only and expose status/returned-prefix results. requestStop() posts a request; settlement/cancellation is not implied.\\*
 Collaborators & \hyperref[Class:AcquisitionSession]{AcquisitionSession} for setup/cleanup and \hyperref[Class:AcquisitionWorker]{AcquisitionWorker} for reads.\\*
 Ownership / lifetime & Implementation owned by application assembly and borrowed by the session/worker. Must not be closed or released while read is active. Cancellation semantics and bounds TBD.\\
 \midrule
 \phantomsection\label{Class:SampleQualifier}\textbf{\small SampleQualifier} & \textbf{Purpose:} Interpret received data against the agreed sample rules.\\*
-Responsibilities & qualify(); assemble observations from the returned prefix only, evaluate validity and create records under the canonical contract.\\*
+Responsibilities & qualify(prefix); borrow input for the call only, copy incomplete fragments into owned assembly storage, evaluate validity and create independent records. Retain no raw input reference after return.\\*
 Collaborators & \hyperref[Class:AcquisitionWorker]{AcquisitionWorker} and \hyperref[Class:SampleRecord]{SampleRecord}.\\*
-Ownership / lifetime & Borrowed by \hyperref[Class:AcquisitionWorker]{AcquisitionWorker}; record assembly/state lifecycle TBD. Does not select ADC capture or timestamp semantics.\\
+Ownership / lifetime & Application assembly creates and owns one qualifier per session; the session and \hyperref[Class:AcquisitionWorker]{AcquisitionWorker} borrow it. Assembly releases it only after workers settle and all borrowers release access. Fragment limits/framing/disposition remain TBD.\\
 \midrule
 \phantomsection\label{Class:SampleRecord}\textbf{\small SampleRecord} & \textbf{Purpose:} Carry one local sensor record without redefining its schema.\\*
 Responsibilities & Hold code, validity, timestamp and sequence fields from \RequirementRef{REQ-I-002}; preserve ordering identity.\\*
@@ -93,7 +93,7 @@ Collaborators & \hyperref[Class:AcquisitionWorker]{AcquisitionWorker} produces; 
 Ownership / lifetime & Owned by \hyperref[Class:AcquisitionSession]{AcquisitionSession}; owns queued records only while enqueued. Capacity, overload rule and synchronization implementation TBD; reset allowed only with no active worker.\\
 \midrule
 \phantomsection\label{Class:RecordingWorker}\textbf{\small RecordingWorker} & \textbf{Purpose:} Write accepted records and report recording completion.\\*
-Responsibilities & begin(), finalize(), reportOutcome(); dequeue in order, write through sink, report drain/finalization or storage failure.\\*
+Responsibilities & begin(), finalize(), reportOutcome(); dequeue/write in order; emit SinkError and RecordingDone(outcome) notifications, without waiting for coordinator cleanup.\\*
 Collaborators & \hyperref[Class:SampleBuffer]{SampleBuffer}, \hyperref[Class:IRecordingSink]{IRecordingSink} and \hyperref[Class:AcquisitionSession]{AcquisitionSession}.\\*
 Ownership / lifetime & Owned by \hyperref[Class:AcquisitionSession]{AcquisitionSession}; borrows sink/buffer, owns dequeued records until successful write or explicit unwritten-record accounting. Cannot claim drain after a sink failure.\\
 \midrule
@@ -115,3 +115,58 @@ empty queue proves drained. Neither buffer emptiness nor a stop request proves
 file finalization or resource cleanup. See
 \hyperref[Section:RecordingBehavior]{the runtime model} and
 \hyperref[Table:RecordingDesignTrace]{the design trace}.
+
+\section{Recording Byte Storage and Notification Contract}
+\label{Section:RecordingEventContract}
+These are proposed design contracts, not application-derived allocations.
+\hyperref[Class:AcquisitionWorker]{AcquisitionWorker} owns raw read storage;
+\hyperref[Class:IFtdiSource]{IFtdiSource} borrows it only during read().
+After read completion, \hyperref[Class:SampleQualifier]{SampleQualifier}
+borrows only the successful returned prefix during qualify(). It copies any
+fragment needed for later assembly into its own storage. Returned
+\hyperref[Class:SampleRecord]{records} contain independent fields and no
+pointer into reusable read storage. The worker may reuse raw storage only
+after read and qualify access have both ended. Capacity, framing and partial
+fragment disposition at Stop remain TBD; such fragments are not accepted
+recording records until the defined admission boundary is crossed.
+
+Commands include begin(), requestStop(), open() and close(). Worker begin and
+Stop delivery are nonblocking requests. Notifications are asynchronous events:
+ProducerDone, RecordingDone(outcome), ReadError(details), SinkError(details).
+The coordinator serializes handle(event); workers do not wait for coordinator
+cleanup while reporting an event. It does not hold shared locks or block its
+event handler while waiting for workers, reads or release acknowledgements.
+Synchronous read/qualify/write calls within a worker do not block the coordinator.
+The Stop-control request must be accepted independently of completion of an
+active read; a concrete SDK cancellation/control path is still TBD. A producer
+that detects a read error stops scheduling new reads immediately and emits
+ReadError without waiting for coordinator handling.
+
+ProducerDone means no read/qualification access remains and the producer side
+has closed: no later enqueue is permitted. RecordingDone means consumer/sink
+work has settled with pending-record and finalization dispositions recorded;
+it does not itself prove file-handle release. Source/file release outcomes are
+tracked separately. Workers not begun during failed/cancelled startup count
+as settled; partially opened endpoints still require cleanup.
+
+The coordinator establishes cleanupComplete only after producer and consumer
+settled, pending-record/finalization dispositions known and source/file
+resources released. It then emits shutdownComplete(outcome). Missing facts
+keep Stopping visible. Fault causes latch and cannot be erased by later success
+events. See \RequirementRef{REQ-F-018} and \TestCaseRef{TC-016}.
+
+\textbf{Open execution-readiness issue:} platform/SDK read completion or
+cancellation must be selected and demonstrated. requestStop() is not evidence
+that a blocked SDK call can be interrupted. Cancellation mechanics, deadlines
+and forced abort remain TBD, owner Group 6, date TBD; no runtime deadlock-free
+or bounded-shutdown claim is made.
+
+\section{Session Setup Dependencies}
+Figure~\ref{Figure:RecordingSetupDependencies} completes the session's
+setup/cleanup dependencies. The same nine canonical types are retained.
+\begin{figure}[htbp]
+\centering
+\input{TikZ/DevFTDI245RLogicalView/DevFTDI245RRecordingSetupDependencies.tex}
+\caption{UML class dependency detail: session setup, cleanup and borrowed qualifier lifetime.}
+\label{Figure:RecordingSetupDependencies}
+\end{figure}

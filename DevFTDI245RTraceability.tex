@@ -12,7 +12,7 @@ Maintain the canonical links from stakeholder need to release evidence.
 \label{Section:SP800StatusTraceability}
 The inherited register retains template examples. Project candidate mappings
 are in \hyperref[Table:ProjectTraceabilityRegister]{the project traceability register};
-planned evidence is not collected; \TestCaseRef{TC-010} is defined for \RequirementRef{REQ-F-011}, while other project test procedures remain TBD. The inherited examples,
+planned evidence is not collected; \TestCaseRef{TC-010} is defined for \RequirementRef{REQ-F-011}, and recording procedures \TestCaseRef{TC-011}--\TestCaseRef{TC-017} are planned; remaining procedures are TBD. The inherited examples,
 identifiers, values, mappings, and statuses below are template reference
 material only. They are not approved SP800Project obligations, implemented features,
 executed tests, verification evidence, validation, or release authorization.
@@ -71,6 +71,8 @@ satisfies a broad need. The operator links for
 \RequirementRef{REQ-F-011} and \RequirementRef{REQ-F-012} are supporting links.
 
 The Source Facts column makes the focused Week 3 derivation explicit.
+The added recording rows link their assignment source in this column instead
+of assigning new FACT IDs.
 \RequirementRef{REQ-F-011} links \hyperref[Fact:FACT-03]{FACT-03}, with
 \hyperref[Fact:FACT-02]{FACT-02} defining D2XX availability;
 \RequirementRef{REQ-F-012} links \hyperref[Fact:FACT-04]{FACT-04}, with
@@ -131,6 +133,13 @@ with collection status Not collected. Owner: Group 6; open decision dates TBD.
 \hyperref[UserStory:US-005]{Continue acquiring observations while earlier samples are processed and delivered.} & \UserStoryRef{US-005} & \RequirementRef{REQ-F-011} & \hyperref[Fact:FACT-03]{FACT-03}, \hyperref[Fact:FACT-02]{FACT-02} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-028} & \hyperref[PlannedEvidence:VER-028]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & \TestCaseRef{TC-010}\\
 \hyperref[UserStory:US-004]{Assess reading usability from value, availability, validity and age.} \textit{Supporting link.} & \UserStoryRef{US-004} & \RequirementRef{REQ-F-012} & \hyperref[Fact:FACT-04]{FACT-04}, \hyperref[Fact:FACT-03]{FACT-03} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-029} & \hyperref[PlannedEvidence:VER-029]{Planned; not collected} & \ValidationRef{VAL-004} & \hyperref[PlannedEvidence:VAL-004]{Planned; not collected} & TBD\\
 \hyperref[UserStory:US-005]{Continue acquiring observations while earlier samples are processed and delivered.} & \UserStoryRef{US-005} & \RequirementRef{REQ-F-012} & \hyperref[Fact:FACT-04]{FACT-04}, \hyperref[Fact:FACT-03]{FACT-03} & \UseCaseRef{UC-004}, \UseCaseRef{UC-005} & \VerificationRef{VER-029} & \hyperref[PlannedEvidence:VER-029]{Planned; not collected} & \ValidationRef{VAL-005} & \hyperref[PlannedEvidence:VAL-005]{Planned; not collected} & TBD\\
+\hyperref[UserStory:US-009]{Start/stop recording and interpret the session outcome.} & \UserStoryRef{US-009} & \RequirementRef{REQ-F-013} & \hyperref[Section:RecordingCandidates]{MSE 4.25} & \UseCaseRef{UC-007} & \VerificationRef{VER-030} & \hyperref[PlannedEvidence:VER-030]{Planned; not collected} & \ValidationRef{VAL-009} & \hyperref[PlannedEvidence:VAL-009]{Planned; not collected} & \TestCaseRef{TC-011}\\
+\hyperref[UserStory:US-009]{Start/stop recording and interpret the session outcome.} & \UserStoryRef{US-009} & \RequirementRef{REQ-F-014} & \hyperref[Section:RecordingCandidates]{MSE 4.25} & \UseCaseRef{UC-007} & \VerificationRef{VER-031} & \hyperref[PlannedEvidence:VER-031]{Planned; not collected} & \ValidationRef{VAL-009} & \hyperref[PlannedEvidence:VAL-009]{Planned; not collected} & \TestCaseRef{TC-012}\\
+\hyperref[UserStory:US-009]{Start/stop recording and interpret the session outcome.} & \UserStoryRef{US-009} & \RequirementRef{REQ-F-015} & \hyperref[Section:RecordingCandidates]{MSE 4.25} & \UseCaseRef{UC-007} & \VerificationRef{VER-032} & \hyperref[PlannedEvidence:VER-032]{Planned; not collected} & \ValidationRef{VAL-009} & \hyperref[PlannedEvidence:VAL-009]{Planned; not collected} & \TestCaseRef{TC-013}\\
+\hyperref[UserStory:US-009]{Start/stop recording and interpret the session outcome.} & \UserStoryRef{US-009} & \RequirementRef{REQ-F-016} & \hyperref[Section:RecordingCandidates]{MSE 4.25} & \UseCaseRef{UC-007} & \VerificationRef{VER-033} & \hyperref[PlannedEvidence:VER-033]{Planned; not collected} & \ValidationRef{VAL-009} & \hyperref[PlannedEvidence:VAL-009]{Planned; not collected} & \TestCaseRef{TC-014}\\
+\hyperref[UserStory:US-009]{Start/stop recording and interpret the session outcome.} & \UserStoryRef{US-009} & \RequirementRef{REQ-F-017} & \hyperref[Section:RecordingCandidates]{MSE 4.25} & \UseCaseRef{UC-007} & \VerificationRef{VER-034} & \hyperref[PlannedEvidence:VER-034]{Planned; not collected} & \ValidationRef{VAL-009} & \hyperref[PlannedEvidence:VAL-009]{Planned; not collected} & \TestCaseRef{TC-015}\\
+\hyperref[UserStory:US-009]{Start/stop recording and interpret the session outcome.} & \UserStoryRef{US-009} & \RequirementRef{REQ-F-018} & \hyperref[Section:RecordingCandidates]{MSE 4.25} & \UseCaseRef{UC-007} & \VerificationRef{VER-035} & \hyperref[PlannedEvidence:VER-035]{Planned; not collected} & \ValidationRef{VAL-009} & \hyperref[PlannedEvidence:VAL-009]{Planned; not collected} & \TestCaseRef{TC-016}\\
+\hyperref[UserStory:US-009]{Start/stop recording and interpret the session outcome.} & \UserStoryRef{US-009} & \RequirementRef{REQ-F-019} & \hyperref[Section:RecordingCandidates]{MSE 4.25} & \UseCaseRef{UC-007} & \VerificationRef{VER-036} & \hyperref[PlannedEvidence:VER-036]{Planned; not collected} & \ValidationRef{VAL-009} & \hyperref[PlannedEvidence:VAL-009]{Planned; not collected} & \TestCaseRef{TC-017}\\
 \end{tabularx}
 \normalsize\end{landscape}
 \section{OMS Decision Trace}
@@ -148,13 +157,13 @@ assumption} governs this initial design: application-derived constraints are
 not yet established; the affected policies and limits remain TBD.
 
 This supplements the canonical project matrix without deleting or renumbering
-its 32 rows. The new source need is \UserStoryRef{US-009}, with supporting
+its original 32 rows; seven recording requirement rows are now added to the canonical matrix. The new source need is \UserStoryRef{US-009}, with supporting
 \UserStoryRef{US-004}, \UserStoryRef{US-005} and \UserStoryRef{US-006}.
 The actor scenario is \UseCaseRef{UC-007}. Each requirement retains its
 existing definition and planned verification; the new diagrams are design
 inspection artifacts, not passing execution evidence. Existing
 \hyperref[Table:ProjectValidationRegister]{validation plans} remain Pending;
-recording-specific validation allocation for \UserStoryRef{US-009} is TBD.
+recording validation is planned in \ValidationRef{VAL-009}, evidence Not collected.
 \begin{tabularx}{\linewidth}{L{3.3cm}YL{3.0cm}}
 \caption{Recording Cross-View Design Trace\label{Table:RecordingDesignTrace}}\\
 \toprule\textbf{Driver} & \textbf{Design contribution / coverage limit} & \textbf{Check / evidence}\\\midrule\endfirsthead
@@ -166,7 +175,14 @@ recording-specific validation allocation for \UserStoryRef{US-009} is TBD.
 \RequirementRef{REQ-I-002}; \UserStoryRef{US-007} & \hyperref[Class:SampleRecord]{Record} uses canonical local fields; \hyperref[Figure:RecordingTransferSequence]{sequence} transfers ownership. File encoding is separate and TBD. & \VerificationRef{VER-017}: Pending; \hyperref[PlannedEvidence:VER-017]{Not collected}.\\
 \RequirementRef{REQ-F-011}; \UserStoryRef{US-005} & Conditional D2XX source result to \hyperref[Class:SampleQualifier]{qualifier} uses returned prefix only. \hyperref[Figure:RecordingTransferSequence]{Read success} does not imply a full record. & \VerificationRef{VER-028}; \TestCaseRef{TC-010}: Pending / Not executed; \hyperref[PlannedEvidence:VER-028]{Not collected}.\\
 \RequirementRef{REQ-F-012}; \UserStoryRef{US-005} & Conditional source open/configuration precedes worker begin in \hyperref[Figure:RecordingStartupSequence]{startup}. Approved timeout values remain TBD. & \VerificationRef{VER-029}: Pending; \hyperref[PlannedEvidence:VER-029]{Not collected}.\\
-\UserStoryRef{US-009}; MSE 4.25 & \hyperref[RecordingGap:File]{File}, \hyperref[RecordingGap:Control]{control} and \hyperref[RecordingGap:Fault]{fault/shutdown} candidates have no formal requirement allocation yet. \hyperref[Figure:RecordingShutdownSequence]{Shutdown sequence} and \hyperref[Figure:RecordingSessionStates]{state machine} record proposed choices. & Requirement, check and validation IDs TBD. Evidence Not collected.\\
+\UserStoryRef{US-009}; MSE 4.25 & \hyperref[Section:RecordingCandidates]{REQ-F-013--REQ-F-019} allocate file, control, fault and shutdown obligations. The added rows below link individual design contributions and planned checks. & \ValidationRef{VAL-009}: Pending; \hyperref[PlannedEvidence:VAL-009]{Not collected}.\\
+\RequirementRef{REQ-F-013}; \UserStoryRef{US-009} & \hyperref[Class:RecordingWorker]{Consumer} and \hyperref[Figure:RecordingTransferSequence]{ordered transfer}; no durability claim. & \VerificationRef{VER-030}; \TestCaseRef{TC-011}: Pending / Not executed; \hyperref[PlannedEvidence:VER-030]{Not collected}.\\
+\RequirementRef{REQ-F-014}; \UserStoryRef{US-009} & \hyperref[Figure:RecordingStartupSequence]{Startup} guards both endpoint readiness before begin. & \VerificationRef{VER-031}; \TestCaseRef{TC-012}: Pending / Not executed; \hyperref[PlannedEvidence:VER-031]{Not collected}.\\
+\RequirementRef{REQ-F-015}; \UserStoryRef{US-009} & \hyperref[Figure:RecordingShutdownSequence]{Normal Stop} closes production and drains accepted pending records. & \VerificationRef{VER-032}; \TestCaseRef{TC-013}: Pending / Not executed; \hyperref[PlannedEvidence:VER-032]{Not collected}.\\
+\RequirementRef{REQ-F-016}; \UserStoryRef{US-009} & \hyperref[Figure:RecordingSessionStates]{Lifecycle} latches a read-fault cause and requests stop. & \VerificationRef{VER-033}; \TestCaseRef{TC-014}: Pending / Not executed; \hyperref[PlannedEvidence:VER-033]{Not collected}.\\
+\RequirementRef{REQ-F-017}; \UserStoryRef{US-009} & \hyperref[Class:SessionStatus]{Status} and \hyperref[Figure:RecordingShutdownSequence]{storage-fault path} expose incomplete/unconfirmed output. & \VerificationRef{VER-034}; \TestCaseRef{TC-015}: Pending / Not executed; \hyperref[PlannedEvidence:VER-034]{Not collected}.\\
+\RequirementRef{REQ-F-018}; \UserStoryRef{US-009} & \hyperref[Section:RecordingEventContract]{Completion contract} guards shutdownComplete after settled work and release. & \VerificationRef{VER-035}; \TestCaseRef{TC-016}: Pending / Not executed; \hyperref[PlannedEvidence:VER-035]{Not collected}.\\
+\RequirementRef{REQ-F-019}; \UserStoryRef{US-009} & \hyperref[Class:SessionStatus]{SessionStatus} exposes lifecycle and outcome separately from sensor validity. & \VerificationRef{VER-036}; \TestCaseRef{TC-017}: Pending / Not executed; \hyperref[PlannedEvidence:VER-036]{Not collected}.\\
 \end{tabularx}
 \paragraph{Self-review criteria.} All sequence participants have registered
 responsibilities; source/sink methods match interfaces; lifecycle guards permit

@@ -847,6 +847,136 @@ implementation and execution remain unresolved as stated below.
 \textbf{Planned check} & \VerificationRef{VER-029}; \hyperref[PlannedEvidence:VER-029]{evidence not collected}. Test procedure ID: TBD; not executed.\\
 \textbf{Open policy} & Read/write timeout values, configuration-failure handling and supported D2XX configurations: TBD.\\
 \end{tabularx}
+
+\subsection{Recording Session Candidates}
+\label{Section:RecordingCandidates}
+These Proposed candidates allocate the assignment-derived recording obligations
+of \UseCaseRef{UC-007} and \UserStoryRef{US-009}, following MSE V1.47,
+Section 4.25, printed pages 103--105~\cite{MSEStudent147}. They are not
+approved product commitments. Owner Group 6; priorities and decision dates TBD.
+The \hyperref[Section:RecordingApplicationAssumption]{capstone application
+assumption} continues to govern unresolved application-derived choices.
+
+For these candidates, accepted for recording means successful enqueue
+acknowledgement at the recording admission boundary. An accepted record may
+be queued or held by the consumer; a producer record whose enqueue failed
+remains producer-owned and is handled under \RequirementRef{REQ-F-009}.
+Confirmed written means a successful sink write result under the selected
+contract; it does not establish power-loss durability. A failed or ambiguous
+write remains not confirmed written. Capacity, overload policy, invalid-record
+admission, file format, read cancellation and timing bounds remain TBD.
+
+\begin{tabularx}{\linewidth}{L{3.3cm}Y}
+\caption{REQ-F-013 Candidate\label{Table:REQ-F-013}}\\
+\toprule\textbf{Field} & \textbf{Definition}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Definition (continued)}\\\midrule\endhead\bottomrule\endlastfoot
+Identifier & \RequirementID{REQ-F-013}\\*
+Candidate statement & For records accepted for recording, the host subsystem shall preserve acquisition-sequence order among confirmed writes.\\
+Source and story & MSE Section 4.25; \UserStoryRef{US-009}; \hyperref[Section:RecordingArchitectureDecision]{recording design rationale}.\\
+Mapped use cases & \UseCaseRef{UC-007}.\\
+Review state & Proposed.\\
+Implementation status & \ReqStatusOpen\ -- not implemented.\\
+Implemented in software version & \NoVersion\ -- no implementation version.\\
+Control fields & Priority: TBD. Owner: Group 6; decision date: TBD.\\
+Planned check & \VerificationRef{VER-030}; \TestCaseRef{TC-011}. Pending; Not executed. \hyperref[PlannedEvidence:VER-030]{Evidence Not collected}.\\
+Validation and trace & \ValidationRef{VAL-009} addresses the linked story; see \hyperref[Table:RecordingDesignTrace]{the design trace}.\\
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{L{3.3cm}Y}
+\caption{REQ-F-014 Candidate\label{Table:REQ-F-014}}\\
+\toprule\textbf{Field} & \textbf{Definition}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Definition (continued)}\\\midrule\endhead\bottomrule\endlastfoot
+Identifier & \RequirementID{REQ-F-014}\\*
+Candidate statement & The host subsystem shall enter Running only after acquisition-interface and recording-destination initialization have both succeeded.\\
+Source and story & MSE Section 4.25; \UserStoryRef{US-009}; \hyperref[Section:RecordingArchitectureDecision]{recording design rationale}.\\
+Mapped use cases & \UseCaseRef{UC-007}.\\
+Review state & Proposed.\\
+Implementation status & \ReqStatusOpen\ -- not implemented.\\
+Implemented in software version & \NoVersion\ -- no implementation version.\\
+Control fields & Priority: TBD. Owner: Group 6; decision date: TBD.\\
+Planned check & \VerificationRef{VER-031}; \TestCaseRef{TC-012}. Pending; Not executed. \hyperref[PlannedEvidence:VER-031]{Evidence Not collected}.\\
+Validation and trace & \ValidationRef{VAL-009} addresses the linked story; see \hyperref[Table:RecordingDesignTrace]{the design trace}.\\
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{L{3.3cm}Y}
+\caption{REQ-F-015 Candidate\label{Table:REQ-F-015}}\\
+\toprule\textbf{Field} & \textbf{Definition}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Definition (continued)}\\\midrule\endhead\bottomrule\endlastfoot
+Identifier & \RequirementID{REQ-F-015}\\*
+Candidate statement & On a normal operator Stop with a usable recording destination, the host subsystem shall write all records accepted before producer closure before finalizing the recording.\\
+Source and story & MSE Section 4.25; \UserStoryRef{US-009}; \hyperref[Section:RecordingArchitectureDecision]{recording design rationale}.\\
+Mapped use cases & \UseCaseRef{UC-007}.\\
+Review state & Proposed.\\
+Implementation status & \ReqStatusOpen\ -- not implemented.\\
+Implemented in software version & \NoVersion\ -- no implementation version.\\
+Control fields & Priority: TBD. Owner: Group 6; decision date: TBD.\\
+Planned check & \VerificationRef{VER-032}; \TestCaseRef{TC-013}. Pending; Not executed. \hyperref[PlannedEvidence:VER-032]{Evidence Not collected}.\\
+Validation and trace & \ValidationRef{VAL-009} addresses the linked story; see \hyperref[Table:RecordingDesignTrace]{the design trace}.\\
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{L{3.3cm}Y}
+\caption{REQ-F-016 Candidate\label{Table:REQ-F-016}}\\
+\toprule\textbf{Field} & \textbf{Definition}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Definition (continued)}\\\midrule\endhead\bottomrule\endlastfoot
+Identifier & \RequirementID{REQ-F-016}\\*
+Candidate statement & On an FTDI SDK read error, the host subsystem shall initiate acquisition shutdown with a retained fault outcome.\\
+Source and story & MSE Section 4.25; \UserStoryRef{US-009}; \hyperref[Section:RecordingArchitectureDecision]{recording design rationale}.\\
+Mapped use cases & \UseCaseRef{UC-007}.\\
+Review state & Proposed.\\
+Implementation status & \ReqStatusOpen\ -- not implemented.\\
+Implemented in software version & \NoVersion\ -- no implementation version.\\
+Control fields & Priority: TBD. Owner: Group 6; decision date: TBD.\\
+Planned check & \VerificationRef{VER-033}; \TestCaseRef{TC-014}. Pending; Not executed. \hyperref[PlannedEvidence:VER-033]{Evidence Not collected}.\\
+Validation and trace & \ValidationRef{VAL-009} addresses the linked story; see \hyperref[Table:RecordingDesignTrace]{the design trace}.\\
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{L{3.3cm}Y}
+\caption{REQ-F-017 Candidate\label{Table:REQ-F-017}}\\
+\toprule\textbf{Field} & \textbf{Definition}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Definition (continued)}\\\midrule\endhead\bottomrule\endlastfoot
+Identifier & \RequirementID{REQ-F-017}\\*
+Candidate statement & On recording storage failure, the host subsystem shall expose an incomplete recording outcome that accounts for accepted records not confirmed written.\\
+Source and story & MSE Section 4.25; \UserStoryRef{US-009}; \hyperref[Section:RecordingArchitectureDecision]{recording design rationale}.\\
+Mapped use cases & \UseCaseRef{UC-007}.\\
+Review state & Proposed.\\
+Implementation status & \ReqStatusOpen\ -- not implemented.\\
+Implemented in software version & \NoVersion\ -- no implementation version.\\
+Control fields & Priority: TBD. Owner: Group 6; decision date: TBD.\\
+Planned check & \VerificationRef{VER-034}; \TestCaseRef{TC-015}. Pending; Not executed. \hyperref[PlannedEvidence:VER-034]{Evidence Not collected}.\\
+Validation and trace & \ValidationRef{VAL-009} addresses the linked story; see \hyperref[Table:RecordingDesignTrace]{the design trace}.\\
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{L{3.3cm}Y}
+\caption{REQ-F-018 Candidate\label{Table:REQ-F-018}}\\
+\toprule\textbf{Field} & \textbf{Definition}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Definition (continued)}\\\midrule\endhead\bottomrule\endlastfoot
+Identifier & \RequirementID{REQ-F-018}\\*
+Candidate statement & The host subsystem shall report shutdown complete only after acquisition and recording work have settled, pending-record and finalization dispositions are known, and source/file resources have been released.\\
+Source and story & MSE Section 4.25; \UserStoryRef{US-009}; \hyperref[Section:RecordingArchitectureDecision]{recording design rationale}.\\
+Mapped use cases & \UseCaseRef{UC-007}.\\
+Review state & Proposed.\\
+Implementation status & \ReqStatusOpen\ -- not implemented.\\
+Implemented in software version & \NoVersion\ -- no implementation version.\\
+Control fields & Priority: TBD. Owner: Group 6; decision date: TBD.\\
+Planned check & \VerificationRef{VER-035}; \TestCaseRef{TC-016}. Pending; Not executed. \hyperref[PlannedEvidence:VER-035]{Evidence Not collected}.\\
+Validation and trace & \ValidationRef{VAL-009} addresses the linked story; see \hyperref[Table:RecordingDesignTrace]{the design trace}.\\
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{L{3.3cm}Y}
+\caption{REQ-F-019 Candidate\label{Table:REQ-F-019}}\\
+\toprule\textbf{Field} & \textbf{Definition}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Definition (continued)}\\\midrule\endhead\bottomrule\endlastfoot
+Identifier & \RequirementID{REQ-F-019}\\*
+Candidate statement & The host subsystem shall expose the acquisition-session lifecycle state and recording outcome to the operator.\\
+Source and story & MSE Section 4.25; \UserStoryRef{US-009}; \hyperref[Section:RecordingArchitectureDecision]{recording design rationale}.\\
+Mapped use cases & \UseCaseRef{UC-007}.\\
+Review state & Proposed.\\
+Implementation status & \ReqStatusOpen\ -- not implemented.\\
+Implemented in software version & \NoVersion\ -- no implementation version.\\
+Control fields & Priority: TBD. Owner: Group 6; decision date: TBD.\\
+Planned check & \VerificationRef{VER-036}; \TestCaseRef{TC-017}. Pending; Not executed. \hyperref[PlannedEvidence:VER-036]{Evidence Not collected}.\\
+Validation and trace & \ValidationRef{VAL-009} addresses the linked story; see \hyperref[Table:RecordingDesignTrace]{the design trace}.\\
+\end{tabularx}
 \section{Candidate Decision Dependencies}
 Unresolved project values are consolidated in
 \hyperref[Table:ProjectUnresolvedValues]{the owned TBD register}.

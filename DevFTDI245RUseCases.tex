@@ -315,8 +315,8 @@ Status and source & Proposed initial design, not implemented or validated. MSE S
 Primary actor & \hyperref[Stakeholder:Operator]{Operator}.\\
 Supporting actors & External acquisition source via FTDI; host file-system service. Physical sensor, ADC, counter, FT245R and OS driver remain external.\\
 Linked stories & \UserStoryRef{US-009} is the candidate recording need. \UserStoryRef{US-005} supports continued acquisition; \UserStoryRef{US-004} supports sensor interpretation; \UserStoryRef{US-006} supports approved platforms.\\
-Mapped requirements & Supporting coverage: \RequirementRef{REQ-F-005}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-F-009}, \RequirementRef{REQ-I-002}; \RequirementRef{REQ-F-011}/\RequirementRef{REQ-F-012} conditional on D2XX approval. Recording/control/error-shutdown obligations await formal requirement allocation in \hyperref[Section:RecordingObligations]{the coverage-gap record}.\\
-Mapped checks & Existing linked verification plans remain Pending. \TestCaseRef{TC-010} covers only the returned-byte rule; Not executed. Recording integration procedure and stakeholder validation assignment: TBD, Group 6, date TBD. No evidence collected.\\
+Mapped requirements & Supporting coverage: \RequirementRef{REQ-F-005}, \RequirementRef{REQ-F-006}, \RequirementRef{REQ-F-009}, \RequirementRef{REQ-I-002}; \RequirementRef{REQ-F-011}/\RequirementRef{REQ-F-012} conditional on D2XX approval. Recording/control/error-shutdown obligations are allocated to Proposed \RequirementRef{REQ-F-013}, \RequirementRef{REQ-F-014}, \RequirementRef{REQ-F-015}, \RequirementRef{REQ-F-016}, \RequirementRef{REQ-F-017}, \RequirementRef{REQ-F-018}, \RequirementRef{REQ-F-019} in \hyperref[Section:RecordingObligations]{the coverage-gap record}.\\
+Mapped checks & Existing linked verification plans remain Pending. \TestCaseRef{TC-010} covers only the returned-byte rule; Not executed. Recording procedures \TestCaseRef{TC-011}--\TestCaseRef{TC-017} and \ValidationRef{VAL-009}: Pending, Not executed; evidence Not collected. Owner Group 6; dates TBD.\\
 Preconditions & Application running; no active session; acquisition configuration and recording destination supplied. Supported configuration and file format remain TBD.\\
 Trigger & Operator requests Start for the selected recording destination.\\
 Main flow 1 & Validate configuration; open destination and acquisition interface. Enter Running only after both are ready.\\
@@ -336,18 +336,21 @@ Minimal postcondition & Completed versus incomplete/failed outcomes distinguisha
 Open decisions & File format/schema, invalid-record recording, driver/mode, workload, buffer policy/capacity, thread/synchronization model, bounded read cancellation, timeout/abort policy, flush/durability and recording acceptance criteria: TBD. Owner Group 6; dates TBD.\\
 \end{tabularx}
 
-\subsection{Recording Obligations Awaiting Requirement Allocation}
+\subsection{Recording Obligation Allocation}
 \label{Section:RecordingObligations}
-The following are explicit candidate obligations derived from the assignment,
-not approved requirements or newly assigned requirement IDs:
+The following assignment-derived obligations now link to Proposed recording
+requirements; their implementation and evidence remain pending:
 \begin{enumerate}
-\item \phantomsection\label{RecordingGap:File}Record accepted sample records to an operator-selected file and identify completed versus incomplete outcomes.
-\item \phantomsection\label{RecordingGap:Control}Support operator Start/Stop and observable session state; distinguish requested stop from completed shutdown.
-\item \phantomsection\label{RecordingGap:Fault}Report SDK read/storage faults, coordinate acquisition termination and pending-record handling, and account for incomplete output.
+\item \phantomsection\label{RecordingGap:File}Recording and output outcome: \RequirementRef{REQ-F-013}, \RequirementRef{REQ-F-017}.
+\item \phantomsection\label{RecordingGap:Control}Start/Stop, status and completion: \RequirementRef{REQ-F-014}, \RequirementRef{REQ-F-015}, \RequirementRef{REQ-F-018}, \RequirementRef{REQ-F-019}.
+\item \phantomsection\label{RecordingGap:Fault}Read/storage faults and pending-data disposition: \RequirementRef{REQ-F-016}, \RequirementRef{REQ-F-017}, \RequirementRef{REQ-F-018}.
 \end{enumerate}
-Formal requirement IDs, priorities, verification procedures and acceptance
-criteria for these gaps remain TBD, owned by Group 6, decision date TBD.
-Existing supporting requirements do not establish complete recording coverage.
+Formal candidate definitions are in \hyperref[Section:RecordingCandidates]{the
+recording requirements}; their individual planned checks are in
+\hyperref[Section:RecordingTests]{the recording test procedures}. Priorities,
+application-dependent contracts and execution arrangements remain TBD,
+owner Group 6, dates TBD. Allocation does not establish implementation or
+product verification.
 Writing means success under the selected sink contract; power-loss durability
 and its evidence are separate unresolved matters. The initial rationale is in
 \hyperref[Section:RecordingArchitectureDecision]{the recording design decision};

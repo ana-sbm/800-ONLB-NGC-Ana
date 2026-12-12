@@ -37,7 +37,9 @@ not selected SDK calls or guaranteed scheduling behavior.
 
 \hyperref[Class:AcquisitionSession]{AcquisitionSession} opens both endpoints,
 resets an inactive buffer and invokes begin() on each worker. It enters Running
-only after initialization succeeds. The producer calls the source and qualifier;
+only after initialization succeeds. Commands, asynchronous events, raw storage
+and completion predicates are defined in
+\hyperref[Section:RecordingEventContract]{the recording contract}. The producer calls the source and qualifier;
 the consumer writes previously enqueued records independently. A full buffer
 is handled under \RequirementRef{REQ-F-009}; numerical capacity and policy
 remain TBD. Short successful reads use only the returned prefix under
@@ -48,7 +50,7 @@ conditional \RequirementRef{REQ-F-012}; timeout is not publication latency.
 \begin{landscape}
 \begin{figure}[p]
 \centering
-\input{TikZ/DevFTDI245RProcessView/DevFTDI245RRecordingStartupSequence.tex}
+\resizebox{0.97\linewidth}{!}{\input{TikZ/DevFTDI245RProcessView/DevFTDI245RRecordingStartupSequence.tex}}
 \caption{UML sequence diagram, panel 1: recording initialization and startup outcome.}
 \label{Figure:RecordingStartupSequence}
 \end{figure}
@@ -76,7 +78,9 @@ conditional \RequirementRef{REQ-F-012}; timeout is not publication latency.
 \label{Section:RecordingLifecycle}
 Figure~\ref{Figure:RecordingSessionStates} is the lifecycle of
 \hyperref[Class:AcquisitionSession]{AcquisitionSession}. Worker events are
-serialized logically by that coordinator; concrete synchronization is TBD.
+serialized by handle(event); notification and nonblocking Stop semantics follow
+\hyperref[Section:RecordingEventContract]{the recording contract}. Concrete
+synchronization remains TBD.
 Starting cancellation is treated as a non-running cancelled session; clean
 cancellation can return Idle, while open failure retains fault cause.
 Running stop ceases production before closing the producer side of the queue.
@@ -88,7 +92,11 @@ the success postcondition.
 cleanupComplete requires the producer settled, the consumer settled, output
 finalization disposition known, and source/file access released. Normal stop
 with successful recording returns Idle; fault cleanup reaches Faulted and
-requires acknowledgement before another session. Neither a fault notification
+requires acknowledgement before another session. Starting openFailed latches
+a fault cause, while stopRequested during Starting latches a cancelled outcome.
+Within Stopping, ReadError/SinkError latch fault, and ProducerDone/RecordingDone
+update completion facts without leaving Stopping. A fault cannot be downgraded
+by a later normal completion event. Neither a fault notification
 nor an empty queue alone establishes cleanupComplete. Further faults during
 Stopping update the retained cause/outcome and do not report completion.
 Start requests while Starting/Running/Stopping do not create another session;
@@ -107,7 +115,8 @@ resources; cancellation/interrupt mechanics and bounds remain TBD.
 
 \paragraph{Execution status.} The views are proposed design evidence, not
 software execution. Product checks remain Pending/Not executed and evidence
-Not collected. Recording-specific procedures and stakeholder sessions are TBD.
+Not collected. Recording procedures TC-011--TC-017 are defined but Not executed;
+stakeholder sessions remain TBD.
 Team review findings are Pending; the questions in MSE Section 4.25.5 must
 be reviewed with the team. Self-review checks cross-view names, operations,
 transitions, ownership and trace coverage; it does not establish team acceptance.

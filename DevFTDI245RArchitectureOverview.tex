@@ -177,8 +177,9 @@ Group 6 requested that the seven questions and answers from the review be
 recorded here. The questions follow MSE Section 4.25.5~\cite{MSEStudent147}.
 This section records the findings; it does not implement their suggested
 corrections. Independent review, team review, stakeholder validation and
-formal acceptance remain Pending. All findings below are Open, disposition
-Pending, owner Group 6, decision date TBD.
+formal acceptance remain Pending. The original findings below were Open,
+owner Group 6, decision date TBD. Dated 0.4.1 correction dispositions beneath
+each answer distinguish document corrections from unresolved readiness issues.
 
 The reviewed sources are \UseCaseRef{UC-007}, the
 \hyperref[Figure:RecordingClasses]{class diagram},
@@ -212,6 +213,9 @@ begin() calls appear in the next panel, but that panel starts with acquisition
 already underway. Draw the begin() calls or correct that explanation.
 Identify completion notifications consistently as events or operation calls.
 
+
+\paragraph{Correction disposition, 0.4.1.} Document correction addressed: explicit begin() messages and consistent asynchronous notifications now appear in the sequence panels and \hyperref[Section:RecordingEventContract]{contract}. Owner: Group 6; further decision dates TBD.
+
 \subsection{Question 2: State and Sequence Agreement}
 \label{Review:RecordingQ2}
 \textbf{Question:} Does the state machine permit the behavior shown in the
@@ -227,6 +231,9 @@ combines openFailed and stopRequested without explicitly assigning their
 different fault/normal causes. Errors during Stopping are described in
 \hyperref[Section:RecordingLifecycle]{the lifecycle prose} but absent from
 the diagram. Make both cause assignment and in-Stopping fault handling explicit.
+
+
+\paragraph{Correction disposition, 0.4.1.} Document correction addressed: separate startup cause assignments and internal Stopping event handling are explicit in the state model and lifecycle prose. Owner: Group 6; further decision dates TBD.
 
 \subsection{Question 3: Data Ownership and Reuse}
 \label{Review:RecordingQ3}
@@ -249,6 +256,9 @@ equally explicit. Clarify whether bytes are copied or borrowed, how long
 they remain valid and when that storage may be reused; do not assume that
 SampleRecord ownership alone establishes raw-buffer lifetime.
 
+
+\paragraph{Correction disposition, 0.4.1.} Document contract clarified: worker-owned raw storage, call-scoped borrows, copied fragments and independent records are defined in \hyperref[Section:RecordingEventContract]{the byte-storage contract}. Concrete storage/fragment limits remain TBD; no implementation is verified. Owner: Group 6; further decision dates TBD.
+
 \subsection{Question 4: Pending Data and Shutdown Completion}
 \label{Review:RecordingQ4}
 \textbf{Question:} What happens to pending data when acquisition stops,
@@ -267,6 +277,9 @@ notification/wait behavior remain unspecified. Establish that shutdown cannot
 deadlock while waiting for a blocked read or worker callback. No bounded
 shutdown guarantee currently exists; cancellation mechanism and deadlines
 remain TBD under the capstone project application assumption.
+
+
+\paragraph{Correction disposition, 0.4.1.} Partially addressed: nonblocking requests, asynchronous notifications and the completion gate are explicit. SDK/platform cancellation, deadlines and runtime liveness evidence remain Open/TBD; checks remain Pending. Owner: Group 6; further decision dates TBD.
 
 \subsection{Question 5: Requirements, Decisions and Assumptions}
 \label{Review:RecordingQ5}
@@ -290,6 +303,9 @@ concurrency, pending-data and timing constraints remain unresolved. Their
 resolution after group application agreement is an assumption, not an
 accomplished decision. No new correction is asserted by this classification.
 
+
+\paragraph{Correction disposition, 0.4.1.} Classification retained: the new contracts remain proposed design decisions; the capstone project application assumption and application-dependent TBDs remain unchanged. Owner: Group 6; further decision dates TBD.
+
 \subsection{Question 6: Class Definitions and Structural Agreement}
 \label{Review:RecordingQ6}
 \textbf{Question:} Does every proposed class have a responsibility-register
@@ -309,6 +325,9 @@ the source and sink, but the class diagram omits those direct dependencies.
 without clearly naming who creates, owns and releases its implementation.
 Add the missing dependencies and complete that lifetime description.
 
+
+\paragraph{Correction disposition, 0.4.1.} Document correction addressed: \hyperref[Figure:RecordingSetupDependencies]{setup dependencies} show session access to source/sink and borrowed qualifier; the register names qualifier creator, owner and release conditions. Owner: Group 6; further decision dates TBD.
+
 \subsection{Question 7: Navigable Traceability}
 \label{Review:RecordingQ7}
 \textbf{Question:} Can the team follow links from a scenario or design element
@@ -327,9 +346,19 @@ recording fault and shutdown obligations lack formal requirement allocation.
 but their trace chains are incomplete. Requirement, check and validation allocation
 and evidence remain TBD; no passing product result is implied.
 
-\paragraph{Review disposition.} Prioritize explicit startup/completion events,
+
+\paragraph{Correction disposition, 0.4.1.} Document allocation addressed: \hyperref[Section:RecordingCandidates]{REQ-F-013--REQ-F-019}, \hyperref[Section:RecordingTests]{TC-011--TC-017}, VER-030--VER-036 and VAL-009 form planned recording trace chains. Requirement approval, product execution, evidence and stakeholder acceptance remain Pending. Owner: Group 6; further decision dates TBD.
+
+\paragraph{Original review disposition.} Prioritize explicit startup/completion events,
 state-machine fault detail, raw-buffer lifetime and missing session
 dependencies. Formal recording requirement allocation remains a separate open
 task. This record preserves findings for owner/team disposition; it does not
 close them or replace independent review. Product checks remain Pending/Not
 executed; evidence remains Not collected.
+
+\paragraph{Current correction summary, 0.4.1.} Document inconsistencies and
+formal recording allocation have been addressed as described above. This is
+not independent review, requirement approval or product verification. The
+SDK/platform cancellation/liveness issue and application-derived choices
+remain Open/TBD. All product checks remain Pending/Not executed; evidence
+Not collected. Team and independent review remain Pending.

@@ -70,3 +70,92 @@ FT245R or driver behavior test. The source basis is
 \textbf{Exclusions} & Non-\texttt{FT\_OK} results, incomplete-record assembly, retry/recovery policy, latency and actual hardware/driver behavior are outside this check. Test-double results alone do not establish those properties.\\
 \textbf{Completion limits} & A missing prerequisite or unavailable harness leaves execution Not executed; it does not become a product PASS or FAIL. Requirement review remains Proposed, implementation Open and software version absent until controlled implementation and completion evidence justify a change.\\
 \end{tabularx}
+
+\section{Planned Recording Session Checks}
+\label{Section:RecordingTests}
+All procedures below are planned, not executed. Prerequisites are a controlled
+implementation and harness with injectable source/sink outcomes and observable
+queue, lifecycle, ownership and resource-release events. Record revisions,
+configuration, stimulus, observations and expected/observed comparisons.
+Reset session state and logs before each case. Fixtures and test workloads
+are controlled test inputs, not application capacity/timing allocations.
+If a prerequisite or agreed contract is missing, record Not executed rather
+than a product PASS or FAIL. Evidence remains Not collected; owner Group 6,
+execution participant/reviewer and execution date TBD.
+
+\begin{tabularx}{\linewidth}{L{3.3cm}Y}
+\caption{Ordered recording Planned Test\label{Table:TC-011}}\\
+\toprule\textbf{Field} & \textbf{Definition}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Definition (continued)}\\\midrule\endhead\bottomrule\endlastfoot
+Identifier & \TestCaseID{TC-011}\\*
+Target and scenario & \RequirementRef{REQ-F-013}; \VerificationRef{VER-030}; \UseCaseRef{UC-007}.\\
+Controlled procedure & Admit distinguishable records in a known acquisition order to a controlled queue; delay consumption, resume it and capture successful sink writes.\\
+Observable pass/fail rule & PASS when confirmed writes preserve the accepted acquisition order without duplication; FAIL on an inversion or duplicate. Eventual completion is evaluated under REQ-F-015/018, not assumed from ordering alone.\\
+Status and evidence & \StatusPending; Not executed. \hyperref[PlannedEvidence:VER-030]{Evidence Not collected}. Owner Group 6; date TBD.\\
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{L{3.3cm}Y}
+\caption{Startup readiness Planned Test\label{Table:TC-012}}\\
+\toprule\textbf{Field} & \textbf{Definition}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Definition (continued)}\\\midrule\endhead\bottomrule\endlastfoot
+Identifier & \TestCaseID{TC-012}\\*
+Target and scenario & \RequirementRef{REQ-F-014}; \VerificationRef{VER-031}; \UseCaseRef{UC-007}.\\
+Controlled procedure & Exercise both-success, destination-failure, source-failure and Stop-during-Starting cases with controlled open results; capture worker begin and state events.\\
+Observable pass/fail rule & PASS when Running and worker begin occur only after both endpoints are ready, and never occur on failed or cancelled initialization; FAIL on any premature begin/Running event.\\
+Status and evidence & \StatusPending; Not executed. \hyperref[PlannedEvidence:VER-031]{Evidence Not collected}. Owner Group 6; date TBD.\\
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{L{3.3cm}Y}
+\caption{Normal stop and drain Planned Test\label{Table:TC-013}}\\
+\toprule\textbf{Field} & \textbf{Definition}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Definition (continued)}\\\midrule\endhead\bottomrule\endlastfoot
+Identifier & \TestCaseID{TC-013}\\*
+Target and scenario & \RequirementRef{REQ-F-015}; \VerificationRef{VER-032}; \UseCaseRef{UC-007}.\\
+Controlled procedure & Hold accepted records queued and one write in flight; request Stop, settle production and allow writes to finish; compare accepted IDs, confirmed writes and finalization order.\\
+Observable pass/fail rule & PASS when every accepted record is confirmed written before finalization and no enqueue occurs after producer closure; FAIL on omitted accepted records or premature finalization. Storage-failure cases use REQ-F-017.\\
+Status and evidence & \StatusPending; Not executed. \hyperref[PlannedEvidence:VER-032]{Evidence Not collected}. Owner Group 6; date TBD.\\
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{L{3.3cm}Y}
+\caption{SDK read fault Planned Test\label{Table:TC-014}}\\
+\toprule\textbf{Field} & \textbf{Definition}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Definition (continued)}\\\midrule\endhead\bottomrule\endlastfoot
+Identifier & \TestCaseID{TC-014}\\*
+Target and scenario & \RequirementRef{REQ-F-016}; \VerificationRef{VER-033}; \UseCaseRef{UC-007}.\\
+Controlled procedure & Inject a read-error result during Running and again during Stopping; capture ReadError, stop requests, state/cause changes and subsequent source-read activity.\\
+Observable pass/fail rule & PASS when shutdown is requested, the fault remains observable and no new acquisition read is initiated after the fault is handled; FAIL on continued acquisition, lost fault or automatic retry. Outstanding read settlement remains a prerequisite.\\
+Status and evidence & \StatusPending; Not executed. \hyperref[PlannedEvidence:VER-033]{Evidence Not collected}. Owner Group 6; date TBD.\\
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{L{3.3cm}Y}
+\caption{Storage fault accounting Planned Test\label{Table:TC-015}}\\
+\toprule\textbf{Field} & \textbf{Definition}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Definition (continued)}\\\midrule\endhead\bottomrule\endlastfoot
+Identifier & \TestCaseID{TC-015}\\*
+Target and scenario & \RequirementRef{REQ-F-017}; \VerificationRef{VER-034}; \UseCaseRef{UC-007}.\\
+Controlled procedure & Inject write and finalization failures after a known accepted-record set; capture confirmed writes, unconfirmed/in-flight record accounting and exposed recording outcome.\\
+Observable pass/fail rule & PASS when output is marked incomplete, each accepted record is accounted for as confirmed written or not confirmed written, and no success/drain claim is fabricated; FAIL on missing accounting or a false completed outcome. Partial writes may remain unconfirmed.\\
+Status and evidence & \StatusPending; Not executed. \hyperref[PlannedEvidence:VER-034]{Evidence Not collected}. Owner Group 6; date TBD.\\
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{L{3.3cm}Y}
+\caption{Shutdown completion gate Planned Test\label{Table:TC-016}}\\
+\toprule\textbf{Field} & \textbf{Definition}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Definition (continued)}\\\midrule\endhead\bottomrule\endlastfoot
+Identifier & \TestCaseID{TC-016}\\*
+Target and scenario & \RequirementRef{REQ-F-018}; \VerificationRef{VER-035}; \UseCaseRef{UC-007}.\\
+Controlled procedure & Withhold ProducerDone, RecordingDone or a resource-release acknowledgement separately; inject late faults and repeat Stop; release prerequisites one at a time and capture shutdownComplete.\\
+Observable pass/fail rule & PASS when shutdownComplete is absent while any prerequisite is missing and is reported only after all prerequisites hold with the correct retained outcome; FAIL on premature completion or loss of a fault. No elapsed-time completion assumption is permitted.\\
+Status and evidence & \StatusPending; Not executed. \hyperref[PlannedEvidence:VER-035]{Evidence Not collected}. Owner Group 6; date TBD.\\
+\end{tabularx}
+
+\begin{tabularx}{\linewidth}{L{3.3cm}Y}
+\caption{Operator session status Planned Test\label{Table:TC-017}}\\
+\toprule\textbf{Field} & \textbf{Definition}\\\midrule\endfirsthead
+\toprule\textbf{Field} & \textbf{Definition (continued)}\\\midrule\endhead\bottomrule\endlastfoot
+Identifier & \TestCaseID{TC-017}\\*
+Target and scenario & \RequirementRef{REQ-F-019}; \VerificationRef{VER-036}; \UseCaseRef{UC-007}.\\
+Controlled procedure & Drive normal startup/recording/stop, startup cancellation, read error and storage error; capture operator-facing state/outcome snapshots against the coordinator event trace.\\
+Observable pass/fail rule & PASS when exposed Idle, Starting, Running, Stopping and Faulted states and completed/cancelled/incomplete/fault outcomes agree with the coordinator disposition for the agreed cases; FAIL on mismatch. UI mechanism, presentation and update bounds remain TBD.\\
+Status and evidence & \StatusPending; Not executed. \hyperref[PlannedEvidence:VER-036]{Evidence Not collected}. Owner Group 6; date TBD.\\
+\end{tabularx}
