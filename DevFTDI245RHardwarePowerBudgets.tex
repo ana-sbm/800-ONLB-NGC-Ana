@@ -1,0 +1,291 @@
+\chapter{Hardware Power Budgets}
+\ChapterLabel{HardwarePowerBudgets}
+\index{hardware power budget}
+\index{USB!bus power}
+\index{fan-out}
+
+\section{Chapter Responsibility}
+\label{Section:HardwarePowerBudgetsResponsibility}
+Estimate the Week 4 kit's signal loading and USB supply current for Exercise
+8.3 \cite[pp.~165--166]{MSEStudent152}. The estimate supports bench design
+review. The installed LED part number, module configuration, host or hub
+allowance, and measured electrical results remain TBD.
+
+\section{Connections and Signal Loading}
+\label{Section:HardwareSignalLoading}
+Use a common ground and nominal 5~V supply. With J2 on pins 1--2 the
+UM245R is bus powered. J1 on pins 2--3 connects its I/O supply to VCC.
+Table~9.1 of the module datasheet lists standard drive as the EEPROM
+default. Confirm both jumpers and the actual EEPROM settings before
+applying the 5~V standard-drive characteristics
+\cite[Tables~4.1--4.3, 6.3 and 9.1]{FTDIUM245R105}.
+
+For the Chapter~14 read circuit, ADC DB0--DB7 (pins 18 down to 11) drive
+UM245R DB0--DB7 (module pins 1, 5, 3, 10, 2, 8, 9, 6) with direction mask
+\texttt{0x00}. Ground ADC CS and RD (pins 1 and 2), and join INTR (pin 5)
+to WR (pin 3) for free-running conversion after a momentary low startup
+pulse. The Section~7.10.5 tagged-byte variant can use the six most
+significant ADC bits on DB0--DB5 and counter QA and QB (pins 3 and 2) on
+DB6 and DB7. Capture only after both sources settle. Both input mappings
+occupy all eight module data pins
+\cite[Section~7.10.5 and Figure~14.2]{MSEStudent152}.
+
+For a separate loading test, remove the INTR-to-WR link and disconnect
+any ADC or counter output from the selected UM245R pin. Configure module
+DB0 as an output to drive ADC WR and counter UP (pin 5). With ADC CS low,
+the rising edge releases WR to initiate conversion. On the counter, hold
+DOWN (pin 4) and LOAD (pin 11) high, pulse CLR (pin 14) high and then hold
+it low, and tie parallel inputs A--D to defined levels. UP counts on a
+rising edge. This wiring evaluates the load on a shared output. Coherent
+acquisition requires separate capture timing
+\cite[Sections~5 and 6.7]{TIADC080xRevC}\cite[pp.~4, 8]{TISN74LS193}.
+
+An all-input byte needs different wiring, fewer data bits, or an
+additional interface to control WR from the host. The bench connections
+are summarized in Table~\ref{Table:HardwareConnections}. The two
+read-bus mappings are alternatives.
+
+\begin{tabularx}{\linewidth}{L{2.5cm}YY}
+\caption{Exercise 8.3 Pin and Load Connections}
+\label{Table:HardwareConnections}\\
+\toprule
+\textbf{Circuit} & \textbf{Driver and receiver} & \textbf{Direction and active level}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Circuit (continued)} & \textbf{Driver and receiver} & \textbf{Direction and active level}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Full read bus & ADC DB0--DB7 (18--11, descending) to UM245R DB0--DB7 (1, 5, 3, 10, 2, 8, 9, 6). & 5~V ADC output to module input. Logic 1 is high. BitBang mask \texttt{0x00}.\\
+Tagged read bus & ADC DB2--DB7 (16--11) to module DB0--DB5 (1, 5, 3, 10, 2, 8). LS193 QA (3) and QB (2) to module DB6 (9) and DB7 (6). & 5~V ADC and counter outputs to module inputs. Logic 1 is high.\\
+ADC read controls & Ground to ADC CS (1) and RD (2). ADC INTR (5) to WR (3), with a momentary grounding contact. & 5~V system, active-low controls. Ground enables CS and RD. INTR feeds the WR input in free-run mode.\\
+ADC analog and clock & Potentiometer from 5~V to ground, wiper to VIN+ (6). Ground to VIN-- (7). Clock R (19) through 10~k\(\Omega\) to CLK IN (4), with 220~pF to ground. & Adjustable analog input. CLK IN uses a Schmitt trigger and its own thresholds. Leave VREF/2 (9) open for this circuit.\\
+Shared output test & UM245R DB0 (1) to ADC WR (3) and LS193 UP (5). Ground ADC CS (1), hold RD (2) high, and open the INTR--WR link. & 5~V module output to two inputs. WR pulses low and starts conversion on release. UP counts on a rising edge. RD high disables ADC data outputs.\\
+Counter controls & 5~V to DOWN (4) and LOAD (11). Reset source to CLR (14). Ground to A, B, C, D (15, 1, 10, 9). & 5~V logic inputs. DOWN high permits UP counting, LOAD high disables load, and CLR high clears. Parallel data are held at zero.\\
+Supply & USB VBUS to UM245R through J2. Module VCC (15 or 21) to ADC VCC (20), LS193 VCC (16), and rail loads. & Nominal 5~V. Common ground at module 7/24, ADC 8/10 and LS193 8. J1 sets module I/O to VCC.\\
+\end{tabularx}
+
+\subsection{Datasheet Limits}
+\label{Section:HardwareElectricalLimits}
+Table~\ref{Table:HardwareElectricalLimits} gives the test points used
+for the DC estimates. The ADC limits are for the ADC0804LCN and the
+counter values are from the SN74LS193 column for the N-package device.
+The LS193 table uses common input-current limits for clocks, load,
+clear, and parallel inputs. The FT245R's 24~mA absolute maximum is a
+stress rating. Use the output-voltage test currents for DC load
+checks, and treat the typical FT245R supply current as an estimate
+\cite[Sections~5.1--5.2]{FTDIFT245R215}.
+
+\begin{tabularx}{\linewidth}{L{3.0cm}YY}
+\caption{Datasheet Limits and Test Conditions}
+\label{Table:HardwareElectricalLimits}\\
+\toprule
+\textbf{Device} & \textbf{Input specifications} & \textbf{Output and supply specifications}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Device (continued)} & \textbf{Input specifications} & \textbf{Output and supply specifications}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+FT245R v2.15 and UM245R v1.05
+& 5~V standard-drive input switching threshold 1.0--1.5~V in the chip table and 1.3--1.9~V in the module table. Use 1.9/1.0~V as conservative high/low bounds. Input 200~k\(\Omega\) pull-up has no stated tolerance or separate \(I_{IH}/|I_{IL}|\) maximum in these tables.
+& \(V_{OH}\) min.\ 3.2~V at 2~mA source, \(V_{OL}\) max.\ 0.6~V at 2~mA sink, \(V_{\mathrm{CCIO}}=5.0\)~V. \(I_{CC}\) 15~mA typical active, 100~\(\mu\)A max.\ chip suspend. Chip p.~15, Tables~5.2--5.3; module pp.~15--16, Tables~6.2--6.3 \cite{FTDIFT245R215,FTDIUM245R105}.\\
+ADC0804LCN, SNOSBI1C
+& WR \(V_{IH}\) min.\ 2.0~V at \(V_{CC}=5.25\)~V, \(V_{IL}\) max.\ 0.8~V at \(V_{CC}=4.75\)~V. \(I_{IH}\) and \(\lvert I_{IL}\rvert\) each max.\ 1~\(\mu\)A at input 5~V and 0~V respectively. Recommended \(V_{CC}\) 4.5--5.5~V.
+& At \(V_{CC}=4.75\)~V, \(V_{OH}\) min.\ 2.4~V at 360~\(\mu\)A source; \(V_{OL}\) max.\ 0.4~V at 1.6~mA sink for data, 1.0~mA for INTR. \(I_{CC}\) 1.9~mA typical and 2.5~mA max.\ at 25~\(^{\circ}\)C, 640~kHz, CS high, VREF/2 open. See pp.~4--6, Sections~6.3 and 6.6--6.7 \cite{TIADC080xRevC}.\\
+SN74LS193N, SDLS074
+& \(V_{IH}\) min.\ 2.0~V, \(V_{IL}\) max.\ 0.8~V. At \(V_{CC}=5.25\)~V, \(I_{IH}\) max.\ 20~\(\mu\)A at input 2.7~V and \(\lvert I_{IL}\rvert\) max.\ 0.4~mA at input 0.4~V. Separate input-current limit 100~\(\mu\)A at 7~V.
+& At \(V_{CC}=4.75\)~V, \(V_{OH}\) min.\ 2.7~V at 0.4~mA source; \(V_{OL}\) max.\ 0.4~V at 4~mA or 0.5~V at 8~mA sink. \(I_{CC}\) 19~mA typical, 34~mA max.\ at \(V_{CC}=5.25\)~V with outputs open, CLR and LOAD grounded, other inputs at 4.5~V. See p.~8 \cite{TISN74LS193}.\\
+\end{tabularx}
+
+\subsection{Per-Net DC Checks}
+\label{Section:HardwareDCChecks}
+The shared net requires \(1+20=21\,\mu\mathrm{A}\) high and
+\(1+400=401\,\mu\mathrm{A}\) low at the listed test points. At
+\(V_{\mathrm{CCIO}}=5.0\)~V, the FT245R standard-drive guarantees are
+3.2~V minimum high at 2~mA source and 0.6~V maximum low at 2~mA sink.
+The static margins are \(3.2-2.0=1.2\)~V high and \(0.8-0.6=0.2\)~V
+low. The fan-out estimates use currents in \(\mu\)A:
+\begin{align*}
+N_{\mathrm{UP}}&=\min(\lfloor2000/20\rfloor,\lfloor2000/400\rfloor)
+                 =\min(100,5)=5,\\
+N_{\mathrm{UP\ with\ WR}}&=\min(\lfloor(2000-1)/20\rfloor,\lfloor(2000-1)/400\rfloor)
+                    =\min(99,4)=4.
+\end{align*}
+Five UP loads consume the full low-state budget. The LS193 low input
+current is specified at 0.4~V, while the FT245R low output maximum is
+0.6~V. The 20~\(\mu\)A high input value is specified at 2.7~V. Using
+100~\(\mu\)A as a conservative high-load allowance still leaves the
+low state limiting. These test points provide a fan-out estimate.
+Check actual voltage, edge slew, ringing, and total capacitance including
+the ADC logic-control input (7.5~pF maximum) and wiring. Check ADC WR
+pulse width (100~ns minimum), counter clock pulse width (20~ns minimum),
+and capture timing before using these fan-out estimates
+\cite[Table~5.3]{FTDIFT245R215}\cite[Table~6.3]{FTDIUM245R105}%
+\cite[p.~6]{TIADC080xRevC}\cite[p.~8]{TISN74LS193}.
+
+For the reverse paths, the ADC data outputs guarantee 2.4~V high at
+0.36~mA source and 0.4~V low at 1.6~mA sink with \(V_{CC}=4.75\)~V.
+The LS193 guarantees 2.7~V high at 0.4~mA source and 0.4~V low at
+4~mA sink with \(V_{CC}=4.75\)~V. Using recognition bounds of 1.9~V high
+and 1.0~V low covers the two FTDI datasheet threshold ranges. The ADC
+has 0.5~V high and 0.6~V low estimated margin. The counter has 0.8~V high
+and 0.6~V low estimated margin. An internal FTDI 200~k\(\Omega\) pull-up
+draws about \(26\,\mu\mathrm{A}\) at a low input on a 5.25~V rail. Both
+reverse paths pass the static estimate with one FTDI input per output
+\cite[Table~5.3]{FTDIFT245R215}\cite[Table~6.3]{FTDIUM245R105}%
+\cite[p.~6]{TIADC080xRevC}\cite[p.~8]{TISN74LS193}.
+
+\begin{tabularx}{\linewidth}{L{2.5cm}YYL{2.3cm}}
+\caption{Per-Net High and Low Load Checks}
+\label{Table:HardwareNetChecks}\\
+\toprule
+\textbf{Net} & \textbf{High-state load and margin} & \textbf{Low-state load and margin} & \textbf{Estimated result}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Net} & \textbf{High-state load and margin} & \textbf{Low-state load and margin} & \textbf{Estimated result}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+DB0 to WR and UP & 21~\(\mu\)A at listed tests, or 101~\(\mu\)A by the conservative allowance. Margin 1.2~V. & 401~\(\mu\)A at listed tests. Margin 0.2~V. & DC pass estimate. Timing unverified.\\
+ADC data bit to DB input & Pull-up aids the high level below VCCIO. Separate input leakage bound unavailable. Margin \(2.4-1.9=0.5\)~V. & Nominal pull-up draws \(5.25/200\,000\approx26\,\mu\)A, versus 1.6~mA sink test. Margin \(1.0-0.4=0.6\)~V. & DC pass estimate. Timing unverified.\\
+QA or QB to DB input & Pull-up aids the high level below VCCIO. Separate input leakage bound unavailable. Margin \(2.7-1.9=0.8\)~V. & Nominal pull-up draws about 26~\(\mu\)A versus 4~mA sink test at 0.4~V. Margin 0.6~V. & DC pass estimate. Timing unverified.\\
+\end{tabularx}
+
+\section{Indicator Loads}
+\label{Section:HardwareIndicatorLoads}
+Assume \(V_F\ge1.5\)~V for the unidentified kit LED, a maximum rail of
+5.25~V, and a 1~k\(\Omega\) resistor with 5\% tolerance. The resulting
+branch estimate is \((5.25-1.5)/950=3.95\)~mA and four rail branches
+draw 15.79~mA before rounding. The LED assumption must be checked against
+the actual part. A rail branch can draw more than the 2~mA standard-drive
+test current. A 1~k\(\Omega\) resistor alone gives no assurance of valid
+GPIO levels. Evaluate the branch at the required output voltage.
+
+For a sourcing indicator on the shared output, the branch demands
+1.79~mA at the 3.2~V high boundary. Adding \(101\,\mu\mathrm{A}\) for
+the logic inputs, including a conservative \(100\,\mu\mathrm{A}\) LS193
+allowance, gives 1.89~mA. This passes conditionally at the stated LED
+and drive assumptions. A sinking indicator tied to the 5~V rail demands
+3.32~mA at the 0.6~V low boundary. Adding 0.401~mA gives 3.72~mA, beyond
+the 2~mA standard-drive test, so the guaranteed low level cannot be
+established. A 2.7~k\(\Omega\), 5\% resistor gives at most 1.87~mA
+including logic loads at a 0~V pin under the assumed component values.
+Use that resistor if the brightness is adequate, or buffer the LED
+\cite[Table~6.3]{FTDIUM245R105}\cite[p.~8]{TISN74LS193}.
+
+\begin{tabularx}{\linewidth}{L{2.4cm}YYL{2.4cm}}
+\caption{Shared Output With One GPIO Indicator}
+\label{Table:HardwareIndicatorChecks}\\
+\toprule
+\textbf{Wiring} & \textbf{High state} & \textbf{Low state} & \textbf{Estimated result}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Wiring} & \textbf{High state} & \textbf{Low state} & \textbf{Estimated result}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Active high, GPIO to ground & \(1000(3.2-1.5)/950+0.101=1.89\)~mA at 3.2~V. & LED off at 0.6~V. Logic sink load 0.401~mA. & Both states pass conditionally.\\
+Active low, rail to GPIO & Logic source allowance is 0.101~mA with LED off. LED turn-off and any current into the output depend on the actual LED and pin voltage. & \(1000(5.25-0.6-1.5)/950+0.401=3.72\)~mA at 0.6~V. & Low-level guarantee fails. High-state LED behavior needs evidence.\\
+\end{tabularx}
+
+\clearpage
+\section{USB Supply Budget}
+\label{Section:HardwareUSBPowerBudget}
+The UM245R factory request is 100~mA for the complete USB device.
+Module pin 14 exposes USB VBUS. With J2 fitted, VBUS feeds VCC (pins 15
+and 21) through J2 and the ferrite bead. The schematic shows no on-board
+indicator LEDs. Pin 19 is regulated 3.3~V with up to 50~mA external load
+and is unsuitable as this kit's 5~V source
+\cite[Sections~4.2, 7.1, Figure~8.1 and Table~9.1]{FTDIUM245R105}.
+
+\begin{tabularx}{\linewidth}{L{3.6cm}rY}
+\caption{Estimated USB Current for the Week 4 Kit}
+\label{Table:HardwareUSBPowerBudget}\\
+\toprule
+\textbf{Load} & \textbf{mA} & \textbf{Basis}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Load} & \textbf{mA} & \textbf{Basis}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+UM245R & 15.00 & FT245R typical operating current. No active maximum is specified \cite[Table~5.2]{FTDIFT245R215}.\\
+ADC0804LCN & 2.50 & Specified maximum at 25~\(^{\circ}\)C, 640~kHz, CS high and VREF/2 open. Measure the free-running case \cite[p.~6]{TIADC080xRevC}.\\
+SN74LS193N & 34.00 & Specified maximum at \(V_{CC}=5.25\)~V, outputs open, CLR and LOAD grounded and other inputs at 4.5~V \cite[p.~8]{TISN74LS193}.\\
+10~k\(\Omega\) potentiometer & 0.55 & 5.25~V across the assumed minimum 9.5~k\(\Omega\).\\
+Four LEDs & 15.79 & All rail branches on, using the assumed forward voltage and resistor tolerance.\\
+One through-hole LED & 5.00 & Additional 5~V rail branch, budgeted at the specified 5~mA current limit.\\
+Other loads & 4.00 & Allowance includes up to 1.11~mA for two optional 10~k\(\Omega\) pull-ups, 0.21~mA for eight nominal FTDI pull-ups and 0.55~mA for the ADC clock resistor branch.\\
+\midrule
+\textbf{Total} & \textbf{76.84} & Estimated configured active load.\\
+\textbf{Remaining} & \textbf{23.16} & 100.00~mA less the estimated load.\\
+\end{tabularx}
+
+For the factory configuration estimate,
+\begin{align*}
+I_{\mathrm{remaining}} &=
+I_{\mathrm{available}} -
+(I_{\mathrm{module}}+I_{\mathrm{ADC}}+I_{\mathrm{counter}}+
+ I_{\mathrm{pot}}+I_{\mathrm{LEDs}}+I_{\mathrm{other}})\\
+&=100.00-(15.00+2.50+34.00+0.55+20.79+4.00)
+  =23.16~\mathrm{mA}.
+\end{align*}
+The active allowance is limited by the configured request and what the
+intended host or hub permits. Count an indicator only once if it moves
+from the rail to a GPIO. With a
+10~mA design reserve, the budget permits an estimated
+\(\lfloor(23.16-10)/3.95\rfloor=3\) additional 1~k\(\Omega\) rail branches
+of the original design.
+Confirm actual load and rail voltage before allocating this allowance.
+
+\clearpage
+\section{Operating-State Decisions}
+\label{Section:HardwarePowerDecisions}
+\begin{description}
+\item[Configured operation. Estimated pass.] The estimated 76.84~mA is
+below the factory 100~mA request. Read the actual EEPROM and USB
+descriptor, confirm the intended host or hub accepts the configuration,
+and measure total USB current and the voltage at the ICs with all five
+LEDs on and both ICs active. The LS193 requires at least 4.75~V at its
+supply pins. The allowable path drop is \(V_{\mathrm{port,min}}-4.75\)~V.
+At 5.00~V at the port and 76.84~mA draw, a 0.25~V drop allows
+approximately \(0.25/0.07684=3.25~\Omega\) of total path resistance.
+At 4.75~V at the port there is no drop allowance for the counter.
+Confirm actual cable, return, jumper, ferrite and connector voltage drop
+and current ratings. The module schematic gives no ferrite part number,
+DC resistance or current rating. Check bypassing and rail noise at the
+ADC during operation \cite[Section~10, p.~48]{TIADC080xRevC}.
+The 500~mA limit applies to a supported high-power configuration
+\cite[Sections~7.1 and 7.3]{FTDIUM245R105}\cite[p.~8]{TISN74LS193}.
+\item[Attach. Insufficient evidence.] Check the
+100~mA pre-configuration allowance and measure inrush separately.
+The module has a 4.7~\(\mu\)F reservoir and the course circuit adds
+10~\(\mu\)F. Assess their combined effect at attach, including the
+ferrite and any switched-rail turn-on
+\cite[Section~7.1 and Figure~8.1]{FTDIUM245R105}%
+\cite[Table~14.1]{MSEStudent152}\cite{USBIFElectricCompliance}.
+\item[Enumeration. Insufficient evidence.] Verify the current requested
+in the actual configuration descriptor and the host's selection of that
+configuration. Keep switched loads off until configuration to control
+pre-configuration draw \cite[Sections~7.1, 7.3 and Table~9.1]{FTDIUM245R105}.
+\item[Suspend. Fail with external loads continuously powered.] The five
+lit indicators draw an estimated 20.79~mA, exceeding the 2.5~mA
+suspend allowance by 18.29~mA. Reserving 0.10~mA for the FT245R chip
+leaves at most 2.40~mA for all other suspend loads. Use PWREN
+to turn off the external rail before configuration and during suspend.
+Check current through signal pins when external logic is off.
+For an external supply, share the reference ground and isolate the
+external +5~V from VBUS to prevent back-powering
+\cite[Sections~7.2 and 7.3]{FTDIUM245R105}\cite{USBIFElectricCompliance}.
+\end{description}
